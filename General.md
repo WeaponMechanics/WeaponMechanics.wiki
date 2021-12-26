@@ -270,6 +270,7 @@ Mechanics:
   Potion_Effects: <PotionEffectsSerializer>
   Firework: <FireworkSerializer>
   Movement: <MovementSerializer>
+  Commands: <CommandSerializer>
 ```
 
 #### `Message`:
@@ -513,3 +514,17 @@ Movement:
   * Forces vertical movement amount. `Y` movement is set to `Vertical_Speed` value
   * In order to not allow vertical movement use `0` or if you want it to be
   really low use values like `3`.
+
+#### `Commands`:
+All commands support [[Placeholders]].
+
+```yaml
+Movement:
+- <command>
+- console:<command>
+```
+
+* `command`: \<String\>
+  * Makes player run certain command
+  * To use a console for running command:
+    * Add `console:` before that command.
