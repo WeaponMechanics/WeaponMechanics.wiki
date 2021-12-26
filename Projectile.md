@@ -4,10 +4,8 @@ minecraft handle it.
 
 ```yaml
   Projectile: <path to another Projectile key>
-    Settings:
+    Projectile_Settings:
       Type: <ProjectileType>
-      Width: <projectile width>
-      Height: <projectile height>
       Projectile_Item_Or_Block:
         Type: <Material>:<Data>
         Durability: <durability>
@@ -17,7 +15,6 @@ minecraft handle it.
           Owning_Player: <UUID of player or name of player>
         Potion:
           Color: <ColorType>
-    Projectile_Motion:
       Gravity: <gravity multiplier>
       Minimum:
         Speed: <minimum speed of projectile>
@@ -31,50 +28,51 @@ minecraft handle it.
         When_Raining_Or_Snowing: <multiplier>
     Sticky:
       Blocks:
-        Allow_Any_Block: <true/false>
+        Allow_Any: <true/false>
         Whitelist: <true/false>
         List:
-          - <Material>:<data>
+          - <Material>
           - <etc.>
       Entities:
-        Allow_Stick_To_Entities_After_Stick_Block: <true/false>
-        Allow_Any_Entity: <true/false>
+        Allow_Any: <true/false>
         Whitelist: <true/false>
         List:
           - <EntityType>
           - <etc.>
     Bouncy:
+      Maximum_Bounce_Amount: <amount>
       Blocks:
-        Maximum_Bounce_Amount: <amount>
-        Allow_Any_Block: <true/false>
-        Default_Speed_Modifier: <multiplier>
+        Allow_Any: <true/false>
+        Default_Speed_Multiplier: <multiplier>
         Whitelist: <true/false>
         List:
-          - <Material>:<data>-<speed multiplier>
+          - <Material>
+          - <Material>-<speed multiplier>
           - <etc.>
       Entities:
-        Maximum_Bounce_Amount: <amount>
-        Allow_Any_Entity: <true/false>
-        Default_Speed_Modifier: <multiplier>
+        Allow_Any: <true/false>
+        Default_Speed_Multiplier: <multiplier>
         Whitelist: <true/false>
         List:
+          - <EntityType>
           - <EntityType>-<speed multiplier>
           - <etc.>
     Through:
+      Maximum_Through_Amount: <amount>
       Blocks:
-        Maximum_Pass_Throughs: <maximum block pass throughs>
-        Allow_Any_Block: <true/false>
-        Default_Speed_Modifier: <multiplier>
+        Allow_Any: <true/false>
+        Default_Speed_Multiplier: <multiplier>
         Whitelist: <true/false>
         List:
-          - <Material>:<data>-<speed multiplier>
+          - <Material>
+          - <Material>-<speed multiplier>
           - <etc.>
       Entities:
-        Maximum_Pass_Throughs: <maximum entity pass throughs>
-        Allow_Any_Entity: <true/false>
-        Default_Speed_Modifier: <multiplier>
+        Allow_Any: <true/false>
+        Default_Speed_Multiplier: <multiplier>
         Whitelist: <true/false>
         List:
+          - <EntityType>
           - <EntityType>-<speed multiplier>
           - <etc.>
 ```
