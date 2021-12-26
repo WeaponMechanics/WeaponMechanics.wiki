@@ -99,35 +99,24 @@ my_other_weapon:
 
 my_projectile:
   Projectile:
-    Settings: ...
-    Projectile_Motion: ...
+    Projectile_Settings: ...
     Sticky: ...
     <etc.>
 ```
 
-## Settings
-Defines the main settings for the projectile (The hitbox and the display)
+## Projectile_Settings
+Defines the appearance and movement of the projectile
 
-* `Type`: \<Type\>
-    * What the projectile appears as, which is either an entity or invisible.
-    * For entity types, check [references](References#entities).
-    * If you want the projectile to be invisible, use `"invisible"`.
-        * Using `invisible` is better since pitch and yaw calculations aren't required and there isn't
-          need to send movement packets.
-* `Width`: \<Double\>
-    * The horizontal width of the hitbox of the projectile.
-    * Defines "how big" the projectile is.
-    * If you leave this at 0, it will default to the default hitbox size of `Type`.
-* `Height`: \<Double\>
-    * The vertical height of the hitbox of the projectile.
-    * Defines "how big" the projectile is.
-    * If you leave this at 0, it will default to the default hitbox size of `Type`.
-* `Projectile_Item_Or_Block`:
-    * This is the data used if the projectile type is `"falling_block"` or `"dropped_item"`.
-    * This just uses the [item serializer](General#item-serializer).
+#### `Type`: \<ProjectileType\>
 
-## Projectile_Motion
-Defines how the projectile moves.
+What the projectile appears as, which is either an entity or invisible.  
+For entity types, check [references](References#entities).  
+If you want the projectile to be invisible, use `"invisible"`. Using `invisible` has better performance since pitch and yaw calculations aren't required and there isn't need to send movement packets of the entity.  
+
+#### `Projectile_Item_Or_Block`: \<ItemSerializer\>
+
+This is the data used if the projectile type is `"falling_block"` or `"dropped_item"`.  
+This just uses the [item serializer](General#item-serializer).  
 
 #### `Gravity`: \<Double\>
 How much vertical deceleration to apply. Negative numbers
@@ -162,7 +151,7 @@ increase the speed.
 Defines to which blocks and entities this projectile can stick to.
 
 #### Blocks:
-* `Allow_Any_Block`: \<Boolean\>
+* `Allow_Any`: \<Boolean\>
     * If this is true then all blocks are stickable.
     * This overrides `Whitelist` and `List`.
 * `Whitelist`: \<Boolean\>
@@ -172,10 +161,7 @@ Defines to which blocks and entities this projectile can stick to.
     * [Material](References#materials) list of stickable/unstickable blocks depending on `Whitelist`.
 
 #### Entities:
-* `Allow_Stick_To_Entities_After_Stick_Block`: \<Boolean\>
-    * Whether projectile can be resticked to entity after being sticked to block.
-    * In order to restick to entity, entity has to walk into projectile's hitbox.
-* `Allow_Any_Entity`: \<Boolean\>
+* `Allow_Any`: \<Boolean\>
     * If this is true then all entities are stickable.
     * This overrides `Whitelist` and `List`.
 * `Whitelist`: \<Boolean\>
@@ -185,18 +171,19 @@ Defines to which blocks and entities this projectile can stick to.
     * [Entity](References#entities) list of stickable/unstickable entities depending on `Whitelist`.
 
 ## Bouncy
-Defines from which blocks and entities this projectile bounces off. Using smaller projectile
-width and height is better for bouncing since the calculations are then more accurate, values like `0.25` are recommended.
+Defines from which blocks and entities this projectile bounces off.
+
+#### `Maximum_Bounce_Amount`: \<Integer\>
+
+The maximum amount this projectile can bounce off from entities and blocks.
 
 #### Blocks:
-* `Maximum_Bounce_Amount`: \<Integer\>
-    * The maximum amount of blocks this projectile can bounce off.
-* `Allow_Any_Block`: \<Boolean\>
+* `Allow_Any`: \<Boolean\>
     * If this is true then all blocks are valid.
     * This overrides `Whitelist` and `List`.
-* `Default_Speed_Modifier`: \<Double\>
+* `Default_Speed_Multiplier`: \<Double\>
     * The number to multiply the projectile speed by.
-    * This is the default speed modifier, meaning that if the following list
+    * This is the default speed multiplier, meaning that if the following list
       does not contain specific information for speed about the hit block, then it defaults
       to this value.
 * `Whitelist`: \<Boolean\>
@@ -207,14 +194,12 @@ width and height is better for bouncing since the calculations are then more acc
     * Second arg is `speed multiplier` which multiplies projectile's current speed with its value.
 
 #### Entities:
-* `Maximum_Bounce_Amount`: \<Integer\>
-    * The maximum amount of entities this projectile can bounce off.
-* `Allow_Any_Entity`: \<Boolean\>
+* `Allow_Any`: \<Boolean\>
     * If this is true then all entities are valid.
     * This overrides `Whitelist` and `List`.
-* `Default_Speed_Modifier`: \<Double\>
+* `Default_Speed_Multiplier`: \<Double\>
     * The number to multiply the projectile speed by.
-    * This is the default speed modifier, meaning that if the following list
+    * This is the default speed multiplier, meaning that if the following list
       does not contain specific information for speed about the hit entity, then it defaults
       to this value.
 * `Whitelist`: \<Boolean\>
@@ -225,18 +210,19 @@ width and height is better for bouncing since the calculations are then more acc
     * Second arg is `speed multiplier` which multiplies projectile's current speed with its value.
 
 ## Through
-Defines which blocks and entities the projectile can pass through, and what happens to the projectile
-afterwards. This is how you define bullet penetration.
+Defines which blocks and entities the projectile can pass through. This is how you define bullet penetration.
+
+#### `Maximum_Through_Amount`: \<Integer\>
+
+The maximum amount this projectile can go through entities and blocks.
 
 #### Blocks:
-* `Maximum_Pass_Throughs`: \<Integer\>
-    * The maximum number of blocks to let the projectile pass through.
-* `Allow_Any_Block`: \<Boolean\>
+* `Allow_Any`: \<Boolean\>
     * If this is true then all blocks are valid.
     * This overrides `Whitelist` and `List`.
-* `Default_Speed_Modifier`: \<Double\>
+* `Default_Speed_Multiplier`: \<Double\>
     * The number to multiply the projectile speed by.
-    * This is the default speed modifier, meaning that if the following list
+    * This is the default speed multiplier, meaning that if the following list
       does not contain specific information for speed about the hit block, then it defaults
       to this value.
 * `Whitelist`: \<Boolean\>
@@ -247,14 +233,12 @@ afterwards. This is how you define bullet penetration.
     * Second arg is `speed multiplier` which multiplies projectile's current speed with its value.
 
 #### Entities:
-* `Maximum_Pass_Throughs`: \<Integer\>
-    * The maximum number of entities to let the projectile pass through.
-* `Allow_Any_Entity`: \<Boolean\>
+* `Allow_Any`: \<Boolean\>
     * If this is true then all entities are valid.
     * This overrides `Whitelist` and `List`.
-* `Default_Speed_Modifier`: \<Double\>
+* `Default_Speed_Multiplier`: \<Double\>
     * The number to multiply the projectile speed by.
-    * This is the default speed modifier, meaning that if the following list.
+    * This is the default speed multiplier, meaning that if the following list.
       does not contain specific information for speed about the hit entity, then it defaults
       to this value.
 * `Whitelist`: \<Boolean\>
