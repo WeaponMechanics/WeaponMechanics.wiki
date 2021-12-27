@@ -26,6 +26,7 @@ minecraft handle it.
         Base: <multiplier>
         In_Water: <multiplier>
         When_Raining_Or_Snowing: <multiplier>
+      Disable_Entity_Collisions: <true/false>
     Sticky:
       Blocks:
         Allow_Any: <true/false>
@@ -114,7 +115,6 @@ For entity types, check [references](References#entities).
 If you want the projectile to be invisible, use `"invisible"`. Using `invisible` has better performance since pitch and yaw calculations aren't required and there isn't need to send movement packets of the entity.  
 
 #### `Projectile_Item_Or_Block`: \<ItemSerializer\>
-
 This is the data used if the projectile type is `"falling_block"` or `"dropped_item"`.  
 This just uses the [item serializer](General#item-serializer).  
 
@@ -146,6 +146,11 @@ increase the speed.
     * The amount to multiply speed by when the projectile is in liquid.
 * `When_Raining_Or_Snowing`: \<Double\>
     * The amount to multiply speed by when it is raining or snowing.
+
+#### `Disable_Entity_Collisions`: \<Boolean\>
+Allows disabling entity collision checks for performance boost.  
+If this is `true` only block collisions are checked when ticking this projectile.  
+For example useful when using explosives which doesn't necessarily need to care about entities.  
 
 ## Sticky
 Defines to which blocks and entities this projectile can stick to.
