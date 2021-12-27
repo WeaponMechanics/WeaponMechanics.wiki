@@ -6,7 +6,30 @@ This page is for developers. If you are not a Java developer, [click here](Home)
 * [Config Serialization](#Config-Serialization)
 
 ## WeaponMechanicsAPI
-todo
+#### Getting Started
+The [WeaponMechanicsAPI class](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/WeaponMechanicsAPI.java) 
+does not contain all API methods. Instead, it contains methods
+from a few different API classes that you may like to use. Try tracing the API calls
+to their source to find more specialized/specific methods. Feel free to create a feature
+request if you believe we should add a new API method.
+
+#### Checking if a Player is scoping/reloading/whatever
+WeaponMechanics has player wrappers. Use `WeaponMechanics.getEntityWrapper(entity)` to get a wrapper. You probably
+want to get `HandData` (use `IEntityWrapper#getMainHandData()` and `IEntityWrapper#getOffHandData()`). 
+
+#### Generating/Giving weapon items
+The `InfoHandler` handles weapon generation. Use `WeaponMechanics.getWeaponHandler().getInfoHandler()`. 
+
+#### Spawning Projectiles
+Perhaps after implementing your own custom projectile, or using one of the premade projectile classes, 
+you want to spawn in a projectile. While you can create your own repeating task, this becomes messy. 
+Instead, add projectiles to the `CustomProjectilesRunnable` instance 
+(Use `WeaponMechanics.getCustomProjectilesRunnable()`) then add projectiles through that. 
+
+#### Checking for block regeneration
+When working in protected regions, you probably don't want to interfere with block regeneration. 
+Or perhaps you are implementing a feature that causes block damage, and you want to use WeaponMechanic's
+premade system. Either way, look at `BlockDamageData`.
 
 ## Events
 All events are subclasses of the `WeaponEvent`, so all events inherit the following methods:
