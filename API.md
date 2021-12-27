@@ -1,9 +1,60 @@
 ## Developer API
 This page is for developers. If you are not a Java developer, [click here](Home) to go back home.
 
+* [Maven Repository](#Maven-Repository)
+* [Cloning Repository](#Cloning-Repository)
 * [WeaponMechanicsAPI](#WeaponMechanicsAPI)
 * [Weapon Events](#Events)
 * [Config Serialization](#Config-Serialization)
+
+## Maven Repository
+```xml
+Maven Repository:
+
+    <repository>
+        <id>fixme</id>
+        <url>fixme</url>
+    </repository>
+
+    <dependency>
+        <groupId>me.deecaad</groupId>
+        <artifactId>MechanicsCore</artifactId>
+        <version>1.0.0</version>
+        <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>me.deecaad</groupId>
+        <artifactId>WeaponMechanics</artifactId>
+        <version>1.0.0</version>
+        <scope>provided</scope>
+    </dependency>
+```
+Using Gradle:
+```kotlin
+repositories {
+    maven {
+        url = uri("fix me")
+    }
+}
+
+dependencies {
+    compileOnly("fix me")
+}
+```
+
+## Cloning Repository
+After cloning the git repository, you need to download the spigot dependencies. To build a `WeaponMechanics-x.x.x.jar` file, 
+we need each spigot server file from 1.8.8 -> LATEST. Luckily, there is a `.batch` file that will do all the work for you. 
+Navigate to `MechanicsMain > lib > download-spigot-lib.bat`, and run that file.
+
+This batch file just downloads and runs the latest `BuildTools.jar` for each version. This process will take *a long time*, 
+I personally recommend running the batch file and grabbing lunch. You will only need to run this process once. For new minecraft
+versions (1.17.1+) the jar file is downloaded automatically using [paperweight](https://github.com/PaperMC/paperweight-test-plugin).
+
+After the process is complete, you will find all of the jar files in the `MechanicsMain > lib > nms` folder. Now, there is some extra
+data that we can delete. Run the `remove-craftbukkit-jars.bat` file and `clean-buildtools.bat`. Now, you can run the gradle task
+`MechanicsMain > Tasks > shadow > shadowJar`. Your compiled jar files will be located in the `BuildMechanicsCore` and `BuildWeaponMechanics` modules. 
 
 ## WeaponMechanicsAPI
 #### Getting Started
