@@ -11,3 +11,8 @@ All placeholders from [clip's PlaceholderAPI](https://www.spigotmc.org/resources
   * The symbol is taken from `config.yml` > `Placeholder_Symbols` section
 * `%firearm-state%` - Returns the firearm state symbol or empty if not used
   * The symbol is taken from `config.yml` > `Placeholder_Symbols` section
+* `%ammo-type%` - Returns the current ammo type symbol
+  * The symbol is taken from `Symbol` of ammo type configuration or ammo name if not used
+
+#### Ammo
+* `%magazine-ammo-left%` - Returns the ammo left in magazine item
