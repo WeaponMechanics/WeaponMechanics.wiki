@@ -14,5 +14,5 @@ All placeholders from [clip's PlaceholderAPI](https://www.spigotmc.org/resources
 * `%ammo-type%` - Returns the current ammo type symbol
   * The symbol is taken from `Symbol` of ammo type configuration or ammo name if not used
 
-#### Ammo
+##### Ammo
 * `%magazine-ammo-left%` - Returns the ammo left in magazine item
