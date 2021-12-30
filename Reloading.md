@@ -7,7 +7,12 @@
     Reload_Duration: <ticks>
     Start_Mechanics: <MechanicsSerializer>
     Finish_Mechanics: <MechanicsSerializer>
-    Ammo: <ammo serializer>
+    Ammo:
+      Out_Of_Ammo: <MechanicsSerializer>
+      Ammo_Type_Switch:
+        Trigger: <TriggerSerializer>
+        Mechanics: <MechanicsSerializer>
+      Ammo_Types: <AmmoTypesSerializer>
 ```
 
 #### `Trigger`: \<Trigger\>
@@ -45,34 +50,42 @@ See [the wiki for mechanics](General#mechanics).
 If `Ammo` isn't used weapons basically have infinite ammo, even though
 they can still need reloading.  
 
-Only one ammo type may be used at time.
-
-```yaml
-    Ammo:
-      Out_Of_Ammo: <MechanicsSerializer>
-      Use_Item_As_Ammo:
-        Ammo_Name: <name of ammo>
-        Magazine:
-          Item: <item serializer>
-          Not_Able_To_Fill:
-            Not_Same_Ammo_Name: <MechanicsSerializer>
-            Magazine_Already_Full: <MechanicsSerializer>
-          Magazine_Filled: <MechanicsSerializer>
-        Ammo: <item serializer>
-        Ammo_Converter_Check:
-          Type: <true/false>
-          Name: <true/false>
-          Lore: <true/false>
-          Enchants: <true/false>
-      Use_Exp_As_Ammo:
-        Exp_Cost: <exp per one ammo>
-      Use_Money_As_Ammo:
-        Money_Cost: <money per one ammo>
-```
+Multiple ammo types may be used at time.
 
 #### `Out_Of_Ammo`: \<Mechanics\>
-These mechanics are run when there is an attempt to reload without ammo. 
+These mechanics are run when there is an attempt to reload without ammo.  
 See [the wiki for mechanics](General#mechanics).
+
+#### `Ammo_Type_Switch`:
+Ammo type switch allows players to iterate through different ammo types.  
+It is optional to use this, but highly recommended since it gives players control
+to choose which ammo they want to use now. If this isn't used, there is still automatic
+ammo type switch when current ammo type runs out of ammo.  
+
+* `Trigger`: \<Trigger\>
+  * The trigger which changes ammo type to next one
+* `Mechanics`: \<Mechanics\>
+  * See [the wiki for mechanics](General#mechanics)
+
+#### `Ammo_Types`: \<AmmoTypes\>
+Defines the ammo types that can be used with this weapon.  
+
+```yaml
+      Ammo_Types: <path to another Ammo Types key>
+        1_Ammo_Type:
+          Symbol: <symbol>
+          Item_Ammo:
+            Bullet_Item: <ItemSerializer>
+            Magazine_Item: <ItemSerializer>
+            Ammo_Converter_Check:
+              Type: <true/false>
+              Name: <true/false>
+              Lore: <true/false>
+              Enchants: <true/false>
+          Experience_As_Ammo_Cost: <experience per one ammo>
+          Money_As_Ammo_Cost: <money per one ammo>
+        2_Ammo_Type: <etc.>
+```
 
 #### `Use_Item_As_Ammo`:
 
