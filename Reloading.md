@@ -87,37 +87,86 @@ Defines the ammo types that can be used with this weapon.
         2_Ammo_Type: <etc.>
 ```
 
-#### `Use_Item_As_Ammo`:
+#### Ammo_Types: <path to another Ammo Types key>
 
-* `Ammo_Name`: \<String\>
-  * The name of ammo items and magazine items.
-    * This name is used internally for identifying which gun can use which ammo.
-  * Many weapons can have same `Ammo_Name` to be able to use same ammo items.
-* `Magazine`
-  * Magazines can be filled through inventory. Basically when using magazines
-    you'll need both magazine and ammo item. Filling magazines is as easy as opening
-    inventory, then taking ammo item to cursor and then clicking magazine item with that ammo item.
-  * `Item`: \<Item\>
-    * Defines the magazine item.
-    * This uses the [item serializer](General#item-serializer).
-  * `Not_Able_To_Fill`:
-    * `Not_Same_Ammo_Name`: \<Mechanics\>
-      * These mechanics are run when trying to fill magazine with wrong ammo.
-      * See [the wiki for mechanics](General#mechanics).
-    * `Magazine_Already_Full`: \<Mechanics\>
-      * These mechanics are run when trying to fill already full magazine.
-      * See [the wiki for mechanics](General#mechanics).
-  * `Magazine_Filled`: \<Mechanics\>
-    * These mechanics are run when magazine is filled successfully.
-    * See [the wiki for mechanics](General#mechanics).
-* `Ammo`: \<Item\>
+If you don't want to duplicate same kind of `ammo types` settings for each weapon,
+you can simply make one and use it in multiple weapons. It is optional to use this, but recommended.  
+
+Example where weapons `my_weapon` and `my_other_weapon` would both use `assault_rifle`
+as their ammo types configuration.
+```yaml
+my_weapon:
+  Projectile: <projectile configurations>
+  Shoot: <shoot configurations>
+  Reload:
+    ...
+    Ammo:
+      Ammo_Types: "assault_rifle.Ammo_Types"
+  <etc.>
+
+my_other_weapon:
+  Projectile: <projectile configurations>
+  Shoot: <shoot configurations>
+  Reload:
+    ...
+    Ammo:
+      Ammo_Types: "assault_rifle.Ammo_Types"
+  <etc.>
+
+assault_rifle:
+  Ammo_Types:
+    Heavy:
+      Symbol: ...
+      Item_Ammo: ...
+      Experience_As_Ammo_Cost: ...
+      <etc.>
+    Light:
+      Symbol: ...
+      Item_Ammo: ...
+      Experience_As_Ammo_Cost: ...
+      <etc.>
+```
+
+Naming different ammo types is simple as in the example below. Ammo name is used in
+`%ammo-type%` [placeholder](Placeholders#placeholders) if `Symbol` of ammo type isn't defined.  
+In this example there is two ammo types which are named as `Heavy` and `Light`.  
+
+```yaml
+Ammo_Types:
+  Heavy:
+    Symbol: ...
+    Item_Ammo: ...
+    Experience_As_Ammo_Cost: ...
+    <etc.>
+  Light:
+    Symbol: ...
+    Item_Ammo: ...
+    Experience_As_Ammo_Cost: ...
+    <etc.>
+```
+
+#### `Symbol`: \<String\>
+Defines the symbol used in `%ammo-type%` [placeholder](Placeholders#placeholders). 
+Not using this means that ammo name is used instead.  
+
+#### `Item_Ammo`:
+
+`Bullet_Item` and `Magazine_Item` can be used at same time. When both are used, and 
+checking for ammo items `Bullet_Item` is prioritized meaning that it is consumed first. If there
+isn't enough `Bullet_Item` in inventory to match the wanted reload amount, `Magazine_Item` is used if found. If `Magazine_Item` isn't found, then reload will use all remaining `Bullet_Item`. If `Unload_Ammo_On_Reload` is also used, remaining ammo will be given as `Magazine_Item` if the current magazine of weapon is full. Otherwise they're given as `Bullet_Item`.
+
+* `Bullet_Item`: \<Item\>
   * Defines the single ammo item.
+  * This uses the [item serializer](General#item-serializer).
+* `Magazine_Item`: \<Item\>
+  * Defines the single magazine item which is always able to reload weapon to full.
   * This uses the [item serializer](General#item-serializer).
 * `Ammo_Converter_Check`:
   * In order for a normal item to become an "ammo/magazine", the plugin needs to check if the item should become an ammo or magazine. This
     is the list of checks the plugin goes through to determine if it should convert an item into an ammo or magazine. This is
     especially useful if you want players to be able to get ammo/magazine by vanilla means although using
-    recipes is more recommended approach.
+    recipes is more recommended approach. The converter has `10` second cooldown, and is only ran when
+    player runs fully out of ammo items. 
   * `Type`: \<Boolean\>
     * Checks if the material of the item is the same.
     * Material Examples: `stone`, `stick`, `emerald`.
@@ -131,18 +180,16 @@ Defines the ammo types that can be used with this weapon.
     * Checks if the enchantments of the item is the same.
     * Note: Checks both the enchantments *AND* the levels.
 
-#### `Use_Exp_As_Ammo`:
-Using this you can use exp as weapon ammo. Basically this takes exp from the player's
-total exp in order to fill weapon's magazine.
+#### `Experience_As_Ammo_Cost`: \<Integer\>
+Defines the amount of experience one ammo costs.
 
-* `Exp_Cost`: \<Integer\>
-  * The amount of exp one ammo costs.
+Using this you can use experience as weapon ammo. Basically this takes experience 
+from the player's total experience in order to fill weapon's magazine.
 
-#### `Use_Money_As_Ammo`:
+#### `Money_As_Ammo_Cost`:
+Defines the amount of money one ammo costs.
+
 Using this you can use economy as weapon ammo. Basically this takes money from the player's
 bank in order to fill weapon's magazine.  
 
 This currently only supports `Vault`. Other economy plugin supports can be added by request.
-
-* `Money_Cost`: \<Double\>
-  * The amount of money one ammo costs.
