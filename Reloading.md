@@ -46,7 +46,7 @@ These mechanics are run when reloading is finished.
 See [the wiki for mechanics](General#mechanics).
 
 ## Ammo
-`Ammo` is used to make weapons require something to be able to reload.
+`Ammo` is used to make weapons that require something to be able to reload.
 If `Ammo` isn't used weapons basically have infinite ammo, even though
 they can still need reloading.  
 
@@ -57,10 +57,10 @@ These mechanics are run when there is an attempt to reload without ammo.
 See [the wiki for mechanics](General#mechanics).
 
 #### `Ammo_Type_Switch`:
-Ammo type switch allows players to iterate through different ammo types.  
+The ammo type switch allows players to iterate through different ammo types.  
 It is optional to use this, but highly recommended since it gives players control
-to choose which ammo they want to use now. If this isn't used, there is still automatic
-ammo type switch when current ammo type runs out of ammo.  
+to choose which ammo they want to use now. If this isn't used, there is still an automatic
+ammo type switch when the current ammo type runs out of ammo.  
 
 * `Trigger`: \<Trigger\>
   * The trigger which changes ammo type to next one
@@ -89,7 +89,7 @@ Defines the ammo types that can be used with this weapon.
 
 #### Ammo_Types: <path to another Ammo Types key>
 
-If you don't want to duplicate same kind of `ammo types` settings for each weapon,
+If you don't want to duplicate the same kind of `ammo types` settings for each weapon,
 you can simply make one and use it in multiple weapons. It is optional to use this, but recommended.  
 
 Example where weapons `my_weapon` and `my_other_weapon` would both use `assault_rifle`
@@ -129,7 +129,7 @@ assault_rifle:
 
 Naming different ammo types is simple as in the example below. Ammo name is used in
 `%ammo-type%` [placeholder](Placeholders#placeholders) if `Symbol` of ammo type isn't defined.  
-In this example there is two ammo types which are named as `Heavy` and `Light`.  
+In this example, there are two ammo types which are named as `Heavy` and `Light`.  
 
 ```yaml
 Ammo_Types:
@@ -147,13 +147,14 @@ Ammo_Types:
 
 #### `Symbol`: \<String\>
 Defines the symbol used in `%ammo-type%` [placeholder](Placeholders#placeholders). 
-Not using this means that ammo name is used instead.  
+Not using this means that the ammo name is used instead.  
 
 #### `Item_Ammo`:
 
-`Bullet_Item` and `Magazine_Item` can be used at same time. When both are used, and 
-checking for ammo items `Bullet_Item` is prioritized meaning that it is consumed first. If there
-isn't enough `Bullet_Item` in inventory to match the wanted reload amount, `Magazine_Item` is used if found. If `Magazine_Item` isn't found, then reload will use all remaining `Bullet_Item`. If `Unload_Ammo_On_Reload` is also used, remaining ammo will be given as `Magazine_Item` if the current magazine of weapon is full. Otherwise they're given as `Bullet_Item`.
+`Bullet_Item` and `Magazine_Item` can be used at the same time. When using these at the same time it is **important** 
+to make sure that all weapons sharing the same `Ammo_Types` configuration also has the same magazine size to prevent duplicating ammo items. 
+When both are used, and checking for ammo items `Bullet_Item` is prioritized meaning that it is consumed first. If there
+isn't enough `Bullet_Item` in inventory to match the wanted reload amount, `Magazine_Item` is used if found. If `Magazine_Item` isn't found, then reload will use all remaining `Bullet_Item`. If `Unload_Ammo_On_Reload` is also used, the remaining ammo will be given as `Magazine_Item` if the current magazine of the weapon is full. Otherwise, they're given as `Bullet_Item`.
 
 * `Bullet_Item`: \<Item\>
   * Defines the single ammo item.
