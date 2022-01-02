@@ -187,7 +187,7 @@ Defines the amount of experience one ammo costs.
 Using this you can use experience as weapon ammo. Basically this takes experience 
 from the player's total experience in order to fill weapon's magazine.
 
-#### `Money_As_Ammo_Cost`:
+#### `Money_As_Ammo_Cost`: \<Integer\>
 Defines the amount of money one ammo costs.
 
 Using this you can use economy as weapon ammo. Basically this takes money from the player's
