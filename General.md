@@ -17,6 +17,7 @@ Item:
   Attributes:
   - <Attribute>-<Amount>-<Slot>
   Leather_Color: <ColorSerializer>
+  Deny_Use_In_Crafting: <true/false>
   Recipe:
     Shape:
       - "012"
@@ -80,6 +81,9 @@ Slot types: `MAIN_HAND`, `OFF_HAND`, `FEET`, `LEGS`, `CHEST` and `HEAD`
 
 #### `Leather_Color`: \<Color\>
 See [color serializer](#Color).
+
+#### `Deny_Use_In_Crafting`: \<Boolean\>
+If `true` this item can't be used in any kind of crafting.  
 
 #### `Recipe`: 
 This creates a craft recipe for your item so you can craft it in a 
