@@ -4,7 +4,7 @@ All placeholders from [clip's PlaceholderAPI](https://www.spigotmc.org/resources
 
 ##### Weapon
 * `%weapon-title%` - Returns the weapon title
-* `%reloadt%` - Returns the reload symbol or empty if not reloading
+* `%reload%` - Returns the reload symbol or empty if not reloading
   * The symbol is taken from `config.yml` > `Placeholder_Symbols` section
 * `%ammo-left%` - Returns the ammo left in weapon
 * `%ammo-type%` - Returns the current ammo type symbol
