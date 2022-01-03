@@ -20,6 +20,18 @@
   * [Installation]()
   * [Resource Pack Help]()
 
+## Getting Started
+
+To install the plugin:
+1. Download both `WeaponMechanics-x-x-x.jar` AND `MechanicsCore-x-x-x.jar` from [releases](https://github.com/WeaponMechanics/MechanicsMain/releases/latest).
+2. Add both of those files to the `YourServer > plugins` folder
+    1. If your server is on your computer, you can just drag and drop
+    2. For servers you bought online, you should use an FTP access like Filezilla. 
+3. Run your server (Usually using `start.bat`, or the server's `Start` button)
+
+Now you'll notice a notice a new folder at `YourServer > plugins > WeaponMechanics`. In there, you will
+be able to add/change configurations.
+
 ## Frequently Asked Questions
 > **There is an error in the console when the plugin starts!**
 
