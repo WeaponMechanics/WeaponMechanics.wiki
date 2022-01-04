@@ -17,6 +17,13 @@ Item:
   Attributes:
   - <Attribute>-<Amount>-<Slot>
   Leather_Color: <ColorSerializer>
+  Firework:
+    Power: <firework power>
+    Effects:
+      - <Firework.Type>-<ColorSerializer>
+      - <Firework.Type>-<ColorSerializer>-<Trail>-<Flicker>
+      - <Firework.Type>-<ColorSerializer>-<Trail>-<Flicker>-<fade ColorSerializer>
+      - <etc.>
   Deny_Use_In_Crafting: <true/false>
   Recipe:
     Shape:
@@ -26,6 +33,7 @@ Item:
     Ingredients:
       '0': <ItemSerializer>
       '1': <ItemSerializer>
+      <etc.>
 ```
 #### `Type`: \<String\>
 This is the material of your item, e.g. `diamond_hoe`. This is not case-sensitive. **NEVER USE MAGIC NUMBERS**.
@@ -70,7 +78,7 @@ Enchantments:
 Sets the skull data of the skull. Make sure to use `Type: player_head` or `Type: player_skull` with this depending on your server version.
 
 #### `Potion_Color`: \<String\>
-Sets the color of the potion. You can use [color codes](#color). Note that this requires server version 1.11 or higher.
+Sets the colour of the potion. You can use [color codes](#color). Note that this requires server version 1.11 or higher.
 
 #### `Attributes`: \<String List\>
 Adds attributes to item. The format is `attribute type-value-slot`. Attribute type defines what
@@ -82,11 +90,31 @@ Slot types: `MAIN_HAND`, `OFF_HAND`, `FEET`, `LEGS`, `CHEST` and `HEAD`
 #### `Leather_Color`: \<Color\>
 See [color serializer](#Color).
 
+#### `Firework`:
+Sets the firework data of the firework. Make sure to use `Type: firework_rocket` or `Type: firework` with this depending
+on your server version.
+
+* `Power`: \<Integer\>
+  * Defines the power of firework
+* `Effects`: \<String List\>
+  * `<Firework.Type>`: \<Firework.Type\>
+    * Required value which defines firework type
+    * Available values: `BALL`, `BALL_LARGE`, `STAR`, `BURST`, `CREEPER`
+  * `<ColorSerializer>`: \<Color\>
+    * Required value which defines firework color
+    * See [color serializer](#Color)
+  * `<Trail>`: \<Boolean\>
+    * Optional value which defines whether firework has [trail](https://minecraft.fandom.com/wiki/Firework_Star#Additional_effects)
+  * `<Flicker>`: \<Boolean\>
+    * Optional value which defines whether firework has [flicker](https://minecraft.fandom.com/wiki/Firework_Star#Additional_effects) (twinkle).
+  * `<fade ColorSerializer>`: \<Color\>
+    * Optional value which defines firework fade color
+
 #### `Deny_Use_In_Crafting`: \<Boolean\>
 If `true` this item can't be used in any kind of crafting.  
 
 #### `Recipe`: 
-This creates a craft recipe for your item so you can craft it in a 
+This creates a crafting recipe for your item so you can craft it in a 
 crafting table. You can only make recipes with shapes (So you have to
 specify a shape, like an iron sword. You can not have a shapeless recipe,
 like a flint and steel).
