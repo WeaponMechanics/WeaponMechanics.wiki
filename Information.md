@@ -200,13 +200,11 @@ recommendation to use `Drop_Item: true`, `Swap_Hands: true`, and `Arm_Swing_Anim
 * `Block_Interactions`: \<Boolean\>
   * Cancels interactions with blocks.
   * So this will cancel guns opening doors, chests, etc.
-  * Cancelling this will cause weapon model to pop up and down more often.
-  * This feature will be improved in the future.
+  * Cancelling this will cause the weapon model to pop up and down more often.
 * `Item_Interactions`: \<Boolean\>
   * Cancels item interactions.
   * So this will cancel fishing rods, bows, foods, potions if that is your gun item.
-  * Cancelling this will cause weapon model to pop up and down more often.
-  * This feature will be improved in the future.
+  * Cancelling this will cause the weapon model to pop up and down more often.
 * `Drop_Item`: \<Boolean\>
   * Cancels people from dropping their gun.
 * `Swap_Hands`: \<Boolean\>
