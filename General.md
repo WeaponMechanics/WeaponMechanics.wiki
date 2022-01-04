@@ -97,17 +97,18 @@ on your server version.
 * `Power`: \<Integer\>
   * Defines the power of firework
 * `Effects`: \<String List\>
-  * `<Firework.Type>`: \<Firework.Type\>
+  * `<FireworkType>-<ColorSerializer>-<Trail>-<Flicker>-<fade ColorSerializer>`
+  * `FireworkType`: \<FireworkType\>
     * Required value which defines firework type
     * Available values: `BALL`, `BALL_LARGE`, `STAR`, `BURST`, `CREEPER`
-  * `<ColorSerializer>`: \<Color\>
+  * `ColorSerializer`: \<Color\>
     * Required value which defines firework color
     * See [color serializer](#Color)
-  * `<Trail>`: \<Boolean\>
+  * `Trail`: \<Boolean\>
     * Optional value which defines whether firework has [trail](https://minecraft.fandom.com/wiki/Firework_Star#Additional_effects)
-  * `<Flicker>`: \<Boolean\>
+  * `Flicker`: \<Boolean\>
     * Optional value which defines whether firework has [flicker](https://minecraft.fandom.com/wiki/Firework_Star#Additional_effects) (twinkle).
-  * `<fade ColorSerializer>`: \<Color\>
+  * `fade ColorSerializer`: \<Color\>
     * Optional value which defines firework fade color
 
 #### `Deny_Use_In_Crafting`: \<Boolean\>
