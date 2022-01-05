@@ -209,7 +209,7 @@ This will cause block calculations to be completely skipped, saving some resourc
 * `Damage_Per_Hit`: 
   * How much damage to deal to the block. Defaults to 1.
 * `Default_Block_Durability`:
-  * Default durability of each block which isn't defined in `Block_List`
+  * Default durability of each block that isn't defined in `Block_List`. Defaults to 1.
 * `Blacklist`:
   * If true, blocks in `Block_List` cannot be broken (and `Shots_To_Break_Blocks` will be
   used for block durability since they can't be added to the `Block_List`).
