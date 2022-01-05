@@ -152,9 +152,9 @@ This is the randomness applied vertically and horizontally.
 #### `Modify_Spread_When`: 
 This modifies the amount from `Base_Spread`. You can use set amounts, or percentages.
 When using set amounts, the number is added to the base spread. For example, if
-`Base_Spread: 0.5` and `Zooming: -0.3`, your spread while zooming will be `0.5 + -0.3 = 0.2`.
+`Base_Spread: 5` and `Zooming: -3`, your spread while zooming will be `5 + -3 = 2`.
 When using percentages, the formula is `Spread = BaseSpread * Zooming / 100`. For 
-example, if `Base_Spread: 1.0` and `Zooming: 25%`, `1.0 * 25 / 100 = 0.25`.
+example, if `Base_Spread: 10` and `Zooming: 25%`, `10 * 25 / 100 = 2.5`.
 
 * `Zooming`: \<Double\> 
   * When the shooter is currently scoping/zooming with their weapon.
@@ -169,21 +169,21 @@ example, if `Base_Spread: 1.0` and `Zooming: 25%`, `1.0 * 25 / 100 = 0.25`.
 * `In_Midair`: \<Double\> 
   * When the shooter is in the air (Not on the ground).
 * `Gliding`: \<Double\> 
-  * When the player is gliding (Using an elytra).
+  * When the player is gliding (Using elytra).
 
 Note:
-* If your spread goes below 0 (e.x. `0.7 - 0.5 - 0.4 = -0.2`), it will automatically round up to 0.
+* If your spread goes below 0 (e.x. `7 - 5 - 4 = -2`), it will automatically round up to 0.
 
 Example:
 ```yaml
 Modify_Spread_When:
-  Zooming: -0.5    # Make the gun more accurate when scoping
-  Sneaking: -0.2
-  Standing: 0.0
-  Walking: 0.15
-  Swimming: 0.15
-  In_Midair: 0.4   # Player is probably jumping, so make them inaccurate
-  Gliding: 0.6     # Player is probably moving super quick, so make them inaccurate
+  Zooming: -5    # Make the gun more accurate when scoping
+  Sneaking: -2
+  Standing: 0
+  Walking: 1.5
+  Swimming: 1.5
+  In_Midair: 4   # Player is probably jumping, so make them inaccurate
+  Gliding: 6     # Player is probably moving super quick, so make them inaccurate
 ```
 
 #### `Changing_Spread`:
@@ -210,9 +210,9 @@ guns that are being sprayed.
   * `Swimming`: \<Double\> 
     * When the shooter is in water (Not 1.13+ player swimming, just if they are in water).
   * `In_Midair`: \<Double\> 
-    * When the shooter is in mid air (Not on the ground).
+    * When the shooter is in mid-air (Not on the ground).
   * `Gliding`: \<Double\> 
-    * When the player is gliding (Using an elytra).
+    * When the player is gliding (Using elytra).
 * `Bounds`:
   * These are the maximum and minimum values for **changing** spread. (CHANGING spread value will always stay within those bounds)
   * `Reset_After_Reach_Bounds`: \<Boolean\>
@@ -223,15 +223,15 @@ guns that are being sprayed.
   * `Maximum_Spread`: \<Double\>
     * The highest changing spread value allowed
 
-Spread is a very important concept for a server. If defines how people use their guns in their
-environment. Some First-Person-Shooters (FPS) don't use spread, and instead rely on a gun's 
+Spread is a very important concept for a server. It defines how people use their guns in their
+environment. Some First-Person-Shooters (FPS) don't use spread, and instead, rely on a gun's 
 [Recoil](#Recoil). Some FPS will use only spread, or a combination of spread and recoil. There
 is no "right" way to do this, but you should make sure that all of your guns are built off of
 the same concept.
 
 ## Recoil
 Recoil moves the player's screen horizontally and/or vertically, then "recovers" back
-to the position the player was looking.
+to the position, the player was looking.
 
 ```yaml
     Recoil:
