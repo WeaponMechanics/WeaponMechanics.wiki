@@ -15,7 +15,7 @@ minecraft handle it.
           Owning_Player: <UUID of player or name of player>
         Potion:
           Color: <ColorType>
-      Gravity: <gravity multiplier>
+      Gravity: <gravity>
       Minimum:
         Speed: <minimum speed of projectile>
         Remove_Projectile_On_Speed_Reached: <true/false>
@@ -27,6 +27,7 @@ minecraft handle it.
         In_Water: <multiplier>
         When_Raining_Or_Snowing: <multiplier>
       Disable_Entity_Collisions: <true/false>
+      Maximum_Alive_Ticks: <ticks>
     Sticky:
       Blocks:
         Allow_Any: <true/false>
@@ -136,21 +137,25 @@ make the projectile float upwards. `0.05` is a good number for this.
     * Whether to remove the projectile when the maximum speed is reached.
 
 #### `Decrease_Motion`:
-Think about speed. You cannot multiply speed by a negative number. A number `(0.0, 1.0)` will slow the
+Think about speed. You cannot multiply the speed by a negative number. A number `(0.0, 1.0)` will slow the
 projectile down. A number `1.0` will keep the projectile at a constant speed. A number `(1.0, ∞)` will
 increase the speed.
 
 * `Base`: \<Double\>
-    * The amount to multiply speed by every tick.
+    * The amount to multiply the speed by every tick.
 * `In_Water`: \<Double\>
-    * The amount to multiply speed by when the projectile is in liquid.
+    * The amount to multiply the speed by when the projectile is in liquid.
 * `When_Raining_Or_Snowing`: \<Double\>
-    * The amount to multiply speed by when it is raining or snowing.
+    * The amount to multiply the speed by when it is raining or snowing.
 
 #### `Disable_Entity_Collisions`: \<Boolean\>
-Allows disabling entity collision checks for performance boost.  
+Allows disabling entity collision checks for a performance boost.  
 If this is `true` only block collisions are checked when ticking this projectile.  
-For example useful when using explosives which doesn't necessarily need to care about entities.  
+For example useful when using explosives that don't necessarily need to care about entities.  
+
+#### `Maximum_Alive_Ticks`: \<Integer\>
+Defines the maximum amount of ticks projectile can be alive.  
+Defaults to `600` which is equal to `30` seconds.
 
 ## Sticky
 Defines to which blocks and entities this projectile can stick to.
