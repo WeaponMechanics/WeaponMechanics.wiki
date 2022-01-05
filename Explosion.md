@@ -22,7 +22,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Height: <Double>
       Rays: <Integer>
     Detonation:
-      Detonate_After_Ticks: <Ticks> 
+      Delay_After_Impact: <Ticks>
       Impact_When:
         Shoot: <Boolean>
         Entity: <Boolean> 
