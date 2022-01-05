@@ -47,6 +47,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Break_Blocks: <Boolean> 
       Spawn_Falling_Block_Chance: <Double>
       Damage_Per_Hit: <Integer>
+      Default_Block_Durability: <Integer>
       Blacklist: <Boolean>
       Block_List:
         - <Material>:<Data>~<Integer>
@@ -207,6 +208,8 @@ This will cause block calculations to be completely skipped, saving some resourc
   * Note that these falling blocks are completely fake, and will not "break" your world in any way
 * `Damage_Per_Hit`: 
   * How much damage to deal to the block. Defaults to 1.
+* `Default_Block_Durability`:
+  * Default durability of each block which isn't defined in `Block_List`
 * `Blacklist`:
   * If true, blocks in `Block_List` cannot be broken (and `Shots_To_Break_Blocks` will be
   used for block durability since they can't be added to the `Block_List`).
