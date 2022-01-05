@@ -114,8 +114,8 @@ means that if your gun has a *high* spread, it will have a *low* accuracy.
           Gliding: <amount> or <amount>%
         Bounds:
           Reset_After_Reaching_Bound: <true/false>
-          Minimum_Spread: <minimum spread>
-          Maximum_Spread: <maximum spread>
+          Minimum: <minimum spread>
+          Maximum: <maximum spread>
 ```
 
 #### `Spread_Image`: 
@@ -218,9 +218,9 @@ guns that are being sprayed.
   * `Reset_After_Reach_Bounds`: \<Boolean\>
     * Use `true` to reset the spread back to `Base_Spread + Starting_Amount`. Otherwise use `false`.
     * Most people will want to use `false` so the spread stays high if people are spraying.
-  * `Minimum_Spread`: \<Double\>
+  * `Minimum`: \<Double\>
     * The lowest changing spread value allowed
-  * `Maximum_Spread`: \<Double\>
+  * `Maximum`: \<Double\>
     * The highest changing spread value allowed
 
 Spread is a very important concept for a server. It defines how people use their guns in their
