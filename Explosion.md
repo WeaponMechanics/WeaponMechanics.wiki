@@ -11,8 +11,8 @@ exposure calculates solid blocks between you and the explosion to determine whet
 ```yaml
   Explosion:
     Disable_Vanilla_Knockback: <Boolean>
-    Explosion_Shape: <Sphere/Cube/Parabola/Default>
     Explosion_Exposure: <Default/Distance/None>
+    Explosion_Shape: <Sphere/Cube/Parabola/Default>
     Explosion_Type_Data:
       Yield: <Double>
       Radius: <Double>
