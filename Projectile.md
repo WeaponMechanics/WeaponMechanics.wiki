@@ -185,7 +185,8 @@ Defines from which blocks and entities this projectile bounces off.
 
 #### `Maximum_Bounce_Amount`: \<Integer\>
 
-The maximum amount this projectile can bounce off from entities and blocks.
+The maximum amount this projectile can bounce off from entities and blocks.  
+Defaults to `1`. Setting value to `-1` means infinite.
 
 #### Blocks:
 * `Allow_Any`: \<Boolean\>
@@ -224,7 +225,8 @@ Defines which blocks and entities the projectile can pass through. This is how y
 
 #### `Maximum_Through_Amount`: \<Integer\>
 
-The maximum amount this projectile can go through entities and blocks.
+The maximum amount of this projectile can go through entities and blocks.  
+Defaults to `1`. Setting value to `-1` means infinite.
 
 #### Blocks:
 * `Allow_Any`: \<Boolean\>
