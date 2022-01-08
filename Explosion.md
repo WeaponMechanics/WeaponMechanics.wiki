@@ -28,7 +28,6 @@ exposure calculates solid blocks between you and the explosion to determine whet
         Shoot: <true/false>
         Entity: <true/false>
         Block: <true/false>
-        Liquid: <true/false>
     Cluster_Bomb:
       Split_Projectile: <ProjectileSerializer> 
       Projectile_Speed: <Double>
