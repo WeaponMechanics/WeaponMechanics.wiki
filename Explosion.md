@@ -10,7 +10,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
 
 ```yaml
   Explosion:
-    Disable_Vanilla_Knockback: <Boolean>
+    Disable_Vanilla_Knockback: <true/False>
     Explosion_Exposure: <Default/Distance/None>
     Explosion_Shape: <Sphere/Cube/Parabola/Default>
     Explosion_Type_Data:
@@ -23,11 +23,12 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Rays: <Integer>
     Detonation:
       Delay_After_Impact: <Ticks>
+      Remove_Projectile_On_Detonation: <true/false>
       Impact_When:
-        Shoot: <Boolean>
-        Entity: <Boolean> 
-        Block: <Boolean> 
-        Liquid: <Boolean> 
+        Shoot: <true/false>
+        Entity: <true/false>
+        Block: <true/false>
+        Liquid: <true/false>
     Cluster_Bomb:
       Split_Projectile: <ProjectileSerializer> 
       Projectile_Speed: <Double>
@@ -44,11 +45,11 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Layers: <Integer> 
       Delay_Between_Layers: <Integer>
     Block_Damage:
-      Break_Blocks: <Boolean> 
+      Break_Blocks: <true/false>
       Spawn_Falling_Block_Chance: <Double>
       Damage_Per_Hit: <Integer>
       Default_Block_Durability: <Integer>
-      Blacklist: <Boolean>
+      Blacklist: <true/false>
       Block_List:
         - <Material>:<Data>~<Integer>
       Shots_To_Break_Blocks:
@@ -131,11 +132,13 @@ second timer.
 
 * `Delay_After_Impact`: 
   * The delay, in ticks, before the explosion occurs.
+* `Remove_Projectile_On_Detonation`:
+  * Whether to remove projectile on detonation.
+  * Should be used when `Impact_When.Shoot: true`.
 * `Impact_When`:
   * `Shoot`: Explosion triggers after shooting. Good for grenades.
   * `Entity`: Explosion triggers after colliding with an entity.
   * `Block`: Explosion triggers after colliding with a **solid** block.
-  * `Fluid`: Explosion triggers after colliding with a fluid.
 
 #### `Cluster_Bomb`:
 Cluster bombs are a fun explosion option that, after the initial explosion, spawns more
