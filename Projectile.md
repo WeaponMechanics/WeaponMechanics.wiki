@@ -59,6 +59,16 @@ minecraft handle it.
           - <EntityType>
           - <EntityType>-<speed multiplier>
           - <etc.>
+      Rolling:
+        Required_Motion_To_Start_Rolling: <speed>
+        Blocks:
+          Allow_Any: <true/false>
+          Default_Speed_Multiplier: <multiplier>
+          Whitelist: <true/false>
+          List:
+            - <Material>
+            - <Material>-<speed multiplier>
+            - <etc.>
     Through:
       Maximum_Through_Amount: <amount>
       Blocks:
@@ -160,7 +170,7 @@ Defaults to `600` which is equal to `30` seconds.
 ## Sticky
 Defines to which blocks and entities this projectile can stick to.
 
-#### Blocks:
+#### `Blocks`:
 * `Allow_Any`: \<Boolean\>
     * If this is true then all blocks are stickable.
     * This overrides `Whitelist` and `List`.
@@ -170,7 +180,7 @@ Defines to which blocks and entities this projectile can stick to.
 * `List`: \<Material list\>
     * [Material](References#materials) list of stickable/unstickable blocks depending on `Whitelist`.
 
-#### Entities:
+#### `Entities`:
 * `Allow_Any`: \<Boolean\>
     * If this is true then all entities are stickable.
     * This overrides `Whitelist` and `List`.
@@ -181,14 +191,14 @@ Defines to which blocks and entities this projectile can stick to.
     * [Entity](References#entities) list of stickable/unstickable entities depending on `Whitelist`.
 
 ## Bouncy
-Defines from which blocks and entities this projectile bounces off.
+Defines from which blocks and entities this projectile bounce off.
 
 #### `Maximum_Bounce_Amount`: \<Integer\>
 
 The maximum amount this projectile can bounce off from entities and blocks.  
 Defaults to `1`. Setting value to `-1` means infinite.
 
-#### Blocks:
+#### `Blocks`:
 * `Allow_Any`: \<Boolean\>
     * If this is true then all blocks are valid.
     * This overrides `Whitelist` and `List`.
@@ -202,9 +212,9 @@ Defaults to `1`. Setting value to `-1` means infinite.
     * `True` = only blocks listed in `List` can be bounced off.
 * `List`: \<Material list\>
     * [Material](References#materials) list of bounceable blocks depending on `Whitelist`.
-    * Second arg is `speed multiplier` which multiplies projectile's current speed with its value.
+    * Second arg is `speed multiplier` which multiplies the projectile's current speed with its value.
 
-#### Entities:
+#### `Entities`:
 * `Allow_Any`: \<Boolean\>
     * If this is true then all entities are valid.
     * This overrides `Whitelist` and `List`.
@@ -218,7 +228,17 @@ Defaults to `1`. Setting value to `-1` means infinite.
     * `True` = only entities listed in `List` can be bounced off.
 * `List`: \<EntityType list\>
     * [Entity](References#entities) list of bounceable entities depending on `Whitelist`.
-    * Second arg is `speed multiplier` which multiplies projectile's current speed with its value.
+    * Second arg is `speed multiplier` which multiplies the projectile's current speed with its value.
+
+#### `Rolling`:
+This is useful for grenades for example. First, you want them to bounce off walls and
+when the motion gets low enough they'll just start rolling on the ground. When the motion of the projectile decreases to near `0`, it is automatically sticked to the current block below.
+
+* `Required_Motion_To_Start_Rolling`: \<Double\>
+    * Defines the required motion to start rolling.
+    * When the speed of projectile goes below this value, it will start rolling instead of bouncing
+* `Blocks`: \<Blocks\>
+    * Same as above `Blocks` configuration, but used with rolling and the speed multiplier is based on the block below the projectile.
 
 ## Through
 Defines which blocks and entities the projectile can pass through. This is how you define bullet penetration.
@@ -228,7 +248,7 @@ Defines which blocks and entities the projectile can pass through. This is how y
 The maximum amount of this projectile can go through entities and blocks.  
 Defaults to `1`. Setting value to `-1` means infinite.
 
-#### Blocks:
+#### `Blocks`:
 * `Allow_Any`: \<Boolean\>
     * If this is true then all blocks are valid.
     * This overrides `Whitelist` and `List`.
@@ -239,12 +259,12 @@ Defaults to `1`. Setting value to `-1` means infinite.
       to this value.
 * `Whitelist`: \<Boolean\>
     * Whether the use `List` as whitelist or blacklist.
-    * `True` = only blocks listed in `List` can be pass through.
+    * `True` = only blocks listed in `List` can be passed through.
 * `List`: \<Material list\>
     * [Material](References#materials) list of valid blocks depending on `Whitelist`.
-    * Second arg is `speed multiplier` which multiplies projectile's current speed with its value.
+    * Second arg is `speed multiplier` which multiplies the projectile's current speed with its value.
 
-#### Entities:
+#### `Entities`:
 * `Allow_Any`: \<Boolean\>
     * If this is true then all entities are valid.
     * This overrides `Whitelist` and `List`.
@@ -255,7 +275,7 @@ Defaults to `1`. Setting value to `-1` means infinite.
       to this value.
 * `Whitelist`: \<Boolean\>
     * Whether the use `List` as whitelist or blacklist.
-    * `True` = only entities listed in `List` can be pass through.
+    * `True` = only entities listed in `List` can be passed through.
 * `List`: \<EntityType list\>
     * [Entity](References#entities) list of valid entities depending on `Whitelist`.
-    * Second arg is `speed multiplier` which multiplies projectile's current speed with its value.
+    * Second arg is `speed multiplier` which multiplies the projectile's current speed with its value.
