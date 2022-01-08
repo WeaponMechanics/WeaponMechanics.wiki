@@ -12,6 +12,7 @@
     Burst:
       Shots_Per_Burst: <amount>
       Ticks_Between_Each_Shot: <ticks>
+    Consume_Item_On_Shoot: <true/false>
     Spread: <SpreadSerializer> # Scroll down for more information
     Recoil: <RecoilSerializer> # Scroll down for more information
     Mechanics: <MechanicsSerializer>
@@ -75,9 +76,13 @@ while only shooting the gun once.
     * If you are using burst, what is the point of shooting 1 projectile?
 * `Ticks_Between_Each_Shot`: \<Integer\>
   * The amount of time, in ticks, between each bullet.
-  * For most use cases, this number should be less then 20.
+  * For most use cases, this number should be less than 20.
   * 20 ticks = 1 second.
   
+#### `Consume_Item_On_Shoot`: \<Boolean\>
+When set to `true`, this will consume one weapon item on shoot.  
+The main purpose of this is to be used with things such as grenades.  
+
 ## Spread:
 Spread is used to define how "random" a bullet's path is. You obviously don't want a bullet to fly perfectly
 straight every time. You can replicate video games by making guns less accurate if the player is moving or jumping, 
