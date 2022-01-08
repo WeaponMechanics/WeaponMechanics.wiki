@@ -87,6 +87,7 @@ minecraft handle it.
           - <EntityType>
           - <EntityType>-<speed multiplier>
           - <etc.>
+    Mechanics: <MechanicsSerializer>
 ```
 
 #### Projectile: \<path to another Projectile key\>
@@ -279,3 +280,7 @@ Defaults to `1`. Setting value to `-1` means infinite.
 * `List`: \<EntityType list\>
     * [Entity](References#entities) list of valid entities depending on `Whitelist`.
     * Second arg is `speed multiplier` which multiplies the projectile's current speed with its value.
+
+## Mechanics:
+Casts mechanics to projectile's location. Useful when you want to make beeping for a grenade.  
+See [the wiki for mechanics](General#mechanics)
