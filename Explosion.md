@@ -33,6 +33,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Projectile_Speed: <Double>
       Number_Of_Bombs: <Integer> 
       Number_Of_Splits: <Integer> 
+      Detonation: <DetonationSerializer>
     Airstrike:
       Dropped_Projectile: <ProjectileSerializer>
       Minimum_Bombs: <Integer> 
@@ -43,6 +44,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Maximum_Distance_From_Center: <Double>
       Layers: <Integer> 
       Delay_Between_Layers: <Integer>
+      Detonation: <DetonationSerializer>
     Block_Damage:
       Break_Blocks: <true/false>
       Spawn_Falling_Block_Chance: <Double>
@@ -156,6 +158,8 @@ more randomized.
     * The number of times an explosions should split off into more explosions.
     * For most uses, this number can be 1.
     * This can be looked at like recursion. 
+  * `Detonation:`
+    * Same as detonation [above](#detonation), but this is only used for bombs after the first split
 
 #### `Airstrike`:
 An air-strike is a dropping of explosives from the sky. This is generally used for flare guns. For
@@ -193,6 +197,8 @@ carpet bombing, or gas bombing (Mojang does not comply with the Geneva conventio
     * Defaults to `1`.
   * `Delay_Between_Layers`:
     * This is the delay, in ticks, between each layer defined in `Layers`.
+  * `Detonation:`
+    * Same as detonation [above](#detonation), but this is only used for the actual airstrike bombs
 
 #### `Block_Damage`:
 `Block_Damage` allows control over how damage applies to blocks. For example, if you only
