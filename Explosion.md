@@ -25,7 +25,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Delay_After_Impact: <Ticks>
       Remove_Projectile_On_Detonation: <true/false>
       Impact_When:
-        Shoot: <true/false>
+        Spawn: <true/false>
         Entity: <true/false>
         Block: <true/false>
     Cluster_Bomb:
@@ -133,9 +133,9 @@ second timer.
   * The delay, in ticks, before the explosion occurs.
 * `Remove_Projectile_On_Detonation`:
   * Whether to remove projectile on detonation.
-  * Should be used when `Impact_When.Shoot: true`.
+  * Should be used when `Impact_When.Spawn: true`.
 * `Impact_When`:
-  * `Shoot`: Explosion triggers after shooting. Good for grenades.
+  * `Spawn`: Explosion triggers after spawning. Good for grenades.
   * `Entity`: Explosion triggers after colliding with an entity.
   * `Block`: Explosion triggers after colliding with a **solid** block.
 
