@@ -206,11 +206,11 @@ recommendation to use `Drop_Item: true`, `Swap_Hands: true`, and `Arm_Swing_Anim
   * So this will cancel fishing rods, bows, foods, potions if that is your gun item.
   * Cancelling this will cause the weapon model to pop up and down more often.
 * `Drop_Item`: \<Boolean\>
-  * Cancels people from dropping their gun.
+  * Cancels people from dropping their guns.
 * `Swap_Hands`: \<Boolean\>
-  * Cancels people swapping weapons from main hand to offhand and vice versa.
+  * Cancels people swapping weapons from the main hand to offhand and vice versa.
 * `Arm_Swing_Animation`: \<Boolean\>
   * Cancels the arm swing animation.
-  * This plays on many events, but mainly on interacting with doors and dropping items.
+  * This only cancels the arm swing animation visibility for other players, not for the shooter.
 
 [colors]: https://github.com/DeeCaaD/WeaponMechanics-wiki/wiki/General#message-color-codes 
