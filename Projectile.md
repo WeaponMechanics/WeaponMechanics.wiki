@@ -124,10 +124,15 @@ Defines the appearance and movement of the projectile
 
 What the projectile appears as, which is either an entity or invisible.  
 For entity types, check [references](References#entities).  
-If you want the projectile to be invisible, use `"invisible"`. Using `invisible` has better performance since pitch and yaw calculations aren't required and there isn't need to send movement packets of the entity.  
+If you want the projectile to be invisible, use `"invisible"`. Using `invisible` has better performance since pitch and yaw calculations aren't required and there isn't a need to send movement packets of the entity.  
 
 #### `Projectile_Item_Or_Block`: \<ItemSerializer\>
-This is the data used if the projectile type is `"falling_block"` or `"dropped_item"`.  
+The extra data `Type` requires or is optional to use.
+* `falling_block`, `dropped_item`
+  * Requires this data and the entity is represented as the serializer item's type
+* `armor_stand`
+  * Optional data. Item is set to armor stand head, the entity is set invisible and offset is added so that armor stand head is at the correct location
+
 This just uses the [item serializer](General#item-serializer).  
 
 #### `Gravity`: \<Double\>
