@@ -482,50 +482,20 @@ Potion_Effects:
 #### `Firework`:
 ```yaml
 Firework:
-  Firework_Type: <Firework.Type>
-  Flight_Time: <ticks>
-  Flicker: <true/false>
-  Trail: <true/false>
   Location_Adjuster: <x>~<y>~<z>
-  Colors:
-  - <ColorSerializer>,<etc.>
-  - <etc.>
-  Fade_Colors:
-  - <ColorSerializer>,<etc.>
-  - <etc.>
+  Item: <ItemSerializer>
 ```
 
-* `Firework_Type`: \<Firework.Type\>
-  * Defines the firework type when it explodes.
-  * Available firework types:
-    * `BALL`
-    * `BALL_LARGE`
-    * `STAR`
-    * `BURST`
-    * `CREEPER`
-* `Flight_Time`: \<Integer\>
-  * Defines how many ticks firework will travel before exploding.
-  * `0` to explode instantly.
-* `Flicker`: \<Boolean\>
-  * `false` to disable firework flickering.
-  * This is a flicking visual effect on the particles.
-  * Defaults to `true`.
-* `Trail`: \<Boolean\>
-  * `true` to enable firework trail.
-  * This is a line of particles that follows the firework rocket.
-  * Defaults to `false`.
 * `Location_Adjuster`:
   * Adjusts the firework spawn location based on entity who caused firework to spawn.
   * `1.0` is equal to 1 block
   * `x` positive number means `right` and negative `left`
   * `y` positive number means `up` and negative `down`
   * `z` positive number means `forward` and negative `backward`
-* `Colors`:
-  * Defines the colors this firework will use.
-  * Check [this](#color) to see how colors work.
-* `Fade_Colors`:
-  * Defines the fading colors this firework will use.
-  * Check [this](#color) to see how colors work.
+* `Item`: <ItemSerializer>
+  * This just uses the [item serializer](#item-serializer).  
+  * It is required that firework options are used.  
+  * `Power` is used as flight time in ticks
 
 #### `Movement`:
 ```yaml
