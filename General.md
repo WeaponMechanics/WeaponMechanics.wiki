@@ -418,9 +418,9 @@ These messages are sent to boss bar. They can stack over each other.
 ```yaml
 Sounds:
 - <sound>-<volume>-<pitch>,<etc.>
-- <sound>-<volume>-<pitch>-<delay>-<pitchNoise>,<etc.>
-- custom:<sound>-<volume>-<pitch>,<etc.>
-- custom:<sound>-<volume>-<pitch>-<delay>-<pitchNoise>,<etc.>
+- <sound>-<volume>-<pitch>-<delay>-<pitchNoise>
+- custom:<sound>-<volume>-<pitch>
+- custom:<sound>-<volume>-<pitch>-<delay>-<pitchNoise>
 - <etc.>
 ```
 
@@ -465,28 +465,30 @@ Sounds:
 #### `Potion_Effects`: \<String List\>
 ```yaml
 Potion_Effects:
-- <PotionEffectType>-<duration in ticks>-<amplifier>,<etc.>
-- <PotionEffectType>-<duration in ticks>-<amplifier>-<allow particles>-<produce more particles>,<icon>,<etc.>
+- <PotionEffectType>-<Duration>-<Level>
+- <PotionEffectType>-<Duration>-<Level>-<Allow Particles>-<Extra Particles>-<Icon>
 - <etc.>
 ```
 
-#### `<PotionEffectType>-<duration in ticks>-<amplifier>-<allow particles>-<produce more particles>,<icon>`:
-
 * `PotionEffectType`: \<PotionEffectType\>
-  * The potion effect to add.
+  * Which potion effect should be used.
   * See list of available potion effects [here](References#potion-effects).
-* `duration in ticks`: \<Integer\>
-  * Defines the amount of ticks potion effect is added for entity.
-* `amplifier`: \<Integer\>
-  * Defines the amplifier of potion effect. Basically what level the potion effect is.
-* `allow particles`: \<Boolean\>
-  * `False` means that this potion effect will not produce any particles.
-  * It is optional to use allow particles.
-* `produce more particles`: \<Boolean\>
-  * `True` means that this potion effect will produce more particles.
-  * This requires `allow particles` to be `true`.
-  * It is optional to use produce more particles.
-* `icon`: \<Boolean\>
+  * This is a required option. 
+* `Duration`: \<Integer\>
+  * The amount of time in ticks that the potion will be applied.
+  * 20 ticks = 1 second.
+  * This is a required option. 
+* `Level`: \<Integer\>
+  * Which level should be used.
+  * Should be at least level 1.
+  * This is a required option. 
+* `Allow Particles`: \<Boolean\>
+  * `false` means that the effected mobs/players will not have any potion particles floating around them.
+  * Defaults to `true`
+* `Extra Particles`: \<Boolean\>
+  * `true` means that this potion effect will produce more particles.
+  * This requires `Allow Particles` to be `true`.
+* `Icon`: \<Boolean\>
   * Defines whether the potion effect icon is shown in screen corner.
   * Only available in server version 1.14 and newer.
   * It is optional to use icon.
