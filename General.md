@@ -323,7 +323,9 @@ Message:
   Title:
     Title: <title>
     Subtitle: <subtitle>
-    Time: <fade in ticks>-<stay ticks>-<fade out ticks>
+    Fade_In: <ticks>
+    Stay: <ticks>
+    Fade_Out: <ticks>
   Boss_Bar:
     Title: <title>
     Bar_Color: <BarColor>
@@ -344,13 +346,12 @@ This message is sent for the player in chat.
   * The message to send.
 * `Click`: \<ClickEvent.Action\>-\<String\>
   * Add click event for chat message. The second string defines what value is given for click.
-    * For example `Click: "SUGGEST_COMMAND-weaponmechanics help"` would suggest `weaponmechanics help` command.
+    * For example `Click: "SUGGEST_COMMAND-wm help"` would insert `/wm help` into the player's chatbox.
   * Available click actions:
-    * `OPEN_URL`
-    * `OPEN_FILE`
-    * `RUN_COMMAND`
-    * `SUGGEST_COMMAND`
-    * `COPY_TO_CLIPBOARD`
+    * `OPEN_URL`: Forces the user to click on a link. This does not force open a web browser, but it does "pause" the player to show them the link.
+    * `RUN_COMMAND`: Forces the player to execute a command.
+    * `SUGGEST_COMMAND`: Inserts the command into the player's chatbox.
+    * `COPY_TO_CLIPBOARD`: Copies the text to the player's clipboard.
 * `Hover_Text`: \<String\>
   * The text shown when hovering mouse over chat message.
 
@@ -371,17 +372,20 @@ right into middle of the screen.
   * The message to send as title, this is shown bigger in player screen than subtitle.
 * `Subtitle`: \<String\>
   * The message to send as subtitle.
-* `Time`: \<Integer\>-\<Integer\>-\<Integer\>
-  * Defines the fade in, stay and fade out time in ticks.
-  * For example `Time: 5-20-5` would make the title and subtitle fade in for `5` ticks, 
-    stay on screen for `20` ticks and then fade out for `5` ticks.
+* `Fade_In`: \<Integer\>
+  * The amount of time, in ticks, for the message to fade into view.
+* `Stay: \<Integer\>
+  * The amount of time, in ticks, for the message to stay at full boldness.
+  * You can find the total time a message is on screen by adding `Fade_In + Stay + Fade_Out = Total`
+* `Fade_Out`: \<Integer\>
+  * The amount of time, in ticks, for the message to fade out of view.
 
 #### `Boss_Bar`:
 These messages are sent to boss bar. They can stack over each other.
 **This feature is only available in 1.9 and newer server versions!**
 
 * `Title`: \<String\>
-  * The boss bar message.
+  * The boss bar message, which is displayed above the actual health bar.
 * `Bar_Color`: \<BarColor\>
   * Defines the boss bar color.
   * Available bar colors:
@@ -434,6 +438,7 @@ Sounds:
   * Defines the noise for pitch. Basically if pitch noise is `0.1` and pitch is `1.0`
     then when sound is played the pitch can be anything between `0.9` and `1.1`.
   * It is optional to use pitch noise.
+  * This is very useful for gun sounds since it can add a little bit of variation to the sound.
 
 Simple example to play vanilla sounds:
 ```yaml
