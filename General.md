@@ -1,3 +1,10 @@
+## Contents
+* [Item Serializer](#Item-Serializer)
+* [Message Color Codes](#Message-Color-Codes)
+* [Color Serializer](#Color-Serializer)
+* [Trigger](#Trigger)
+* [Mechanics](#Mechanics)
+
 ## Item Serializer
 ```yaml
 Item:
