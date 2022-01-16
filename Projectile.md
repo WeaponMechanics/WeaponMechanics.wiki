@@ -22,7 +22,7 @@ minecraft handle it.
       Maximum:
         Speed: <maximum speed of projectile>
         Remove_Projectile_On_Speed_Reached: <true/false>
-      Decrease_Motion:
+      Drag:
         Base: <multiplier>
         In_Water: <multiplier>
         When_Raining_Or_Snowing: <multiplier>
@@ -121,23 +121,21 @@ my_projectile:
 Defines the appearance and movement of the projectile
 
 #### `Type`: \<ProjectileType\>
-
-What the projectile appears as, which is either an entity or invisible.  
-For entity types, check [references](References#entities).  
-If you want the projectile to be invisible, use `"invisible"`. Using `invisible` has better performance since pitch and yaw calculations aren't required and there isn't a need to send movement packets of the entity.  
+Which entity does the projectile look like? It can look like an arrow, a snowball, a fireball, an end dragon, or any kind of entity type you want.
+Projectiles can also be hidden by using `"invisible"` for this option (This helps save some CPU performance). For a list of entites, check
+[here](References#entities).
 
 #### `Projectile_Item_Or_Block`: \<ItemSerializer\>
-The extra data `Type` requires or is optional to use.
-* `falling_block`, `dropped_item`
-  * Requires this data and the entity is represented as the serializer item's type
-* `armor_stand`
-  * Optional data. Item is set to armor stand head, the entity is set invisible and offset is added so that armor stand head is at the correct location
+Some entities can use an item for extra data. A `DROPPED_ITEM` ***requires*** it to determine which item to drop. `FALLING_BLOCK`
+***requires*** it to determine which block to use. `ARMOR_STAND` will add any item here on it's head. The armor stand is very useful
+for showing custom ammo models, like a rocket for an RPG. 
 
-This just uses the [item serializer](General#item-serializer).  
+This uses the [item serializer](General#item-serializer).  
 
 #### `Gravity`: \<Double\>
-How much vertical deceleration to apply. Negative numbers
-make the projectile float upwards. `0.05` is a good number for this.
+This defines the vertical acceleration. Positive numbers make the projectile fall down over time, and negative numbers
+make the projectile float up over time. Vanilla Minecraft uses `10.0` here. Earth's gravity is about `9.8`, and the Moon's
+gravity is about `1.6`. Using `0` will make the projectile float in a straight line.
 
 #### `Minimum`:
 * `Speed`: \<Double\>
@@ -152,10 +150,12 @@ make the projectile float upwards. `0.05` is a good number for this.
 * `Remove_Projectile`: \<Boolean\>
     * Whether to remove the projectile when the maximum speed is reached.
 
-#### `Decrease_Motion`:
-Think about speed. You cannot multiply the speed by a negative number. A number `(0.0, 1.0)` will slow the
-projectile down. A number `1.0` will keep the projectile at a constant speed. A number `(1.0, ∞)` will
-increase the speed.
+#### `Drag`:
+Drag allows you to multiply projectile velocity by a number every tick. Of course, this means that you cannot 
+use a negative number, since that will cause the projectile to "flip-flop" back and fourth. Since we want the
+projectile to slow down, we should use a number between `0.0` and `1.0` (But you probably want to keep this 
+between `0.9` and `1.0`, otherwise the projectile may slow down too quickly). Using exactly `1.0` will keep 
+speed constant, and using any number above `1.0` will increase speed over time. 
 
 * `Base`: \<Double\>
     * The amount to multiply the speed by every tick.
@@ -165,16 +165,17 @@ increase the speed.
     * The amount to multiply the speed by when it is raining or snowing.
 
 #### `Disable_Entity_Collisions`: \<Boolean\>
-Allows disabling entity collision checks for a performance boost.  
-If this is `true` only block collisions are checked when ticking this projectile.  
-For example useful when using explosives that don't necessarily need to care about entities.  
+Setting this to `true` will stop the projectile from colliding with entities. This is useful for providing
+a CPU performance boost to your projectile, but it will disable all entity interacts (YES, that includes
+damaging entities!!!). You should probably only use this with grenades, since they don't need to be able to
+hit entities. 
 
 #### `Maximum_Alive_Ticks`: \<Integer\>
-Defines the maximum amount of ticks projectile can be alive.  
+Defines the maximum amount of time, in ticks, in which projectile can be alive.  
 Defaults to `600` which is equal to `30` seconds.
 
 ## Sticky
-Defines to which blocks and entities this projectile can stick to.
+Defines which blocks and entities this projectile can stick to.
 
 #### `Blocks`:
 * `Allow_Any`: \<Boolean\>
