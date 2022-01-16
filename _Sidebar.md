@@ -9,8 +9,9 @@
   * [[Explosion]]
   * [[Scoping]]
   * [[Firearms]]
-  * [[General]]
+
 # Other
+  * [[General]]
   * [Commands](Commands-and-Permissions)
   * [[Protections]]
   * [[Changelog]]
