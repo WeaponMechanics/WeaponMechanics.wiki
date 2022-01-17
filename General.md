@@ -417,7 +417,7 @@ These messages are sent to boss bar. They can stack over each other.
 #### `Sounds`: \<String List\>
 ```yaml
 Sounds:
-- <sound>-<volume>-<pitch>,<etc.>
+- <sound>-<volume>-<pitch>
 - <sound>-<volume>-<pitch>-<delay>-<pitchNoise>
 - custom:<sound>-<volume>-<pitch>
 - custom:<sound>-<volume>-<pitch>-<delay>-<pitchNoise>
@@ -438,6 +438,8 @@ Sounds:
   * Defines how fast the sound is played.
   * Pitch has to be between `0.5` and `2.0`. `0.5` means sound is played in half speed 
     and `2.0` again means that sound is played in double speed.
+  * `1.0` is the default pitch.
+  * It is optional to use pitch.
 * `delay`: \<Integer\>
   * Defines the amount of ticks this sound is delayed.
   * It is optional to use delay.
