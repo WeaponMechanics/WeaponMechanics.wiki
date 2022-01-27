@@ -17,8 +17,7 @@
   * [References](References)
   
 ## Tutorials
-  * [Installation]()
-  * [Resource Pack Help]()
+  * This is a W.I.P.
 
 ## Getting Started
 
@@ -26,7 +25,7 @@ To install the plugin:
 1. Download both `WeaponMechanics-x-x-x.jar` AND `MechanicsCore-x-x-x.jar` from [releases](https://github.com/WeaponMechanics/MechanicsMain/releases/latest).
 2. Add both of those files to the `YourServer > plugins` folder
     1. If your server is on your computer, you can just drag and drop
-    2. For servers you bought online, you should use an FTP access like Filezilla. 
+    2. For servers you bought online, use an FTP access like Filezilla. 
 3. Run your server (Usually using `start.bat`, or the server's `Start` button)
 
 Now you'll notice a notice a new folder at `YourServer > plugins > WeaponMechanics`. In there, you will
@@ -35,12 +34,9 @@ be able to add/change configurations.
 ## Frequently Asked Questions
 > **There is an error in the console when the plugin starts!**
 
-This may be either because you forgot to install [MechanicsCore], *or* because you made an error in your config. 
-Make sure to watch the [WeaponMechanics installation tutorial](youtube).
-
 If there is an error in your config, chances are, WeaponMechanics is trying to tell you exactly the mistake you made. 
-Make sure to look out for lines starting with `[Server thread/ERROR]: [MechanicsCore]`, as these will give you more 
-information on what went wrong.
+Make sure to look out for lines starting with `[Server thread/ERROR]: [WeaponMechanics]`, as these will give you more 
+information about what went wrong.
 
 Sometimes, an error can also be a YAML formatting issue. Make sure to use notepad++ to edit `.yml` files! Common issues:
   * Using tabs instead of spaces (notepad++ fixes this for you)
@@ -51,16 +47,16 @@ Sometimes, an error can also be a YAML formatting issue. Make sure to use notepa
 
 If you are unsure if your YAML file is correctly formatted, try using a [YAML Validator](https://jsonformatter.org/yaml-validator). 
   
-Now that you have tried EVERYTHING possible, you should [get in contact with us]()
+Now that you have tried EVERYTHING possible, you should [get in contact with us](https://discord.gg/ERVgpfg)
 so we can help fix your issue.
   
-> **Can you add gun (Insert Gun Here)?**  
+> **Can you add gun a Minigun, or a Flamethrower, or a (Insert Gun Here)?**  
 
-This plugin is programmed so people can be creative and design their own weapons.
-The default weapons exist to give people inspiration, not for you to build your server around.
-If you do not want to make the weapons yourself, somebody may be willing to commission a weapon pack for you (Try looking on MCMarket).
+Sorry, but no. This plugin was programmed to allow people to design their own weapons with 100% customization. The weapons
+we provide for you are to give your inspiration to build you own guns. If you are unwilling/unable to design your own weapons,
+you can try to commission someone to design your weapons (Try looking on MCMarket, or asking in our Discord).
 
 > **I think I found a bug, where can I report it?**
 
-We prefer you make bug reports on the [github](), so it is easier for everyone to keep track
-of issues and when they are fixed. You can also make feature requests on the github.
+Make all of your bug reports on the [github](https://github.com/WeaponMechanics/MechanicsMain/issues/new/choose). You can also
+report performance problems and make feature requests. 
