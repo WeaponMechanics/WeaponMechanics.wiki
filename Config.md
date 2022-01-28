@@ -23,10 +23,9 @@ Disabled_Trigger_Checks:
   Drop_Item: <Boolean>
   Swap_Main_And_Hand_Items: <Boolean>
 
-Disabled_Events:
-  Projectile_Move_Event: <Boolean>
-
 Recoil_Millis_Between_Rotations: <Integer>
+
+Check_For_New_Player_Rate: <Integer>
 
 Explosions:
   Cuboid:
@@ -108,13 +107,12 @@ Defines which messages to log.
 Defines which triggers shouldn't be calculated. Disabling triggers that you do not use may improve performance 
 by the *smallest amount*, but I personally recommend you don't use this.
 
-#### `Disabled_Events`:
-Defines which events shouldn't be calculated. Disabling these events may improve performance, but it can break
-compatibility with other plugins. Use with care.
-
 #### `Recoil_Millis_Between_Rotations`: \<Integer\>
 Defines how smooth weapon screen recoil is. Lower values means smoother recoil, but slightly worse performance.
 It is recommended to use values divisible by 5.
+
+#### `Check_For_New_Player_Data`: \<Integer\>
+Defines how often a shot projectile checks to see if a new player can see it. Higher values improve performance.
 
 #### `Explosions`:
 Determines how "random" the explosions look. This effect looks best for smaller explosions. 
@@ -170,13 +168,7 @@ Defines each entity hitbox. Some ideas for you:
 #   2: Warnings (Suggested)
 #   3: Debug
 Debug_Level: 2
-
-# This feature is currently incomplete, and will be added in a future update.
-#
-# Statistic tracking mostly exists for leaderboards. Currently the following
-# statistics are tracked. In the future, more may be tracked.
-#  - kills (per weapon)
-Statistic_Tracker: "INCOMPLETE, DO NOT USE"
+Print_Traces: false
 
 # Notifies you when there is an update. Major updates are exactly that: Major
 # changes to the codebase, or a large number of changes. A minor is generally
@@ -188,6 +180,20 @@ Update_Checker:
     Major: 1
     Minor: 1
     Patch: 1
+
+# Automatically download MechanicsCore when not already installed.
+Mechanics_Core_Download:
+  Enabled: true
+  Connection_Timeout: 10
+  Read_Timeout: 30
+
+# Automatically down resource pack if wanted.
+Resource_Pack_Download:
+  Enabled: true  # even when this is false, you can use "Automatically_Send_To_Player"
+  Link: "https://raw.githubusercontent.com/WeaponMechanics/MechanicsMain/master/WeaponMechanicsResourcePack.zip"
+  Connection_Timeout: 10
+  Read_Timeout: 30
+  Automatically_Send_To_Player: true
 
 # If you don't use a specific trigger, it can be disabled here. The performance
 # boost is minor, but it's here if you need it.
@@ -204,15 +210,15 @@ Disabled_Trigger_Checks:
   Drop_Item: false
   Swap_Main_And_Hand_Items: false
 
-# You can disable certain events to improve performance. Any addons that use
-# these events will break.
-Disabled_Events:
-  Projectile_Move_Event: false
-
 # This defines how smooth weapon recoil is. Lower values means smoother recoil,
-# but more packets sent. In default minecraft this value would be 50. In WM, it
+# but more packets sent. In default minecraft this value would be 50 (1 tick). In WeaponMechanics, it
 # can be lower. It is recommended to use values divisible by 5.
 Recoil_Millis_Between_Rotations: 5
+
+# Defines the new player check rate for fake entities.
+# For example fake entities are used with projectiles.
+# Use ticks, 20 ticks = 1 second.
+Check_For_New_Player_Rate: 50
 
 # These options define how "random" the explosions are. It doesn't effect block
 # regeneration. These effects don't look very pretty on larger explosions, but
@@ -231,17 +237,14 @@ Explosions:
 # These are the symbols used for various weapon states.
 Placeholder_Symbols:
   REVOLVER:
-    Open: "□"
-    Close: "■"
-    Ready: ""
+    Open: " □"
+    Close: " ■"
   PUMP:
-    Open: "□"
-    Close: "■"
-    Ready: ""
+    Open: " □"
+    Close: " ■"
   LEVER:
-    Open: "□"
-    Close: "■"
-    Ready: ""
+    Open: " □"
+    Close: " ■"
   Reload: "ᴿ"
   Selective_Fire:
     SINGLE: "S"
@@ -300,7 +303,7 @@ Damage:
     Sprinting: 0.05
     In_Midair: 0.03
   Critical_Points:
-    HEAD: 0.05
+    HEAD: 2.0 # Always double damage on head
     BODY: 0.0
     ARMS: -0.005
     LEGS: -0.005
@@ -781,5 +784,68 @@ Entity_Hitboxes:
     ARMS: true
     LEGS: 0.25
     FEET: 0.125
+  ZOMBIFIED_PIGLIN:
+    Horizontal_Entity: false
+    HEAD: 0.25
+    BODY: 0.375
+    ARMS: true
+    LEGS: 0.25
+    FEET: 0.125
+  PIGLIN:
+    Horizontal_Entity: false
+    HEAD: 0.25
+    BODY: 0.375
+    ARMS: true
+    LEGS: 0.25
+    FEET: 0.125
+  STRIDER:
+    Horizontal_Entity: false
+    HEAD: 0.0
+    BODY: 0.5
+    ARMS: false
+    LEGS: 0.3
+    FEET: 0.2
+  HOGLIN:
+    Horizontal_Entity: true
+    HEAD: 0.0
+    BODY: 0.6
+    ARMS: false
+    LEGS: 0.35
+    FEET: 0.05
+  ZOGLIN:
+    Horizontal_Entity: true
+    HEAD: 0.0
+    BODY: 0.6
+    ARMS: false
+    LEGS: 0.35
+    FEET: 0.05
+  PIGLIN_BRUTE:
+    Horizontal_Entity: false
+    HEAD: 0.25
+    BODY: 0.375
+    ARMS: true
+    LEGS: 0.25
+    FEET: 0.125
+  AXOLOTL:
+    Horizontal_Entity: true
+    HEAD: 0.0
+    BODY: 0.65
+    ARMS: false
+    LEGS: 0.35
+    FEET: 0.0
+  GLOW_SQUID:
+    Horizontal_Entity: true
+    HEAD: 0.0
+    BODY: 1.0
+    ARMS: false
+    LEGS: 0.0
+    FEET: 0.0
+  GOAT:
+    Horizontal_Entity: true
+    HEAD: 0.0
+    BODY: 0.6
+    ARMS: false
+    LEGS: 0.3
+    FEET: 0.1
 ```
 </details>
