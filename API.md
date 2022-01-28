@@ -5,6 +5,7 @@ This page is for developers. If you are not a Java developer, [click here](Home)
 * [Cloning Repository](#Cloning-Repository)
 * [WeaponMechanicsAPI](#WeaponMechanicsAPI)
 * [Weapon Events](#Events)
+* [Projectile Scripts](#Projectile-Scripts)
 * [Config Serialization](#Config-Serialization)
 
 ## Maven Repository
@@ -69,7 +70,8 @@ WeaponMechanics has player wrappers. Use `WeaponMechanics.getEntityWrapper(entit
 want to get `HandData` (use `IEntityWrapper#getMainHandData()` and `IEntityWrapper#getOffHandData()`). 
 
 #### Generating/Giving weapon items
-The `InfoHandler` handles weapon generation. Use `WeaponMechanics.getWeaponHandler().getInfoHandler()`. 
+The `InfoHandler` handles weapon generation. Use `WeaponMechanics.getWeaponHandler().getInfoHandler()`. It
+can also be used to check if an existing `ItemStack` is a WeaponMechanics weapon.
 
 #### Spawning Projectiles
 Perhaps after implementing your own custom projectile, or using one of the premade projectile classes, 
@@ -90,43 +92,10 @@ All events are subclasses of the `WeaponEvent`, so all events inherit the follow
 * `LivingEntity getShooter()` - Returns the nonnull living entity that caused the event
 * `EntityType getShooterType()` - Returns the result of `getShooter().getType()`
 
-Some events are split into 2 parts, the *pre-event* and the *event*. The *pre-event*
-is fired before most calculations happen (Excluding [protection checks]). By cancelling
-a *pre-event*, WeaponMechanics skips doing to calculations necessary to complete the task (saving cpu power).
-*Events* generally allow more control over what is happening (e.g. Changing the amount of damage a weapon does).
-
-Some events can be disabled in configuration to save resources, like the [ProjectileMoveEvent](#ProjectileMoveEvent).
-By default, every event is enabled. If your plugin requires the usage of one of these events, I suggest either having
-your plugin set that config value manually, or add something like this into your plugin:
-```java
-public class MyWeaponMechanicsAddon extends JavaPlugin {
-    @Override
-    public void onEnable() {
-        
-        // Change this to whichever event you use
-        String event = "Projectile_Move_Event";
-
-        Configuration config = WeaponMechanics.getBasicConfigurations();
-        if (config.getBoolean("Disable_Events." + event)) {
-            getLogger().log(Level.SEVERE, "Misconfiguration in WeaponMechanic's config.yml");
-            getLogger().log(Level.SEVERE, "In order to fix, set \"Disable_Events.Projectile_Move_Event: false\"");
-            getLogger().log(Level.SEVERE, "Disabling plugin to avoid error");
-            // Missing implementation
-        }
-    }
-}
-```
-
-#### ProjectileMoveEvent
-This event is called after a projectile has moved. Be careful with this
-event, it is called once every tick per projectile. If your plugin relies on
-this event, make sure to tell everybody who uses your plugin to make sure that
-in `server > plugins > WeaponMechanics > config.yml`, `Disabled_Events.Projectile_Move_Event`
-is set to false (It is false by default, so there should be no worries).
-
-* `ICustomProjectile getProjectile()` - Gets the custom projectile involved with this event
-* `Location getLocation()` - Gets the current location of the projectile
-* `Location getLastLocation()` - Gets the previous location the projectile
+Many events are split into 2 parts, the *pre-event* (The class with be prefixed with "Pre") and the *event*. The *pre-event*
+is fired before most calculations happen (Excluding [protection checks](Protections)). By cancelling
+a *pre-event*, WeaponMechanics skips the calculations necessary to complete the task (This is done to save CPU power. Think about 
+the amount of resources it takes to calculate an explosion). *Events* generally allow more control over what is happening (e.g. Changing the amount of damage a weapon does).
 
 #### ProjectileEndEvent
 This event is called whenever a project ends. This may be because it hit a block, hit an
@@ -164,7 +133,7 @@ but is still called even when `Disabled_Events.Projectile_Move_Event: true`
 #### ProjectileHitEntityEvent
 This event is called whenever a projectile hits an entity. Not to be confused with
 `ProjectileDamageEntityEvent` (which is called later). Any changes to the projectile should
-be made here, changes to the entity should be done in the `ProjectileDamageEntityEvent`.
+be made here, changes to the entity should be done in the `WeaponDamageEntityEvent`.
 
 * `boolean isCancelled()` - Returns true if this event has been cancelled
 * `void setCancelled(boolean)` - Sets the cancellation state of this event
