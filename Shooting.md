@@ -149,7 +149,7 @@ any impact to CPU usage. Make sure you are not using colors in the image!
 
 Here is a `512 x 512` example of a gear:
 
-![](images/gear.png)
+![gear](https://user-images.githubusercontent.com/43940682/151718279-668a5398-dcf7-4729-9efa-1b1ed3ceff4d.png)
 
 #### `Base_Spread`: \<Double\>
 This is the randomness applied vertically and horizontally.
