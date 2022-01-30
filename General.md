@@ -149,7 +149,7 @@ The following creates a recipe like an emerald sword
       'e': EMERALD
       's': STICK
 ```
-![](https://github.com/DeeCaaD/WeaponMechanics-wiki/blob/main/images/crafting.png)
+![crafting](https://user-images.githubusercontent.com/43940682/151718278-4619f84c-072c-46dc-958d-6c11db10534c.png)
 ```yaml
   Recipe:
     Shape:
@@ -169,7 +169,7 @@ The following creates a recipe like an emerald sword
 
 In minecraft versions under 1.16, you can use basic color codes by using the `&` symbol.
 
-![](https://github.com/DeeCaaD/WeaponMechanics-wiki/blob/main/images/colorcodes.png)  
+![colorcodes](https://user-images.githubusercontent.com/43940682/151718277-6fa069cc-3a1a-483e-991d-f9c040071a00.png)
 
 In minecraft versions 1.16 and higher, you can do the above, and have full HEX code support.
 If you are not familiar with HEX, it's basically just a number format. Here we use hex to
