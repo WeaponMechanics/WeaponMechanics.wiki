@@ -9,38 +9,30 @@ This page is for developers. If you are not a Java developer, [click here](Home)
 * [Config Serialization](#Config-Serialization)
 
 ## Maven Repository
+We do not have a maven repository yet. If anyone knows how to create one, consider contributing to the project. 
+
+System paths using maven:
 ```xml
-Maven Repository:
-
-    <repository>
-        <id>fixme</id>
-        <url>fixme</url>
-    </repository>
-
-    <dependency>
-        <groupId>me.deecaad</groupId>
-        <artifactId>MechanicsCore</artifactId>
-        <version>1.0.0</version>
-        <scope>provided</scope>
-    </dependency>
-
-    <dependency>
-        <groupId>me.deecaad</groupId>
-        <artifactId>WeaponMechanics</artifactId>
-        <version>1.0.0</version>
-        <scope>provided</scope>
-    </dependency>
+<dependency>
+    <groupId>me.deecaad</groupId>
+    <artifactId>mechanicscore</artifactId>
+    <version>LATEST</version>
+    <systemPath>folder/of/MechanicsCore-1.0.0.jar</systemPath>
+    <scope>system</scope>
+</dependency>
+<dependency>
+    <groupId>me.deecaad</groupId>
+    <artifactId>weaponmechanics</artifactId>
+    <version>LATEST</version>
+    <systemPath>folder/of/WeaponMechanics-1.0.0.jar</systemPath>
+    <scope>system</scope>
+</dependency>
 ```
-Using Gradle:
-```kotlin
-repositories {
-    maven {
-        url = uri("fix me")
-    }
-}
-
+System paths using gradle (kotlin):
+```gradle
 dependencies {
-    compileOnly("fix me")
+    compileOnly(files(file("folder/of/MechanicsCore-1.0.0.jar")))
+    compileOnly(files(file("folder/of/WeaponMechanics-1.0.0.jar")))
 }
 ```
 
@@ -49,12 +41,15 @@ After cloning the git repository, you need to download the spigot dependencies. 
 we need each spigot server file from 1.8.8 -> LATEST. Luckily, there is a `.batch` file that will do all the work for you. 
 Navigate to `MechanicsMain > lib > download-spigot-lib.bat`, and run that file.
 
-This batch file just downloads and runs the latest `BuildTools.jar` for each version. This process will take *a long time*, 
-I personally recommend running the batch file and grabbing lunch. You will only need to run this process once. For new minecraft
+This batch file just downloads and runs the latest `BuildTools.jar` for each version. This process will take *a long time* (20 minutes minimum), 
+I personally recommend running the batch file then grabbing some lunch. You will only need to run this process once. For new minecraft
 versions (1.17.1+) the jar file is downloaded automatically using [paperweight](https://github.com/PaperMC/paperweight-test-plugin).
+After this process is complete, you will find all of the jar files in the `MechanicsMain > lib > nms` folder. 
 
-After the process is complete, you will find all of the jar files in the `MechanicsMain > lib > nms` folder. Now, there is some extra
-data that we can delete. Run the `remove-craftbukkit-jars.bat` file and `clean-buildtools.bat`. Now, you can run the gradle task
+This part is optional. We don't need to keep the build tools data and craftbukkit jar files, so lets remove them. Run 
+the `remove-craftbukkit-jars.bat` file and `clean-buildtools.bat`. 
+
+Now, you can run the gradle task
 `MechanicsMain > Tasks > shadow > shadowJar`. Your compiled jar files will be located in the `BuildMechanicsCore` and `BuildWeaponMechanics` modules. 
 
 ## WeaponMechanicsAPI
