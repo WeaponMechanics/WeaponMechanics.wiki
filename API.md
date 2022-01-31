@@ -71,8 +71,8 @@ can also be used to check if an existing `ItemStack` is a WeaponMechanics weapon
 #### Spawning Projectiles
 Perhaps after implementing your own custom projectile, or using one of the premade projectile classes, 
 you want to spawn in a projectile. While you can create your own repeating task, this becomes messy. 
-Instead, add projectiles to the `CustomProjectilesRunnable` instance 
-(Use `WeaponMechanics.getCustomProjectilesRunnable()`) then add projectiles through that. 
+Instead, add projectiles to the `ProjectilesRunnable` instance 
+(Use `WeaponMechanics.getProjectilesRunnable()`) then add projectiles through that. 
 
 #### Checking for block regeneration
 When working in protected regions, you probably don't want to interfere with block regeneration. 
@@ -85,11 +85,10 @@ All events are subclasses of the `WeaponEvent`, so all events inherit the follow
 * `ItemStack getWeaponStack()` - Returns the nonnull item weapon used to shoot
   * Never try to get the weapon item yourself, use this method.
 * `LivingEntity getShooter()` - Returns the nonnull living entity that caused the event
-* `EntityType getShooterType()` - Returns the result of `getShooter().getType()`
 
 Many events are split into 2 parts, the *pre-event* (The class with be prefixed with "Pre") and the *event*. The *pre-event*
 is fired before most calculations happen (Excluding [protection checks](Protections)). By cancelling
-a *pre-event*, WeaponMechanics skips the calculations necessary to complete the task (This is done to save CPU power. Think about 
+a *pre-event*, WeaponMechanics skips the calculations necessary to complete the task (This can save CPU power, think about 
 the amount of resources it takes to calculate an explosion). *Events* generally allow more control over what is happening (e.g. Changing the amount of damage a weapon does).
 
 #### ProjectileEndEvent
@@ -114,8 +113,7 @@ This event is called right before a projectile explodes.
 #### ProjectileHitBlockEvent
 This event is called whenever a projectile hits a block. This event is useful if you
 want to bounce the projectile off of the block or apply changes to the block (Maybe
-your gun is a paintball gun). This event is a subclass of the `ProjectileMoveEvent`,
-but is still called even when `Disabled_Events.Projectile_Move_Event: true`
+your gun is a paintball gun).
 
 * `boolean isCancelled()` - Returns true if this event has been cancelled
 * `void setCancelled(boolean)` - Sets the cancellation state of this event
