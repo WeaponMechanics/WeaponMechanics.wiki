@@ -283,166 +283,63 @@ It's important to make sure your `Serializer` serializes an `Explosion` or a sub
 would expect. This applies to all serializers.
 
 #### Creating serializer
-First you'll have to make class implementing `me.deecaad.core.file.Serializer` and override
-`getKeyword()` and `serializer(...)` methods. As you can see there are generics used in serializer class.
-Nearly always you'll just use the same class there as you can see in this example.
-```java
-import me.deecaad.core.file.Serializer;
-import org.bukkit.configuration.ConfigurationSection;
+Lets create a serializer that saves a circle with x points into config. Lets say the config looks like this:
 
-import java.io.File;
-
-public class ExampleSerializer implements Serializer<ExampleSerializer> {
-
-    @Override
-    public String getKeyword() {
-        return null;
-    }
-
-    @Override
-    public ExampleSerializer serialize(File file, ConfigurationSection configurationSection, String path) {
-        return null;
-    }
-}
-```
-
-Next you'll have to add `keyword` and the actual serialization logic.
-Keyword is the key that is used to identify which serializer to use when
-serializing configurations. For example if keyword is `My_Example` then
-WeaponMechanics will try to serialize this object under `My_Example` keyword in configuration.
 ```yaml
-Something:
-  Some: 123
-  My_Example: # serialization will happen under this section
-    My_Value: 1 # this value can be serialized
-    Other_Value: true # this value can be serializer
-  Other: "other"
+Hello_World:
+  Circle:
+    Points: 16  # how many points of the circle to calculate
 ```
 
-Let's add keyword, and the logic to serialize `yml` above
 ```java
-import me.deecaad.core.file.Serializer;
-import org.bukkit.configuration.ConfigurationSection;
+public class Circle implements Serializer<Circle> {
 
-import java.io.File;
+    // Vec2 is a class that has an x double and a y double
+    private final List<Vec2> points;
 
-public class ExampleSerializer implements Serializer<ExampleSerializer> {
+    // All serializers (that you want FileReader to use) must have a default constructor.
+    // The FileReader will use this constructor reflectively
+    public Circle() {
+    }
 
-    @Override
+    // You should also have another constructor(s) for the data important for your circle
+    public Circle(List<Vec2> points) {
+        this.points = points;
+    }
+
+    // All serializers (that you want FileReader to use) must have a non-null keyword. The 
+    // FileReader will check this value to determine when a configuration key needs to be
+    // serialized. Note that any key in config that ends with the keyword, like "Options.Plugin.Circle"
+    // will be serialized, so the keyword should be pretty unique. 
     public String getKeyword() {
-        return "My_Example";
+        return "Circle";
     }
 
-    @Override
-    public ExampleSerializer serialize(File file, ConfigurationSection configurationSection, String path) {
-        // This would return 1 in this example
-        int value = configurationSection.getInt(path + ".My_Value");
+    // SerializeData is an error checking class, and it is good for type checking
+    // and other assertions. We will use a few simple examples here, but I suggest
+    // you look deeper into WeaponMechanics serializer code if you want to learn more.
+    public Circle serialize(SerializeData data) throws SerializerException {
 
-        // This would return true in this example
-        boolean otherValue = configurationSection.getBoolean(path + ".Other_Value");
+        // assertExists -> Throws an error if the user forgot to input the value
+        // assertPositive -> Throws an error if the user input a non-number or a negative number.
+        // getInt -> Returns an int, or throws an exception if the value is not an int. 
+        int points = data.of("Points").assertExists().assertPositive().getInt();
 
-        return null;
-    }
-}
-```
+        List<Vec2> temp = new ArrayList(points);
 
-Now the `serialize(...)` method still returns null. If that method returns null, object
-won't be saved as serialized object. So let's add constructor for the serializer.
-Empty constructor is there to create empty serializer object and the other constructor
-is there for actual use.
-```java
-import me.deecaad.core.file.Serializer;
-import org.bukkit.configuration.ConfigurationSection;
-
-import java.io.File;
-
-public class ExampleSerializer implements Serializer<ExampleSerializer> {
-
-    private int value;
-    private boolean otherValue;
-
-    /**
-     * Empty constructor to be used as serializer
-     */
-    public ExampleSerializer() { }
-
-    public ExampleSerializer(int value, boolean otherValue) {
-        this.value = value;
-        this.otherValue = otherValue;
-    }
-
-    @Override
-    public String getKeyword() {
-        return "My_Example";
-    }
-
-    @Override
-    public ExampleSerializer serialize(File file, ConfigurationSection configurationSection, String path) {
-        // This would return 1 in this example
-        int value = configurationSection.getInt(path + ".My_Value");
-
-        // This would return true in this example
-        boolean otherValue = configurationSection.getBoolean(path + ".Other_Value");
-
-        return new ExampleSerializer(value, otherValue);
-    }
-}
-```
-
-Okay now the serializer is ready and new functions can simply be added there. For example
-```java
-public class ExampleSerializer implements Serializer<ExampleSerializer> {
-
-    // Other methods from example above...
-    
-    public void doSomething() {
-        Bukkit.broadcastMessage(value + " = " + otherValue);
-    }
-
-    // Other methods from example above...
-}
-```
-
-#### Registering serializers
-Now registering **ALL** serializers from your plugin is as simple as doing this.
-WeaponMechanics will handle rest. You can also add individual serializers using
-`MechanicsCore.addSerializer(plugin, serializer)` method.
-```java
-import me.deecaad.core.file.Serializer;
-
-public class MyWeaponMechanicsAddon extends JavaPlugin {
-
-    @Override
-    public void onEnable() {
-        try {
-            List<?> serializers = new JarInstancer(new JarFile(getFile())).createAllInstances(Serializer.class, true);
-            MechanicsCore.addSerializers(this, (List<Serializer<?>>) serializers);
-        } catch (IOException e) {
-            e.printStackTrace();
+        // Just some geometry... not important to serializers
+        double deltaTheta = 2 * Math.PI / points;
+        for (double theta = 0.0; theta <= 2 * Math.PI; theta += deltaTheta) {
+            temp.add(new Vec2(Math.cos(theta), Math.sin(theta)));
         }
+
+        // Notice how we return a new circle with the data INSTEAD OF setting
+        // this circle's data. You can think of this circle as a supplier
+        // of circles.
+        return new Circle(temp);
     }
 }
 ```
-
-#### Fetching serialized objects
-Fetching serialized objects is also made simple. For this example same yml example
-is used as for serializer creation above.
-
-Basically all you'll have to do is
-
-```java
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
-
-public class MyListener implements Listener {
-
-    @EventHandler
-    public void joinEvent(PlayerJoinEvent event) {
-        ExampleSerializer serializedObject = WeaponMechanics.getConfigurations().getObject("Something.My_Example", ExampleSerializer.class);
-        if (serializedObject != null) {
-            serializedObject.doSomething();
-        }
-    }
-}
-```
+Now that we have our serializer, we need to add it to the `FileReader`. Use `FileReader#addSerializer` 
+whenever you read your config. Alternatively, use `MechanicsCore.addSerializer()` to force ALL plugins that
+use MechanicsCore to use your serializer. Use with care. 
