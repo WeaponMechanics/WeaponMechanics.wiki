@@ -10,6 +10,11 @@
       Legacy_Data: <Integer>
       Custom_Model_Data: <Integer>
       Durability: <Integer>
+    Scope_<zoom stack amount>:
+      Type: <Material>
+      Legacy_Data: <Integer>
+      Custom_Model_Data: <Integer>
+      Durability: <Integer>
     Reload:
       Type: <Material>
       Legacy_Data: <Integer>
@@ -21,10 +26,11 @@
       Custom_Model_Data: <Integer>
       Durability: <Integer>
 ```
-Only 1 of these models can show at a time. The order to show the models is Scope -> Reload -> Sprint -> Default
+Only 1 of these models can show at a time. The order to show the models is Scope_<zoom stack amount> -> Scope -> Reload -> Sprint -> Default
 
 1. The `Default` skin is the hip-fire skin. It should probably be positioned like a normal item on the player's screen.  
 2. The `Scope` skin is used for aiming down iron-sights. It should probably be positioned in the middle of the player's screen.
+ * `Scope` supports different skins for zoom stacks. For example, you can use `Scope_1:` to use different skin when there is 1 zoom stack.
 3. The `Reload` skin is used while reloading. It should probably be positioned pointed up on the player's screen. You could also animate a reload animation for your guns.
 4. The `Sprint` skin is used while the player is sprinting. It should probably positioned horizontally across the players screen.
 
