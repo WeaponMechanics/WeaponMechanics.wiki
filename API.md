@@ -9,7 +9,7 @@ This page is for developers. If you are not a Java developer, [click here](Home)
 * [Config Serialization](#Config-Serialization)
 
 ## Maven Repository
-We do not have a maven repository yet. If anyone knows how to create one, consider contributing to the project. 
+We do not have a maven repository yet. Coming out as soon as we get to it...
 
 System paths using maven:
 ```xml
