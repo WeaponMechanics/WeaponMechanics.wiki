@@ -538,7 +538,7 @@ Movement:
 All commands support [[Placeholders]].
 
 ```yaml
-Movement:
+Commands:
 - <command>
 - console:<command>
 ```
