@@ -5,6 +5,8 @@
     Dual_Wield: <dual wield serializer>
     Weapon_Converter_Check: <weapon converter serializer>
     Weapon_Get_Mechanics: <MechanicsSerializer>
+    Weapon_Equip_Mechanics: <MechanicsSerializer>
+    Weapon_Holser_Mechanics: <MechanicsSerializer>
     Cancel:
       Block_Interactions: <true/false>
       Item_Interactions: <true/false>
@@ -190,6 +192,14 @@ especially useful if you want players to get weapons through "vanilla means", li
 #### `Weapon_Get_Mechanics`:
 These mechanics are used when a new weapon is given to a player. This is useful for when a player is given a new weapon
 in a game; a bell sound may play to let them know they got a new item.  
+See [the wiki for mechanics](General#mechanics).
+
+#### `Weapon_Equip_Mechanics`:
+These mechanics are used when the player equips this weapon. For example, you can use this to play sound for players on weapon equip.  
+See [the wiki for mechanics](General#mechanics).
+
+#### `Weapon_Holser_Mechanics`:
+These mechanics are used when the player holsters this weapon. For example, you can use this to play sound for players on weapon holster.  
 See [the wiki for mechanics](General#mechanics).
 
 #### `Cancel`:
