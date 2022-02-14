@@ -200,6 +200,7 @@ See [the wiki for mechanics](General#mechanics).
 
 #### `Weapon_Holser_Mechanics`:
 These mechanics are used when the player holsters this weapon. For example, you can use this to play sound for players on weapon holster.  
+If the player is `holstering` and `equipping` at the same time, only `Weapon_Equip_Mechanics` are used.  
 See [the wiki for mechanics](General#mechanics).
 
 #### `Cancel`:
