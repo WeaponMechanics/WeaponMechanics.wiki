@@ -6,6 +6,7 @@
     Only_Shoot_While_Scoped: <true/false>
     Selective_Fire:
       Trigger: <TriggerSerializer>
+      Default: <SINGLE/BURST/AUTO>
       Mechanics: <MechanicsSerializer>
     Delay_Between_Shots: <ticks>
     Fully_Automatic_Shots_Per_Second: <amount>
@@ -36,9 +37,9 @@ How many projectiles should be spawned for every shot? This is mainly for shotgu
 When set to `true`, this will prevent the player from shooting their gun *UNLESS* they zoom in using the [Scope](#Scoping) feature.
 
 #### `Selective_Fire`:
-Select fire is simple implementation to allow choosing between `SINGLE`, `BURST` and `AUTO` fire modes.
+Select fire is a simple implementation to allow choosing between `SINGLE`, `BURST` and `AUTO` fire modes.
 
-First fire mode is always `SINGLE` when weapon is received.
+The first fire mode is always `SINGLE` when the weapon is received unless the `Default` option is used to change it.
 
 The order of changing fire modes is `1. SINGLE`, `2. BURST`, `3. AUTO`. 
 The order can also be just `1. SINGLE`, `2. AUTO` if `BURST` isn't enabled for this weapon.
@@ -48,6 +49,9 @@ and their symbols can be changed in file `WeaponMechanics/config.yml` at the `Pl
 
 * `Trigger`: \<Trigger\>
   * The trigger which changes fire mode to next one
+* `Default`: 
+  * Determines the first fire mode when weapon is received
+  * Options: `SINGLE`, `BURST` and `AUTO
 * `Mechanics`: \<Mechanics\>
   * See [the wiki for mechanics](General#mechanics)
 
