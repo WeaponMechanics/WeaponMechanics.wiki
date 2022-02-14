@@ -28,6 +28,7 @@ minecraft handle it.
         When_Raining_Or_Snowing: <multiplier>
       Disable_Entity_Collisions: <true/false>
       Maximum_Alive_Ticks: <ticks>
+      Maximum_Travel_Distance: <distance>
     Sticky:
       Blocks:
         Allow_Any: <true/false>
@@ -133,9 +134,9 @@ for showing custom ammo models, like a rocket for an RPG.
 This uses the [item serializer](General#item-serializer).  
 
 #### `Gravity`: \<Double\>
-This defines the vertical acceleration. Positive numbers make the projectile fall down over time, and negative numbers
-make the projectile float up over time. Vanilla Minecraft uses `10.0` here. Earth's gravity is about `9.8`, and the Moon's
-gravity is about `1.6`. Using `0` will make the projectile float in a straight line.
+This defines vertical acceleration. Positive numbers make the projectile fall down over time, and negative numbers
+make the projectile float up over time. Vanilla Minecraft uses `0.05` here. Earth's gravity is about `0.049`, and the Moon's
+gravity is about `0.008`. Using `0` will make the projectile float in a straight line.
 
 #### `Minimum`:
 * `Speed`: \<Double\>
@@ -172,7 +173,10 @@ hit entities.
 
 #### `Maximum_Alive_Ticks`: \<Integer\>
 Defines the maximum amount of time, in ticks, in which projectile can be alive.  
-Defaults to `600` which is equal to `30` seconds.
+Defaults to `600` which is equal to `30` seconds.  
+
+#### `Maximum_Travel_Distance`: \<Double\>
+Defines the maximum amount of distance this projectile can travel before being removed.  
 
 ## Sticky
 Defines which blocks and entities this projectile can stick to.
