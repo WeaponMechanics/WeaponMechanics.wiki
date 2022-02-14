@@ -257,6 +257,14 @@ to the position, the player was looking.
         List:
           - <horizontal recoil>-<vertical recoil>-<chance to skip>%
           - <etc.>
+      Modify_Recoil_When:
+        Zooming: <amount> or <amount>%
+        Sneaking: <amount> or <amount>%
+        Standing: <amount> or <amount>%
+        Walking: <amount> or <amount>%
+        Swimming: <amount> or <amount>%
+        In_Midair: <amount> or <amount>%
+        Gliding: <amount> or <amount>%
 ```
 #### `Push_Time`: \<Integer\>
 The time in **milliseconds** it takes to reach the full recoil amount.
@@ -297,6 +305,9 @@ Notes:
   * `<vertical recoil>`: The second arg means vertical recoil and it also works like said [above](#vertical-double-list)
   * `<chance to skip>`: The third arg means the chance to skip this from recoil pattern.
     Value has to be between `0` and `100`. This arg is optional.
+
+#### `Modify_Recoil_When`:
+Same as [Modify_Spread_When](#modify_spread_when), but for recoil.
 
 ## Mechanics
 
