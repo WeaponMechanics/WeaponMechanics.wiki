@@ -6,7 +6,7 @@
     Weapon_Converter_Check: <weapon converter serializer>
     Weapon_Get_Mechanics: <MechanicsSerializer>
     Weapon_Equip_Mechanics: <MechanicsSerializer>
-    Weapon_Holser_Mechanics: <MechanicsSerializer>
+    Weapon_Holster_Mechanics: <MechanicsSerializer>
     Cancel:
       Block_Interactions: <true/false>
       Item_Interactions: <true/false>
@@ -198,7 +198,7 @@ See [the wiki for mechanics](General#mechanics).
 These mechanics are used when the player equips this weapon. For example, you can use this to play sound for players on weapon equip.  
 See [the wiki for mechanics](General#mechanics).
 
-#### `Weapon_Holser_Mechanics`:
+#### `Weapon_Holster_Mechanics`:
 These mechanics are used when the player holsters this weapon. For example, you can use this to play sound for players on weapon holster.  
 If the player is `holstering` and `equipping` at the same time, only `Weapon_Equip_Mechanics` are used.  
 See [the wiki for mechanics](General#mechanics).
