@@ -51,7 +51,7 @@ and their symbols can be changed in file `WeaponMechanics/config.yml` at the `Pl
   * The trigger which changes fire mode to next one
 * `Default`: 
   * Determines the first fire mode when weapon is received
-  * Options: `SINGLE`, `BURST` and `AUTO
+  * Options: `SINGLE`, `BURST` and `AUTO`
 * `Mechanics`: \<Mechanics\>
   * See [the wiki for mechanics](General#mechanics)
 
@@ -59,16 +59,16 @@ and their symbols can be changed in file `WeaponMechanics/config.yml` at the `Pl
 If your gun is in standard or burst mode, this is the time in ticks (20 ticks = 1 second) between being able
 to fire your gun.
 
-Note, if you are holding right click, this may be inaccurate by 1 tick (Due to how minecraft 
-handles holding right click). This also means it is faster to spam right click then to hold 
-right click. 
+Note, if you are holding right-click, this may be inaccurate by 1 tick (Due to how Minecraft 
+handles holding right-click). This also means it is faster to spam right-click than to hold 
+right-click. 
 
 **Developers**: This value is multiplied by 50 during serialization because it is stored as milliseconds.
 
 #### `Fully_Automatic_Shots_Per_Second`: \<Integer\>
 This makes your weapon a fully automatic weapon. It is recommended to use values [1, 20], but you can use larger
 numbers if you want (This will make it look like your gun is firing multiple projectiles at once due to limitations
-in minecraft). I suggest using one of the following: `1`, `2`, `4`, `5`, `10`, `15`, `20`.
+in Minecraft). I suggest using one of the following: `1`, `2`, `4`, `5`, `10`, `15`, `20`.
 
 #### `Burst`:
 These options make your gun a burst gun. This is useful for firing a few bullets in rapid succession
@@ -92,7 +92,7 @@ Spread is used to define how "random" a bullet's path is. You obviously don't wa
 straight every time. You can replicate video games by making guns less accurate if the player is moving or jumping, 
 or you could define exact spread shapes by using images.
 
-**REMEMBER**: Spread and accuracy are 2 different concepts, and are inversely related. This
+**REMEMBER**: Spread and accuracy are 2 different concepts and are inversely related. This
 means that if your gun has a *high* spread, it will have a *low* accuracy.
 
 ```yaml
@@ -147,9 +147,9 @@ use this feature, *you cannot use other spread features*.
 
 You can draw your own spread patterns using a program like paint, paint.net or photoshop. To
 make a spread image, use dark blacks to define where bullets will shoot. You can use a
-gradient of grays to change how often a bullet will be shot from a certain pixel. I personally
+gradient of greys to change how often a bullet will be shot from a certain pixel. I personally
 recommend you keep images smaller than 64x64 to save on RAM usage, though there should not be 
-any impact to CPU usage. Make sure you are not using colors in the image!
+any impact on CPU usage. Make sure you are not using colours in the image!
 
 Here is a `512 x 512` example of a gear:
 
@@ -159,7 +159,7 @@ Here is a `512 x 512` example of a gear:
 This is the randomness applied vertically and horizontally.
 
 #### `Modify_Spread_When`: 
-This modifies the amount from `Base_Spread`. You can use set amounts, or percentages.
+This modifies the amount from `Base_Spread`. You can use set amounts or percentages.
 When using set amounts, the number is added to the base spread. For example, if
 `Base_Spread: 5` and `Zooming: -3`, your spread while zooming will be `5 + -3 = 2`.
 When using percentages, the formula is `Spread = BaseSpread * Zooming / 100`. For 
@@ -197,7 +197,7 @@ Modify_Spread_When:
 
 #### `Changing_Spread`:
 This changes the spread after each shot. This is generally used for guns that get less accurate the more
-you fire it. Many online shooters use this (Sometimes very subtly). This is very commonly used in automatic 
+you fire them. Many online shooters use this (Sometimes very subtly). This is very commonly used in automatic 
 guns that are being sprayed.
 
 * `Starting_Amount`: \<Double\>
@@ -234,7 +234,7 @@ guns that are being sprayed.
 
 Spread is a very important concept for a server. It defines how people use their guns in their
 environment. Some First-Person-Shooters (FPS) don't use spread, and instead, rely on a gun's 
-[Recoil](#Recoil). Some FPS will use only spread, or a combination of spread and recoil. There
+[Recoil](#Recoil). Some FPS will use only spread or a combination of spread and recoil. There
 is no "right" way to do this, but you should make sure that all of your guns are built off of
 the same concept.
 
@@ -264,8 +264,8 @@ The time in **milliseconds** it takes to reach the full recoil amount.
 Use `0` to instantly push to full recoil amount.
 
 #### `Recover_Time`: \<Integer\>
-The time in **milliseconds** it takes to recover back to normal after full recoil amount is reached.
-Note that after push there is also `60` milliseconds cooldown before starting recovery to make it more smooth.
+The time in **milliseconds** it takes to recover back to normal after the full recoil amount is reached.
+Note that after push there is also `60` milliseconds cooldown before starting recovery to make it smooth.
 `50` milliseconds is equal to `1` server tick and equal to `0.05` seconds.
 Use `0` to instantly recover to normal.
 
@@ -274,7 +274,7 @@ The list of possible horizontal changes per shot. WeaponMechanics takes one of t
 from this list on each shot and uses it. If you don't want horizontal recoil, then simply don't use this.
 
 Notes:
-* Negative value means left, and positive right.
+* Negative value means left and positive right.
 * Horizontal means yaw, values like `5`, `-4`, `10` are recommended.
 
 #### `Vertical`: \<Double list\>
@@ -289,13 +289,13 @@ Notes:
 
 * `Repeat_Pattern`: \<Boolean\>
   * Whether the recoil pattern should start again after reaching its end.
-  * `True` = when `List` has reached its end, recoil pattern will start again.
+  * `True` = when `List` has reached its end, the recoil pattern will start again.
   * `False` = when `List` has reached its end, there won't be recoil until push and recovery
-  have finished and new shot is made.
+  has finished and the new shot is made.
 * `List`: \<String list\>
   * `<horizontal recoil>`: First arg means horizontal recoil and it works like said [above](#horizontal-double-list)
-  * `<vertical recoil>`: Second arg means vertical recoil and it also works like said [above](#vertical-double-list)
-  * `<chance to skip>`: Third arg means the chance to skip this from recoil pattern.
+  * `<vertical recoil>`: The second arg means vertical recoil and it also works like said [above](#vertical-double-list)
+  * `<chance to skip>`: The third arg means the chance to skip this from recoil pattern.
     Value has to be between `0` and `100`. This arg is optional.
 
 ## Mechanics
