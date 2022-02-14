@@ -14,3 +14,7 @@ All placeholders from [clip's PlaceholderAPI](https://www.spigotmc.org/resources
   * The symbol is taken from `config.yml` > `Placeholder_Symbols` section
 * `%firearm-state%` - Returns the firearm state symbol or empty if not used
   * The symbol is taken from `config.yml` > `Placeholder_Symbols` section
+
+##### Entity
+* `%shooter%` - Returns the shooter name
+* `%victim%` - Returns the victim name on damage mechanics
