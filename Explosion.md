@@ -48,6 +48,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
     Block_Damage:
       Break_Blocks: <true/false>
       Spawn_Falling_Block_Chance: <Double>
+      Drop_Broken_Block_Chance: <Chance>
       Damage_Per_Hit: <Integer>
       Default_Block_Durability: <Integer>
       Blacklist: <true/false>
@@ -210,10 +211,14 @@ This will cause block calculations to be completely skipped, saving some resourc
 
 * `Break_Blocks`: 
   * True if you want blocks to break.
-* `Spawn_Falling_Block_Chance:`:
+* `Spawn_Falling_Block_Chance`:
   * The chance of spawning a falling block of the block that is broken.
-  * Setting this to `0.5` means that roughly half of the broken blocks will be "flung" up
-  * Note that these falling blocks are completely fake, and will not "break" your world in any way
+  * Setting this to `0.5` means that roughly half of the broken blocks will be "flung" up.
+  * Note that these falling blocks are completely fake, and will not break your world in any way.
+* `Drop_Broken_Block_Chance`:
+  * The chance of spawning an item from breaking a block. 
+  * This probably shouldn't be used with block regeneration (Since the block might regenerate AND drop).
+  * Set this to a number between 0.0 and 1.0.
 * `Damage_Per_Hit`: 
   * How much damage to deal to the block. Defaults to 1.
 * `Default_Block_Durability`:
