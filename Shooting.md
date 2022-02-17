@@ -22,13 +22,13 @@
 This is the trigger used to actually shoot the gun. See [the wiki for trigger](General#trigger).
 
 #### `Projectile_Speed`: \<Double\>
-This is how fast your projectile moves when it is shot. Note that `Projectile_Speed: 10` is 
-very slow, because the projectile will move 1 block every tick. You probably
-don't want to use a projectile speed over 200.
+This is how fast your projectile moves when it is shot. Note that `Projectile_Speed: 20` is 
+very slow because the projectile will move 1 block every tick. You probably
+don't want to use a projectile speed over 400.
 
-You can calculate velocity in meters per second by multiplying this number by 2.
+This is basically velocity in meters per second.
 
-**Developers**: This value is divided by 10.0 when serialized.
+**Developers**: This value is divided by 20.0 when serialized.
 
 #### `Projectiles_Per_Shot`: \<Integer\>
 How many projectiles should be spawned for every shot? This is mainly for shotguns.
