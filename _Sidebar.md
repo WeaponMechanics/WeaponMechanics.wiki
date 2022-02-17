@@ -9,6 +9,7 @@
   * [[Explosion]]
   * [[Scoping]]
   * [[Firearms]]
+  * [[Melee]]
 
 # Other
   * [[General]]
