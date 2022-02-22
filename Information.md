@@ -6,7 +6,16 @@
     Weapon_Converter_Check: <weapon converter serializer>
     Weapon_Get_Mechanics: <MechanicsSerializer>
     Weapon_Equip_Mechanics: <MechanicsSerializer>
+    Weapon_Equip_Delay: <ticks>
     Weapon_Holster_Mechanics: <MechanicsSerializer>
+    Show_Cooldown:
+      Delay_Between_Shots: <true/false>
+      Shoot_Delay_After_Scope: <true/false>
+      Weapon_Equip_Delay: <true/false>
+      Reload_Time: <true/false>
+      Firearm_Actions_Time: <true/false>
+      Melee_Hit_Delay: <true/false>
+      Melee_Miss_Delay: <true/false>
     Cancel:
       Block_Interactions: <true/false>
       Item_Interactions: <true/false>
@@ -198,10 +207,35 @@ See [the wiki for mechanics](General#mechanics).
 These mechanics are used when the player equips this weapon. For example, you can use this to play sound for players on weapon equip.  
 See [the wiki for mechanics](General#mechanics).
 
+#### `Weapon_Equip_Delay`: \<Integer\>
+If this gun is being equipped, this is the time in ticks (20 ticks = 1 second) after the entity is able to fire the gun.  
+
+**Developers:** This value is multiplied by 50 during serialization because it is stored as milliseconds.
+
 #### `Weapon_Holster_Mechanics`:
 These mechanics are used when the player holsters this weapon. For example, you can use this to play sound for players on weapon holster.  
 If the player is `holstering` and `equipping` at the same time, only `Weapon_Equip_Mechanics` are used.  
 See [the wiki for mechanics](General#mechanics).
+
+#### `Show_Cooldown`:
+Decide when to apply Minecraft's cooldown bar on the weapon items. Note that Minecraft's cooldown bar
+is applied by item type, meaning that if your weapons have item type `FEATHER`, all `FEATHER` items appear
+to have this cooldown in inventory.
+
+* `Delay_Between_Shots`: \<Boolean\>
+  * Whether to show delay when [Delay_Between_Shots](Shooting#delay_between_shots-integer) is used
+* `Shoot_Delay_After_Scope`: \<Boolean\>
+  * Whether to show delay when [Shoot_Delay_After_Scope](Scoping#shoot_delay_after_scope-integer) is used
+* `Weapon_Equip_Delay`: \<Boolean\>
+  * Whether to show delay when [Weapon_Equip_Delay](#weapon_equip_delay-integer) is used
+* `Reload_Time`: \<Boolean\>
+  * Whether to show delay when reload is used
+* `Firearm_Actions_Time`: \<Boolean\>
+  * Whether to show delay when firearm actions are used
+* `Melee_Hit_Delay`: \<Boolean\>
+  * Whether to show delay when [Melee_Hit_Delay](Melee#melee_hit_delay-integer) is used
+* `Melee_Miss_Delay`: \<Boolean\>
+  * Whether to show delay when [Melee_Miss_Delay](Melee#melee_miss) is used
 
 #### `Cancel`:
 While holding a weapon, you may want to cancel certain events, like dropping your weapon, breaking
