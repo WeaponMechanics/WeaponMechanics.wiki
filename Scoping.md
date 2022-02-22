@@ -4,6 +4,7 @@
     Night_Vision: <true/false>
     Zoom_Amount: <1-32>
     Mechanics: <MechanicsSerializer>
+    Shoot_Delay_After_Scope: <ticks>
     Zoom_Off:
       Trigger: <trigger serializer>
       Mechanics: <MechanicsSerializer>
@@ -27,6 +28,11 @@ Where `1` is lowest and `32` is the highest zoom.
 #### `Mechanics`: \<Mechanics\>
 These mechanics are run when entity zooms in.
 See [the wiki for mechanics](General#mechanics)
+
+#### `Shoot_Delay_After_Scope`: \<Integer\>
+If this gun zooms in, this is the time in ticks (20 ticks = 1 second) after the entity is able to fire the gun.  
+
+**Developers:** This value is multiplied by 50 during serialization because it is stored as milliseconds.
 
 #### `Zoom_Off`:
 
