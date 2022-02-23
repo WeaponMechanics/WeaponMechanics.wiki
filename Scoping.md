@@ -51,7 +51,7 @@ prematurely.
 
 * `Maximum_Stacks`: \<Integer\>
   * Defines how many times zoom can stack.
-  * Default to `1`
+  * Defaults to `1`
 * `Increase_Zoom_Per_Stack`: \<Integer\>
   * Defines the amount of zoom levels increased per zoom stack.
   * Keep in mind that zoom levels aren't allowed to go below `1` or above `32`.
