@@ -34,6 +34,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Number_Of_Bombs: <Integer> 
       Number_Of_Splits: <Integer> 
       Detonation: <DetonationSerializer>
+      Mechanics: <MechanicsSerializer>
     Airstrike:
       Dropped_Projectile: <ProjectileSerializer>
       Minimum_Bombs: <Integer> 
@@ -45,6 +46,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Layers: <Integer> 
       Delay_Between_Layers: <Integer>
       Detonation: <DetonationSerializer>
+      Mechanics: <MechanicsSerializer>
     Block_Damage:
       Break_Blocks: <true/false>
       Spawn_Falling_Block_Chance: <Double>
