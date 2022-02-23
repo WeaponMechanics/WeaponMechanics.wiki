@@ -14,7 +14,7 @@
 # Other
   * [[General]]
   * [Commands](Commands-and-Permissions)
-  * [[Protections]]
+  * [[Addons]]
   * [[Changelog]]
   * [[References]]
   * [[Placeholders]]
