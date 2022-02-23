@@ -1,3 +1,9 @@
+## CrackShot and CrackShotPlus
+[CrackShot] is a gun plugin made for older versions of Minecraft. [CrackShotPlus] is an addon for [CrackShot]. WeaponMechanics
+has conversion tool which converts **most** of the CrackShot and CrackShotPlus configurations to WeaponMechanics configurations.  
+
+To convert CrackShot and CrackShotPlus configurations, run command `/wm convert`.
+
 ## WorldGuard
 
 [WorldGuard] is a plugin that allows you to form regions. In these regions, you add flags to add functionality.
@@ -31,6 +37,18 @@ to use skills, check out the [MythicMobs wiki](https://git.mythiccraft.io/mythic
   - weaponMechanicsShoot{weapon=AK-47,spread=5,head=false;repeat=30;repeatInterval=1} @Target
 ```
 
+## Vault
+[Vault] is permission, chat, and economy API to give plugins such as WeaponMechanics easy hooks into these systems. WeaponMechanics
+utilizes vault when the economy is required to for example get ammo.  
 
+## PlaceholderAPI
+[PlaceholderAPI] is a plugin that allows plugins to use each other's placeholders easily. WeaponMechanics doesn't add placeholders to it,
+but still, supports using any already registered placeholders in messages and commands.
+
+
+[CrackShot]: https://www.spigotmc.org/resources/48301/
+[CrackShotPlus]: https://www.spigotmc.org/resources/18085/
 [WorldGuard]: https://dev.bukkit.org/projects/worldguard
-[MythicMobs]: https://www.spigotmc.org/resources/%E2%9A%94-mythicmobs-free-version-%E2%96%BAthe-1-custom-mob-creator%E2%97%84.5702/
+[MythicMobs]: https://www.spigotmc.org/resources/5702/
+[Vault]: https://www.spigotmc.org/resources/34315/
+[PlaceholderAPI]: https://www.spigotmc.org/resources/6245/
