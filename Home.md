@@ -13,7 +13,7 @@
   
 ## Other
   * [Permissions](Commands-and-Permissions)
-  * [Protections](Protections)
+  * [Addons](Addons)
   * [Developer API](API)
   * [References](References)
   
