@@ -177,6 +177,16 @@ Default: `20`
 #### `Check_For_New_Player_Data`: \<Integer\>
 Defines how often a shot projectile checks to see if a new player can see it. Higher values improve performance.  
 
+Default: `50`
+
+#### `Check_Accurate_Hitboxes`: \<Boolean\>
+Defines whether accurate hitboxes of blocks and entities are checked. 
+Most of the time block or entity only has one hitbox, but for
+example blocks such as STAIRS, CAULDRON, LECTERN or entities such as
+ENDER_DRAGON have multiple hitboxes. Disabling this option saves a bit
+of resources when ray tracing blocks or entities with multiple hitboxes.  
+
+Default: `true`
 
 #### `Explosions`:
 Determines how "random" the explosions look. This effect looks best for smaller explosions. 
@@ -188,7 +198,7 @@ Determines how "random" the explosions look. This effect looks best for smaller 
     * Defines how far from the edge of the explosion to be considered noise.
     
 #### `Placeholder_Symbols`:
-These are the symbols used to various weapon states.
+These are the symbols used for various weapon states.
 
 #### `Damage`:
 Defines exactly how damage is applied to entities.
