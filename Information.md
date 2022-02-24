@@ -3,11 +3,11 @@
     Weapon_Item: <item serializer>
     Weapon_Info_Display: <weapon info display serializer>
     Dual_Wield:
-        Whitelist: <true/false>
-        Weapons:
-        - <weapon title>
-        - <etc.>
-        Mechanics_On_Deny: <MechanicsSerializer>
+      Whitelist: <true/false>
+      Weapons:
+      - <weapon title>
+      - <etc.>
+      Mechanics_On_Deny: <MechanicsSerializer>
     Weapon_Converter_Check: <weapon converter serializer>
     Weapon_Get_Mechanics: <MechanicsSerializer>
     Weapon_Equip_Mechanics: <MechanicsSerializer>
