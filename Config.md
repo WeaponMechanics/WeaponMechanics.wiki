@@ -2,6 +2,7 @@ This page is for information on the WeaponMechanics `config.yml` file. This file
 configuration.
 ```yaml
 Debug_Level: <Integer>
+Print_Traces: <Boolean>
 
 Update_Checker:
   Enable: <Boolean>
@@ -9,6 +10,20 @@ Update_Checker:
     Major: <Integer>
     Minor: <Integer>
     Patch: <Integer>
+
+Mechanics_Core_Download:
+  Enabled: <Boolean>
+  Connection_Timeout: <Integer>
+  Read_Timeout: <Integer>
+
+Resource_Pack_Download:
+  Enabled: <Boolean>
+  Link: <String>
+  Connection_Timeout: <Integer>
+  Read_Timeout: <Integer>
+  Automatically_Send_To_Player: <Boolean>
+  Force_Player_Download: <Boolean>
+  Kick_Message: <String>
 
 Disabled_Trigger_Checks:
   In_Midair: <Boolean>
@@ -26,6 +41,8 @@ Disabled_Trigger_Checks:
 Recoil_Millis_Between_Rotations: <Integer>
 
 Check_For_New_Player_Rate: <Integer>
+
+Check_Accurate_Hitboxes: <Boolean>
 
 Explosions:
   Cuboid:
@@ -97,22 +114,69 @@ Defines which messages to log.
   2. Warnings (Generally possible config mistakes) are printed.
   3. Debug messages are printed to console.
 
+Default: `2`
+
+#### `Print_Traces`: \<Boolean\>
+Defines whether traces are printed.  
+Default: `false`
+
 #### `Update_Checker`:
   * `Enable`: \<Boolean\> 
     * Whether to check for updates.
+    * Default: `true`
   * `Required_Versions_Behind`:
-    * How outdated the plugin has to be before nagging you to update. 
-    
+    * How outdated the plugin has to be before nagging you to update.
+    * Default: `1`
+
+#### `Mechanics_Core_Download`:
+  * `Enable`: \<Boolean\> 
+    * Whether to automatically download MechanicsCore if its missing.
+    * Default: `true`
+  * `Connection_Timeout`: \<Integer\> 
+    * How long connection establish can take in seconds
+    * Default: `10`
+  * `Read_Timeout`: \<Integer\> 
+    * How long download can take in seconds
+    * Default: `30`
+
+#### `Resource_Pack_Download`:
+  * `Enable`: \<Boolean\> 
+    * Whether to enable resource pack download
+    * Default: `true`
+  * `Link`: \<String\> 
+    * Link to resource pack direct download
+  * `Connection_Timeout`: \<Integer\> 
+    * How long connection establish can take in seconds
+    * Default: `10`
+  * `Read_Timeout`: \<Integer\> 
+    * How long download can take in seconds
+    * Default: `30`
+  * `Automatically_Send_To_Player`: \<Boolean\> 
+    * Whether resource pack is send for player automatically
+    * Default: `true`
+  * `Force_Player_Download`: \<Boolean\> 
+    * Whether resource pack should be force to player
+    * Default: `false`
+  * `Kick_Message`: \<String\> 
+    * Kick message if player refuses to download resource pack
+
 #### `Disabled_Trigger_Checks`:
 Defines which triggers shouldn't be calculated. Disabling triggers that you do not use may improve performance 
-by the *smallest amount*, but I personally recommend you don't use this.
+by the *smallest amount*, but I personally recommend you don't use this.  
+
+By default ``Double_Jump`` is disabled because it can be abused for example so that players can go over 2 blocks.
 
 #### `Recoil_Millis_Between_Rotations`: \<Integer\>
-Defines how smooth weapon screen recoil is. Lower values means smoother recoil, but slightly worse performance.
-It is recommended to use values divisible by 5.
+Defines how smooth weapon screen recoil is. Lower values mean smoother recoil, but slightly worse performance.
+It is recommended to use values divisible by 5.  
+
+**Note:** If your players keep getting kicked because of sending too many packets, put this value to `50`. For example `ViaVersion` may cause this issue.  
+
+Default: `20`
 
 #### `Check_For_New_Player_Data`: \<Integer\>
-Defines how often a shot projectile checks to see if a new player can see it. Higher values improve performance.
+Defines how often a shot projectile checks to see if a new player can see it. Higher values improve performance.  
+
 
 #### `Explosions`:
 Determines how "random" the explosions look. This effect looks best for smaller explosions. 
