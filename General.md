@@ -381,7 +381,7 @@ right into middle of the screen.
   * The message to send as subtitle.
 * `Fade_In`: \<Integer\>
   * The amount of time, in ticks, for the message to fade into view.
-* `Stay: \<Integer\>
+* `Stay`: \<Integer\>
   * The amount of time, in ticks, for the message to stay at full boldness.
   * You can find the total time a message is on screen by adding `Fade_In + Stay + Fade_Out = Total`
 * `Fade_Out`: \<Integer\>
