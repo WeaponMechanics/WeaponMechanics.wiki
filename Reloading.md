@@ -12,7 +12,7 @@
       Ammo_Type_Switch:
         Trigger: <TriggerSerializer>
         Mechanics: <MechanicsSerializer>
-      Ammo_Types: <AmmoTypesSerializer>
+      Ammo_Types: <AmmoTypesSerializer> # Scroll down for more information
 ```
 
 #### `Trigger`: \<Trigger\>
