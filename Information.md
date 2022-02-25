@@ -73,6 +73,7 @@ The action bar is the message box right above hotbar.
   * Supports [colors] and [[Placeholders]].
 * `Dual_Wield`:
   * The messages used when dual wielding.
+  * Dual wield messages are split using placeholder symbol `Dual_Wield_Split` from config.yml
   * Supports [colors] and [[Placeholders]].
 
 For example, you can use a message like this:
@@ -113,6 +114,7 @@ when new weapon info is sent to the player.
     * `SEGMENTED_20`
 * `Dual_Wield`:
   * The messages used when dual wielding.
+  * Dual wield messages are split using placeholder symbol `Dual_Wield_Split` from config.yml
   * Supports [colors] and [[Placeholders]].
 
 #### `Show_Ammo_In`:
