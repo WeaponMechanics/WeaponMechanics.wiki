@@ -33,7 +33,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Projectile_Speed: <Double>
       Number_Of_Bombs: <Integer> 
       Number_Of_Splits: <Integer> 
-      Detonation: <DetonationSerializer>
+      Detonation: <DetonationSerializer> # Scroll down for more information
       Mechanics: <MechanicsSerializer>
     Airstrike:
       Dropped_Projectile: <ProjectileSerializer>
@@ -45,7 +45,7 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Maximum_Distance_From_Center: <Double>
       Layers: <Integer> 
       Delay_Between_Layers: <Integer>
-      Detonation: <DetonationSerializer>
+      Detonation: <DetonationSerializer> # Scroll down for more information
       Mechanics: <MechanicsSerializer>
     Block_Damage:
       Break_Blocks: <true/false>
