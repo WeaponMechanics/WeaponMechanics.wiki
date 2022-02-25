@@ -228,6 +228,9 @@ Color: "#FF0000" # Red
   Trigger:
     Main_Hand: <TriggerType>
     Off_Hand: <TriggerType>
+    Dual_Wield:
+      Main_Hand: <TriggerType>
+      Off_Hand: <TriggerType>
     Deny_When:
       Reloading: <true/false>
       Zooming: <true/false>
@@ -237,9 +240,10 @@ Color: "#FF0000" # Red
       Swimming: <true/false>
       In_Midair: <true/false>
       Gliding: <true/false>
+      Dual_Wielding: <true/false>
 ```
 Triggers are actions that are used to call specific methods in code. For example,
-in order for shooting to occur there has to be a shoot trigger.
+in order for a shooting to occur there has to be a shoot trigger.
 
 Triggers:
 * `"start_sneak"`
@@ -266,14 +270,22 @@ Triggers:
 * `"end_stand"`
 
 #### `Main_Hand`: \<String\>
-This is what trigger the plugin will listen for when your gun is in your main
-hand. 
+This is what trigger the plugin will listen for when your gun is in your main hand. 
 
 Use one of the triggers from the list above.
 
 #### `Off_hand`: \<String\>
-This is what trigger the plugin will listen for when your gun is in your off
-hand. 
+This is what trigger the plugin will listen for when your gun is in your offhand. 
+
+#### `Dual_Wield`:
+If defined, these triggers are used while dual-wielding this weapon. This is useful when for example 
+you want to allow scoping with `left_click` while not dual-wielding, and when dual-wielding
+you want to allow shooting using `left_click`. See default weapon `.50 GS` for an example of this.  
+
+* `Main_Hand`: \<String\>
+  * This is what trigger the plugin will listen when your gun is in your main hand and the entity is dual-wielding
+* `Off_Hand`: \<String\>
+  * This is what trigger the plugin will listen when your gun is in your offhand and the entity is dual-wielding
 
 Use one of the triggers from the list above.
 
@@ -298,6 +310,8 @@ of these conditions are met, then the trigger does not occur.
   * If the player is not on the ground.
 * `Gliding`: \<Boolean\>
   * If the player is gliding using an elytra.
+* `Dual_Wielding`: \<Boolean\>
+  * If the player is dual wielding  (having weapon in both hands).
 
 ## Mechanics
 Mechanics are widely usable in WeaponMechanics. Using these you can play additional
