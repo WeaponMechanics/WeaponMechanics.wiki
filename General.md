@@ -270,12 +270,14 @@ Triggers:
 * `"end_stand"`
 
 #### `Main_Hand`: \<String\>
-This is what trigger the plugin will listen for when your gun is in your main hand. 
+This is what trigger the plugin will listen for when your gun is in your main hand.  
 
 Use one of the triggers from the list above.
 
 #### `Off_hand`: \<String\>
-This is what trigger the plugin will listen for when your gun is in your offhand. 
+This is what trigger the plugin will listen for when your gun is in your offhand.  
+
+Use one of the triggers from the list above.
 
 #### `Dual_Wield`:
 If defined, these triggers are used while dual-wielding this weapon. This is useful when for example 
