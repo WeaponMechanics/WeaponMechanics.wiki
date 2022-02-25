@@ -73,6 +73,7 @@ Placeholder_Symbols:
     SINGLE: <String>
     BURST: <String>
     AUTO: <String>
+  Dual_Wield_Split: <String>
 
 Damage:
   Minimum_Rate: <Double>
