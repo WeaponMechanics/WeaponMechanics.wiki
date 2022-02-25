@@ -1,14 +1,14 @@
 ```yaml
   Info:
     Weapon_Item: <item serializer>
-    Weapon_Info_Display: <weapon info display serializer>
+    Weapon_Info_Display: <weapon info display serializer> # Scroll down for more information
     Dual_Wield:
       Whitelist: <true/false>
       Weapons:
       - <weapon title>
       - <etc.>
       Mechanics_On_Deny: <MechanicsSerializer>
-    Weapon_Converter_Check: <weapon converter serializer>
+    Weapon_Converter_Check: <weapon converter serializer> # Scroll down for more information
     Weapon_Get_Mechanics: <MechanicsSerializer>
     Weapon_Equip_Mechanics: <MechanicsSerializer>
     Weapon_Equip_Delay: <ticks>
