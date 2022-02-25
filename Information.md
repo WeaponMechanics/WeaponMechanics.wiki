@@ -48,17 +48,16 @@ You can also use [colors].
     Weapon_Info_Display:
       Action_Bar:
         Message: <string>
-        Time: <ticks>
-      Title:
-        Title: <string>
-        Subtitle: <string>
-        Time: <fade in ticks>-<stay ticks>-<fade out ticks>
+        Dual_Wield:
+          Main_Hand: <string>
+          Off_Hand: <string>
       Boss_Bar:
         Title: <string>
         Bar_Color: <string>
         Bar_Style: <string>
-        Time: <ticks>
-      Update_Item_Name: <true/false>
+        Dual_Wield:
+          Main_Hand: <string>
+          Off_Hand: <string>
       Show_Ammo_In:
         Boss_Bar_Progress: <true/false>
         Exp_Level: <true/false>
@@ -66,44 +65,30 @@ You can also use [colors].
 ```
 
 #### `Action_Bar`:
-This message is sent for player in action bar.
-Action bar is the message box right above hotbar.
+This message is sent to the player in the action bar.
+The action bar is the message box right above hotbar.
 
 * `Message`: \<String\>
   * The message to send.
-  * Supports [colors].
-* `Time`: \<Integer\>
-  * The time in ticks action bar message is shown.
-  * Note that only increments of 40 will properly show, due to limitations in Minecraft.
+  * Supports [colors] and [[Placeholders]].
+* `Dual_Wield`:
+  * The messages used when dual wielding.
+  * Supports [colors] and [[Placeholders]].
 
-For example, you can use message like this:
+For example, you can use a message like this:
 ```yaml
     Weapon_Info_Display:
       Action_Bar:
-        Message: "%weapon-title% %selective_fire_state%%firearm-state% <%ammo-left%>%reload%"
-        Time: 80
+        Message: "&6.50 GS &7«&6%ammo-left%&7»&6%reload%"
+        Dual_Wield:
+          Main_Hand: "&6%ammo-left%&7»&6%reload% &6.50 GS"
+          Off_Hand: "&6.50 GS &6%reload%&7«&6%ammo-left%"
 ```
 
-#### `Title`:
-These messages are sent to either title and/or subtitle
-right into middle of the screen.
-
-* `Title`: \<String\>
-  * The message to send as title, this is shown bigger in player screen than subtitle.
-  * Supports [colors].
-* `Subtitle`: \<String\>
-  * The message to send as subtitle.
-  * Supports [colors].
-* `Time`: \<Integer\>-\<Integer\>-\<Integer\>
-  * Defines the fade in, stay and fade out time in ticks.
-  * For example `Time: 5-20-5` would make the title and subtitle fade in for `5` ticks,
-    stay on screen for `20` ticks and then fade out for `5` ticks.
-
 #### `Boss_Bar`:
-These messages are sent to boss bar. When using weapon info display
-boss bars won't stack and old boss bar is replaced by new one
-when new weapon info is sent to player.
-**This feature is only available in 1.9 and newer server versions!**
+These messages are sent to the boss bar. When using weapon info display
+boss bars won't stack and the old boss bar is replaced by a new one
+when new weapon info is sent to the player.
 
 * `Title`: \<String\>
   * The boss bar message.
@@ -126,34 +111,33 @@ when new weapon info is sent to player.
     * `SEGMENTED_10`
     * `SEGMENTED_12`
     * `SEGMENTED_20`
-* `Time`: \<Integer\>
-  * Defines the time in ticks boss bar is shown.
-
-#### `Update_Item_Name`: \<Boolean\>
-Whether weapon item name should be updated everytime weapon info is displayed.
-It is better option to show ammo for example in action bar using messages.
+* `Dual_Wield`:
+  * The messages used when dual wielding.
+  * Supports [colors] and [[Placeholders]].
 
 #### `Show_Ammo_In`:
 Defines where ammo should also be shown when displaying weapon info.
-It is better option to show ammo for example in action bar using messages.
+It is a better option to show ammo for example in the action bar using messages.
 
 * `Boss_Bar_Progress`: \<Boolean\>
   * Whether ammo should be shown as boss bar progress.
-  * Requires valid `Boss_Bar` configuration in `MessageMechanics` at this `Weapon_Info_Display`.
+  * Requires valid `Boss_Bar` configuration in this `Weapon_Info_Display`.
 * `Exp_Level`: \<Boolean\>
   * Whether ammo should be shown as exp levels.
-  * This only fakes exp level for players and its reset back to normal after `40` ticks.
+  * This only fakes exp level for players and it's reset back to normal after `40` ticks.
 * `Exp_Progress`: \<Boolean\>
   * Whether ammo should be shown as exp progress.
-  * This only fakes exp progress for players and its reset back to normal after `40` ticks.
+  * This only fakes exp progress for players and it's reset back to normal after `40` ticks.
 
 #### `Dual_Wield`:
-Dual wielding with weapons is always disabled by default. If you want
-to be able to shoot with both hands at same time, you'll have to add dual wielding
-for both weapons while allowing them to dual wield with each other.
+Dual-wielding with weapons is always disabled by default. If you want
+to be able to shoot with both hands at the same time, you'll have to add dual wielding
+for both weapons while allowing them to dual wield with each other.  
 
-Only other hand may reload weapon at time and only other weapon may apply zooming.
-Both weapons can still shoot simultaneously.
+Only the other hand may reload the weapon at a time and only other weapon may apply zooming.
+Both weapons can still shoot simultaneously.  
+
+See default weapon ``.50 GS`` for dual-wielding example.  
 
 ```yaml
     Dual_Wield:
@@ -165,15 +149,15 @@ Both weapons can still shoot simultaneously.
 ```
 
 * `Whitelist`: \<Boolean\>
-  * Whether to use `Weapons` as whitelist or blacklist.
+  * Whether to use `Weapons` as a whitelist or blacklist.
     * A whitelist means that only X options are allowed to be used.
-    * A blacklist means that that X options are NOT allowed to be used.
+    * A blacklist means that X options are NOT allowed to be used.
   * `true` = only weapons listed in `Weapons` can be used.
 * `Weapons`: \<String list\>
-  * List of valid weapons. You should enter in the weapon titles of the guns.
-  * This list's behavior changes based on `whitelist`
+  * List of valid weapons. You should enter the weapon titles of the guns.
+  * This list's behaviour changes based on `whitelist`
 * `Mechanics_On_Deny`: \<Mechanics\>
-  * These mechanics will be ran when dual wielding is denied.
+  * These mechanics will be run when dual wielding is denied.
   * Useful for sending denial messages and denial sounds.
   * See [the wiki for mechanics](General#mechanics).
 
