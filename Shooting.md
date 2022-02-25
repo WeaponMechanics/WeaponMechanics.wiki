@@ -14,8 +14,35 @@
       Shots_Per_Burst: <amount>
       Ticks_Between_Each_Shot: <ticks>
     Consume_Item_On_Shoot: <true/false>
-    Spread: <SpreadSerializer> # Scroll down for more information
-    Recoil: <RecoilSerializer> # Scroll down for more information
+    Spread:
+      Spread_Image:
+        Name: <path>
+        Field_Of_View_Width: <degrees> 
+        Field_Of_View_Height: <degrees> 
+      Base_Spread: <base spread>
+      Modify_Spread_When: <ModifySpreadWhenSerializer> # Scroll down for more information
+      Changing_Spread:
+        Starting_Amount: <amount>
+        Increase_Change_When: <IncreaseChangeWhenSerializer> # Scroll down for more information
+        Bounds:
+          Reset_After_Reaching_Bound: <true/false>
+          Minimum: <minimum spread>
+          Maximum: <maximum spread>
+    Recoil:
+      Push_Time: <push time in millis>
+      Recover_Time: <recover time in millis>
+      Horizontal:
+        - <horizontal recoil>
+        - <etc.>
+      Vertical:
+        - <vertical recoil>
+        - <etc.>
+      Recoil_Pattern:
+        Repeat_Pattern: <true/false>
+        List:
+          - <horizontal recoil>-<vertical recoil>-<chance to skip>%
+          - <etc.>
+      Modify_Recoil_When: <ModifyRecoilWhenSerializer> # Scroll down for more information
     Mechanics: <MechanicsSerializer>
 ```
 #### `Trigger`: \<Trigger\>
@@ -110,6 +137,7 @@ means that if your gun has a *high* spread, it will have a *low* accuracy.
         Swimming: <amount> or <amount>%
         In_Midair: <amount> or <amount>%
         Gliding: <amount> or <amount>%
+        Dual_Wielding: <amount> or <amount>%
       Changing_Spread:
         Starting_Amount: <amount>
         Increase_Change_When:
@@ -121,6 +149,7 @@ means that if your gun has a *high* spread, it will have a *low* accuracy.
           Swimming: <amount> or <amount>%
           In_Midair: <amount> or <amount>%
           Gliding: <amount> or <amount>%
+          Dual_Wielding: <amount> or <amount>%
         Bounds:
           Reset_After_Reaching_Bound: <true/false>
           Minimum: <minimum spread>
@@ -179,6 +208,8 @@ example, if `Base_Spread: 10` and `Zooming: 25%`, `10 * 25 / 100 = 2.5`.
   * When the shooter is in the air (Not on the ground).
 * `Gliding`: \<Double\> 
   * When the player is gliding (Using elytra).
+* `Dual_Wielding`: \<Double\> 
+  * When the player is dual wielding (Has weapon in both hands).
 
 Note:
 * If your spread goes below 0 (e.x. `7 - 5 - 4 = -2`), it will automatically round up to 0.
@@ -222,6 +253,8 @@ guns that are being sprayed.
     * When the shooter is in mid-air (Not on the ground).
   * `Gliding`: \<Double\> 
     * When the player is gliding (Using elytra).
+  * `Dual_Wielding`: \<Double\> 
+    * When the player is dual wielding (Has weapon in both hands).
 * `Bounds`:
   * These are the maximum and minimum values for **changing** spread. (CHANGING spread value will always stay within those bounds)
   * `Reset_After_Reach_Bounds`: \<Boolean\>
@@ -265,6 +298,7 @@ to the position, the player was looking.
         Swimming: <amount> or <amount>%
         In_Midair: <amount> or <amount>%
         Gliding: <amount> or <amount>%
+        Dual_Wielding: <amount> or <amount>%
 ```
 #### `Push_Time`: \<Integer\>
 The time in **milliseconds** it takes to reach the full recoil amount.
