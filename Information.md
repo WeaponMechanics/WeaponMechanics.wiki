@@ -1,14 +1,34 @@
 ```yaml
   Info:
     Weapon_Item: <item serializer>
-    Weapon_Info_Display: <weapon info display serializer> # Scroll down for more information
+    Weapon_Info_Display:
+      Action_Bar:
+        Message: <string>
+        Dual_Wield:
+          Main_Hand: <string>
+          Off_Hand: <string>
+      Boss_Bar:
+        Title: <string>
+        Bar_Color: <string>
+        Bar_Style: <string>
+        Dual_Wield:
+          Main_Hand: <string>
+          Off_Hand: <string>
+      Show_Ammo_In:
+        Boss_Bar_Progress: <true/false>
+        Exp_Level: <true/false>
+        Exp_Progress: <true/false>
     Dual_Wield:
       Whitelist: <true/false>
       Weapons:
       - <weapon title>
       - <etc.>
       Mechanics_On_Deny: <MechanicsSerializer>
-    Weapon_Converter_Check: <weapon converter serializer> # Scroll down for more information
+    Weapon_Converter_Check:
+      Type: <true/false>
+      Name: <true/false>
+      Lore: <true/false>
+      Enchants: <true/false>
     Weapon_Get_Mechanics: <MechanicsSerializer>
     Weapon_Equip_Mechanics: <MechanicsSerializer>
     Weapon_Equip_Delay: <ticks>
