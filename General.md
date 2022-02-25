@@ -204,7 +204,6 @@ colors. Here is the predefined list:
 * `"yellow"`
 * `"white"`
 
-
 To use the `rgb` format, use `red-green-blue`. For example, purple could
 look like this: `255-0-255`. Online color calculators should have support
 for rgb.
@@ -321,12 +320,47 @@ effects during certain events.
 
 ```yaml
 Mechanics:
-  Message: <MessageSerializer>
-  Sounds: <SoundsSerializer>
-  Potion_Effects: <PotionEffectsSerializer>
-  Firework: <FireworkSerializer>
-  Movement: <MovementSerializer>
-  Commands: <CommandSerializer>
+  Message:
+    Send_Globally: <true/false>
+    Send_Globally_For_World: <true/false>
+    Chat:
+      Message: <message>
+      Click: <ClickEvent.Action>-<value>
+      Hover_Text: <message>
+    Action_Bar:
+      Message: <message>
+      Time: <ticks>
+    Title:
+      Title: <title>
+      Subtitle: <subtitle>
+      Fade_In: <ticks>
+      Stay: <ticks>
+      Fade_Out: <ticks>
+    Boss_Bar:
+      Title: <title>
+      Bar_Color: <BarColor>
+      Bar_Style: <BarStyle>
+      Time: <ticks>
+  Sounds:
+  - <sound>-<volume>-<pitch>
+  - <sound>-<volume>-<pitch>-<delay>-<pitchNoise>
+  - custom:<sound>-<volume>-<pitch>
+  - custom:<sound>-<volume>-<pitch>-<delay>-<pitchNoise>
+  - <etc.>
+  Potion_Effects:
+  - <PotionEffectType>-<Duration>-<Level>
+  - <PotionEffectType>-<Duration>-<Level>-<Allow Particles>-<Extra Particles>-<Icon>
+  - <etc.>
+  Firework:
+    Location_Adjuster: <x>~<y>~<z>
+    Item: <ItemSerializer>
+  Movement:
+    Movement_Speed: <speed>
+    Towards_Target: <true/false>
+    Vertical_Speed: <speed>
+  Commands:
+  - <command>
+  - console:<command>
 ```
 
 #### `Message`:
