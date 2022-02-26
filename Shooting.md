@@ -49,11 +49,9 @@
 This is the trigger used to actually shoot the gun. See [the wiki for trigger](General#trigger).
 
 #### `Projectile_Speed`: \<Double\>
-This is how fast your projectile moves when it is shot. Note that `Projectile_Speed: 20` is 
-very slow because the projectile will move 1 block every tick. You probably
-don't want to use a projectile speed over 400.
-
-This is basically velocity in meters per second.
+Speed is measured in *blocks per second* (`m/s`). Note that `Projectile_Speed: 20` is very slow,
+since the projectile will only move 1 block for each tick. You probably don't want to use a value
+over 400. 
 
 **Developers**: This value is divided by 20.0 when serialized.
 
@@ -96,6 +94,29 @@ right-click.
 This makes your weapon a fully automatic weapon. It is recommended to use values [1, 20], but you can use larger
 numbers if you want (This will make it look like your gun is firing multiple projectiles at once due to limitations
 in Minecraft). I suggest using one of the following: `1`, `2`, `4`, `5`, `10`, `15`, `20`.
+
+| Fire Rate 	| RPM  	|
+|-----------	|------	|
+| 1         	| 60   	|
+| 2         	| 120  	|
+| 3         	| 180  	|
+| 4         	| 240  	|
+| 5         	| 300  	|
+| 6         	| 360  	|
+| 7         	| 420  	|
+| 8         	| 480  	|
+| 9         	| 540  	|
+| 10        	| 600  	|
+| 11        	| 660  	|
+| 12        	| 720  	|
+| 13        	| 780  	|
+| 14        	| 840  	|
+| 15        	| 900  	|
+| 16        	| 960  	|
+| 17        	| 1020 	|
+| 18        	| 1080 	|
+| 19        	| 1140 	|
+| 20        	| 1200 	|
 
 #### `Burst`:
 These options make your gun a burst gun. This is useful for firing a few bullets in rapid succession
