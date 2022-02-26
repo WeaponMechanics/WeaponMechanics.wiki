@@ -155,10 +155,11 @@ means that if your gun has a *high* spread, it will have a *low* accuracy.
         Sneaking: <amount> or <amount>%
         Standing: <amount> or <amount>%
         Walking: <amount> or <amount>%
+        Sprinting: <amount> or <amount>%
+        Dual_Wielding: <amount> or <amount>%
         Swimming: <amount> or <amount>%
         In_Midair: <amount> or <amount>%
         Gliding: <amount> or <amount>%
-        Dual_Wielding: <amount> or <amount>%
       Changing_Spread:
         Starting_Amount: <amount>
         Increase_Change_When:
@@ -167,10 +168,11 @@ means that if your gun has a *high* spread, it will have a *low* accuracy.
           Sneaking: <amount> or <amount>%
           Standing: <amount> or <amount>%
           Walking: <amount> or <amount>%
+          Sprinting: <amount> or <amount>%
+          Dual_Wielding: <amount> or <amount>%
           Swimming: <amount> or <amount>%
           In_Midair: <amount> or <amount>%
           Gliding: <amount> or <amount>%
-          Dual_Wielding: <amount> or <amount>%
         Bounds:
           Reset_After_Reaching_Bound: <true/false>
           Minimum: <minimum spread>
@@ -223,14 +225,16 @@ example, if `Base_Spread: 10` and `Zooming: 25%`, `10 * 25 / 100 = 2.5`.
   * When not doing any of these others.
 * `Walking`: \<Double\> 
   * When the shooter is moving.
+* `Sprinting`: \<Double\> 
+  * When the player is sprinting.
+* `Dual_Wielding`: \<Double\> 
+  * When the player is dual wielding (Has weapon in both hands).
 * `Swimming`: \<Double\> 
   * When the shooter is in water (Not 1.13+ player swimming, just if they are in water).
 * `In_Midair`: \<Double\> 
   * When the shooter is in the air (Not on the ground).
 * `Gliding`: \<Double\> 
   * When the player is gliding (Using elytra).
-* `Dual_Wielding`: \<Double\> 
-  * When the player is dual wielding (Has weapon in both hands).
 
 Note:
 * If your spread goes below 0 (e.x. `7 - 5 - 4 = -2`), it will automatically round up to 0.
@@ -268,14 +272,16 @@ guns that are being sprayed.
     * When not doing any of these others.
   * `Walking`: \<Double\> 
     * When the shooter is moving.
+  * `Sprinting`: \<Double\> 
+    * When the player sprinting.
+  * `Dual_Wielding`: \<Double\> 
+    * When the player is dual wielding (Has weapon in both hands).
   * `Swimming`: \<Double\> 
     * When the shooter is in water (Not 1.13+ player swimming, just if they are in water).
   * `In_Midair`: \<Double\> 
     * When the shooter is in mid-air (Not on the ground).
   * `Gliding`: \<Double\> 
     * When the player is gliding (Using elytra).
-  * `Dual_Wielding`: \<Double\> 
-    * When the player is dual wielding (Has weapon in both hands).
 * `Bounds`:
   * These are the maximum and minimum values for **changing** spread. (CHANGING spread value will always stay within those bounds)
   * `Reset_After_Reach_Bounds`: \<Boolean\>
@@ -316,10 +322,11 @@ to the position, the player was looking.
         Sneaking: <amount> or <amount>%
         Standing: <amount> or <amount>%
         Walking: <amount> or <amount>%
+        Sprinting: <amount> or <amount>%
+        Dual_Wielding: <amount> or <amount>%
         Swimming: <amount> or <amount>%
         In_Midair: <amount> or <amount>%
         Gliding: <amount> or <amount>%
-        Dual_Wielding: <amount> or <amount>%
 ```
 #### `Push_Time`: \<Integer\>
 The time in **milliseconds** it takes to reach the full recoil amount.
