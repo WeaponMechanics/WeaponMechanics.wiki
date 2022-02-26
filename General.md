@@ -236,10 +236,11 @@ Color: "#FF0000" # Red
       Sneaking: <true/false>
       Standing: <true/false>
       Walking: <true/false>
+      Sprinting: <true/false>
+      Dual_Wielding: <true/false>
       Swimming: <true/false>
       In_Midair: <true/false>
       Gliding: <true/false>
-      Dual_Wielding: <true/false>
 ```
 Triggers are actions that are used to call specific methods in code. For example,
 in order for a shooting to occur there has to be a shoot trigger.
@@ -305,14 +306,16 @@ of these conditions are met, then the trigger does not occur.
   * If the player isn't doing anything.
 * `Walking`: \<Boolean\>
   * If the player is moving.
+* `Sprinting`: \<Boolean\>
+  * If the player is sprinting.
+* `Dual_Wielding`: \<Boolean\>
+  * If the player is dual wielding  (having weapon in both hands).
 * `Swimming`: \<Boolean\>
   * If the player is in water.
 * `In_Midair`: \<Boolean\>
   * If the player is not on the ground.
 * `Gliding`: \<Boolean\>
   * If the player is gliding using an elytra.
-* `Dual_Wielding`: \<Boolean\>
-  * If the player is dual wielding  (having weapon in both hands).
 
 ## Mechanics
 Mechanics are widely usable in WeaponMechanics. Using these you can play additional
