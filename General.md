@@ -260,8 +260,7 @@ Triggers:
 * `"end_swim"`
 * `"start_glide"`
 * `"end_glide"`
-* `"swap_to_main_hand"`
-* `"swap_to_off_hand"`
+* `"swap_hands"`
 * `"start_walk"`
 * `"end_walk"`
 * `"start_in_midair"`
