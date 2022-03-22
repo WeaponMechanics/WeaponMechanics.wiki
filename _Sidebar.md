@@ -13,7 +13,7 @@
 
 # Other
   * [[General]]
-  * [Commands](Commands-and-Permissions)
+  * [Commands/Permissions](Commands-and-Permissions)
   * [[Addons]]
   * [[Changelog]]
   * [[References]]
