@@ -1,10 +1,12 @@
-## CrackShot and CrackShotPlus
+# CrackShot and CrackShotPlus
 [CrackShot] is a gun plugin made for older versions of Minecraft. [CrackShotPlus] is an addon for [CrackShot]. WeaponMechanics
 has conversion tool which converts **most** of the CrackShot and CrackShotPlus configurations to WeaponMechanics configurations.  
 
 To convert CrackShot and CrackShotPlus configurations, run command `/wm convert`.
 
-## WorldGuard
+
+
+# WorldGuard
 
 [WorldGuard] is a plugin that allows you to form regions. In these regions, you add flags to add functionality.
 Using these flags allow you to prevent griefers from destroying builds and/or damaging players.
@@ -19,10 +21,15 @@ Using these flags allow you to prevent griefers from destroying builds and/or da
 **`weapon-damage`**: Denies damaging entities via weapons  
 **`weapon-damage-message`**: Message sent to shooter whenever damaging an entity is denied by the weapon-damage flag
 
-## MythicMobs
+
+
+# MythicMobs
 [MythicMobs] is a plugin that allows you to create custom creatures with abilities. WeaponMechanics adds 1 extra ability
 to the plugin, `weaponMechanicsShoot`, which effectively allows creatures to shoot guns! For more information on how
 to use skills, check out the [MythicMobs wiki](https://git.mythiccraft.io/mythiccraft/MythicMobs/-/wikis/Skills/Start).
+
+Note that mobs cannot reload, scope, sneak, etc. Instead, each shot is simulated as if it is the "first shot" from 
+a magazine. 
 
 | Attribute   | Alias  | Description                                                    | Default         |
 |-------------|--------|----------------------------------------------------------------|-----------------|
@@ -31,17 +38,32 @@ to use skills, check out the [MythicMobs wiki](https://git.mythiccraft.io/mythic
 | head        |        | true to aim at the target's head (false to aim for the center) | true            |
 
 ```yaml
-  # This example will shoot 30 ak-47 projectiles towards the target's
-  # body (give or take 5 degrees in any direction).
+
+Gunner:
+  Type: WITHER_SKELETON
+  Display: '&aGunner'
+  Health: 40
+  Damage: 0.1
+  Equipment:
+  # Hold an AK-47 (THIS IS NOT REQUIRED TO SHOOT THE AK)
+  - FEATHER{model=121} HAND
   Skills:
-  - weaponMechanicsShoot{weapon=AK-47,spread=5,head=false;repeat=30;repeatInterval=1} @Target
+  # This example will shoot 30 ak-47 projectiles towards the target's
+  # body (give or take 8 degrees in any direction).
+  - weaponMechanicsShoot{weapon=AK-47;spread=12;head=true;repeat=5;repeatInterval=1} @Target ~onTimer:80
+  # This example will shoot a cluster grenade at all players every 20 seconds
+  - weaponMechanicsShoot{weapon=Cluster_Grenade;spread=30;head=false} @PIR{r=20} ~onTimer:400
 ```
 
-## Vault
+
+
+# Vault
 [Vault] is permission, chat, and economy API to give plugins such as WeaponMechanics easy hooks into these systems. WeaponMechanics
 utilizes vault when the economy is required to for example get ammo.  
 
-## PlaceholderAPI
+
+
+# PlaceholderAPI
 [PlaceholderAPI] is a plugin that allows plugins to use each other's placeholders easily. WeaponMechanics doesn't add placeholders to it,
 but still, supports using any already registered placeholders in messages and commands.
 
