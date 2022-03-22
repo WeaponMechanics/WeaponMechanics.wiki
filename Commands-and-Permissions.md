@@ -1,6 +1,9 @@
 ### Commands and Permissions
-This page contains information on different commands and their
-permissions. You may also use `/wm help` for detailed information.
+This page only includes basic information about the commands. To get more information, use
+`/wm help` in game. You can also use subcommands in the help command, like `/wm help give` or 
+`/wm help test`.
+
+Note: Commands will be revamped before March ends.
 
 | Command Name                  	    | Description                                                   	| Permission                      	|
 |-------------------------------	    |---------------------------------------------------------------	|---------------------------------	|
@@ -11,3 +14,11 @@ permissions. You may also use `/wm help` for detailed information.
 | /wm reload 	                        | Reloads the plugin's config                                       	| weaponmechanics.commands.reload   	|
 | /wm wiki 	                        | Shows links to the Wiki                                       	| weaponmechanics.commands.wiki   	|
 | /wm test 	                        | Random test functions for devs                                       	| weaponmechanics.commands.test   	|
+
+
+### Permissions to use Weapons
+There is a permission to use each weapon `weaponmechanics.use.*`, and each weapon gets its own 
+permission `weaponmechanics.use.<weapon-title>`. Replace **<weapon-title>** with your gun, like
+* `AK-47`
+* `Cluster_Grenade`
+* This also works for guns that you add yourself, like `My_Custom_Sniper`
