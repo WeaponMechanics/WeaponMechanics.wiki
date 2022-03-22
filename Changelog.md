@@ -1,9 +1,10 @@
 <details> 
-    <summary>1.6.0</summary>
+    <summary>1.5.5</summary>
 
 * Added [MythicMobs v5 compatibility](https://github.com/WeaponMechanics/MechanicsMain/wiki/Addons#mythicmobs) (1.16+ only)
 * Added [per-weapon permissions](https://github.com/WeaponMechanics/MechanicsMain/wiki/Commands-and-Permissions#permissions-to-use-weapons)
 * Fixed 1.17.1 non-paper error with multi-block packet
+* Added [Maven API](https://github.com/orgs/WeaponMechanics/packages?repo_name=MechanicsMain)
 
 </details>
 
