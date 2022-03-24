@@ -7,8 +7,8 @@
 
 ## Item Serializer
 ```yaml
-Item:
-  Type: <Material>:<Data>
+Item: <Material>
+  Type: <Material>
   Name: <name>
   Lore:
   - <Lore line>
@@ -42,6 +42,11 @@ Item:
       '1': <ItemSerializer>
       <etc.>
 ```
+
+#### `Item`: \<String\>
+Items can be serialized as one-liners with only item type defined.  
+Meaning if the item type is defined after the `Item` keyword, all following configuration options are ignored and only item type is used.
+
 #### `Type`: \<String\>
 This is the material of your item, e.g. `diamond_hoe`. This is not case-sensitive. **NEVER USE MAGIC NUMBERS**.
 This plugin does not support numerical item ids. Instead of using 294, you **must** use `golden_hoe`.
