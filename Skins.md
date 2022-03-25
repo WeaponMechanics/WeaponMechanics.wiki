@@ -31,7 +31,7 @@
       Custom_Model_Data: <Integer>
       Durability: <Integer>
 ```
-Only 1 of these models can show at a time. The order to show the models is Reload -> No_Ammo -> Scope_<number> -> Scope -> Sprint -> Default
+Only 1 of these models can show at a time. The order to show the models is No_Ammo -> Scope_<number> -> Scope -> Reload -> Sprint -> Default
 
 1. The `Default` skin is the hip-fire skin. It should probably be positioned like a normal item on the player's screen.  
 2. The `Scope` skin is used for aiming down iron-sights. It should probably be positioned in the middle of the player's screen.
