@@ -155,6 +155,7 @@ means that if your gun has a *high* spread, it will have a *low* accuracy.
         Sneaking: <amount> or <amount>%
         Standing: <amount> or <amount>%
         Walking: <amount> or <amount>%
+        Riding: <amount> or <amount>%
         Sprinting: <amount> or <amount>%
         Dual_Wielding: <amount> or <amount>%
         Swimming: <amount> or <amount>%
@@ -168,6 +169,7 @@ means that if your gun has a *high* spread, it will have a *low* accuracy.
           Sneaking: <amount> or <amount>%
           Standing: <amount> or <amount>%
           Walking: <amount> or <amount>%
+          Riding: <amount> or <amount>%
           Sprinting: <amount> or <amount>%
           Dual_Wielding: <amount> or <amount>%
           Swimming: <amount> or <amount>%
@@ -225,6 +227,8 @@ example, if `Base_Spread: 10` and `Zooming: 25%`, `10 * 25 / 100 = 2.5`.
   * When not doing any of these others.
 * `Walking`: \<Double\> 
   * When the shooter is moving.
+* `Riding`: \<Double\> 
+  * When the shooter is riding any entity.
 * `Sprinting`: \<Double\> 
   * When the player is sprinting.
 * `Dual_Wielding`: \<Double\> 
@@ -272,6 +276,8 @@ guns that are being sprayed.
     * When not doing any of these others.
   * `Walking`: \<Double\> 
     * When the shooter is moving.
+  * `Riding`: \<Double\> 
+    * When the shooter is riding any entity.
   * `Sprinting`: \<Double\> 
     * When the player sprinting.
   * `Dual_Wielding`: \<Double\> 
@@ -322,6 +328,7 @@ to the position, the player was looking.
         Sneaking: <amount> or <amount>%
         Standing: <amount> or <amount>%
         Walking: <amount> or <amount>%
+        Riding: <amount> or <amount>%
         Sprinting: <amount> or <amount>%
         Dual_Wielding: <amount> or <amount>%
         Swimming: <amount> or <amount>%
