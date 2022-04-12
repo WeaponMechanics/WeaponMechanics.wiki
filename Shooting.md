@@ -23,6 +23,7 @@
       Modify_Spread_When: <ModifySpreadWhenSerializer> # Scroll down for more information
       Changing_Spread:
         Starting_Amount: <amount>
+        Reset_Time: <ticks>
         Increase_Change_When: <IncreaseChangeWhenSerializer> # Scroll down for more information
         Bounds:
           Reset_After_Reaching_Bound: <true/false>
@@ -163,6 +164,7 @@ means that if your gun has a *high* spread, it will have a *low* accuracy.
         Gliding: <amount> or <amount>%
       Changing_Spread:
         Starting_Amount: <amount>
+        Reset_Time: <ticks>
         Increase_Change_When:
           Always: <amount> or <amount>%
           Zooming: <amount> or <amount>%
@@ -263,6 +265,9 @@ guns that are being sprayed.
 * `Starting_Amount`: \<Double\>
   * The changing spread start amount.
   * Basically if this is `0` there won't be any spread change in the first shot.
+* `Reset_Time`: \<Integer\>
+  * The time in ticks it takes to spread reset to `Starting_Amount`.
+  * Timer starts again after each shot.
 * `Increase_Change_When`:
   * This works just like [Modify_Spread_When](#modify_spread_when) (You can use the percentages).
   * Personally, I think you should only use the `Always` option. You can use the others if you want.
