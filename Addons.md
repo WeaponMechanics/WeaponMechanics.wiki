@@ -68,9 +68,16 @@ utilizes vault when the economy is required to for example get ammo.
 but still, supports using any already registered placeholders in messages and commands.
 
 
+
+# Vivecraft
+[Vivecraft] is a mod for Minecraft which allows usage of VR. WeaponMechanics adds support for Vivecraft so weapons actually use hand location and direction when shooting with weapons.
+
+
+
 [CrackShot]: https://www.spigotmc.org/resources/48301/
 [CrackShotPlus]: https://www.spigotmc.org/resources/18085/
 [WorldGuard]: https://dev.bukkit.org/projects/worldguard
 [MythicMobs]: https://www.spigotmc.org/resources/5702/
 [Vault]: https://www.spigotmc.org/resources/34315/
 [PlaceholderAPI]: https://www.spigotmc.org/resources/6245/
+[Vivecraft]: https://www.spigotmc.org/resources/vivecraft-spigot-extensions.33166/
