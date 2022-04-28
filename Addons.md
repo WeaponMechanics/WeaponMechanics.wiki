@@ -70,7 +70,7 @@ but still, supports using any already registered placeholders in messages and co
 
 
 # Vivecraft
-[Vivecraft] is a mod for Minecraft which allows usage of VR. WeaponMechanics adds support for Vivecraft so weapons actually use hand location and direction when shooting with weapons.
+[Vivecraft] is a mod for Minecraft which allows usage of VR. WeaponMechanics adds support for Vivecraft so weapons actually use hand location and direction when shooting.
 
 
 
