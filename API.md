@@ -9,9 +9,27 @@ This page is for developers. If you are not a Java developer, [click here](Home)
 * [Config Serialization](#Config-Serialization)
 
 ## Maven Repository
-We do not have a maven repository yet. Coming out as soon as we get to it...
+We may forget to publish the latest version. If we do, you can send us a message on our discord or 
+simply use the latest version provided, which you can find [here](https://github.com/orgs/WeaponMechanics/packages?repo_name=MechanicsMain).
+```gradle
+repositories {
+    maven {
+        name = "GitHubPackages"
+        url = uri("https://maven.pkg.github.com/WeaponMechanics/MechanicsMain")
+        credentials {
+            username = "CJCrafter"
+            password = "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" // this is a public token created in CJCrafter's name which will never expire
+        }
+    }
+}
+dependencies {
+    compileOnly("me.deecaad:mechanicscore:+") // consider replacing '+' with the latest version
+    compileOnly("me.deecaad:weaponmechanics:+") // consider replacing '+' with the latest version
+}
+```
+<details>
+<summary>Legacy using system path</summary>
 
-System paths using maven:
 ```xml
 <dependency>
     <groupId>me.deecaad</groupId>
@@ -35,6 +53,7 @@ dependencies {
     compileOnly(files(file("folder/of/WeaponMechanics-1.0.0.jar")))
 }
 ```
+</details>
 
 ## Cloning Repository
 After cloning the git repository, you need to download the spigot dependencies. To build a `WeaponMechanics-x.x.x.jar` file, 
