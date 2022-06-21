@@ -27,6 +27,7 @@ you are using, try using the command `/version`.
 **1.15**: https://helpch.at/docs/1.15/org/bukkit/Material.html  
 **1.16**: https://helpch.at/docs/1.16.5/org/bukkit/Material.html  
 **1.17**: https://helpch.at/docs/1.17.1/org/bukkit/Material.html  
+**1.18**: https://helpch.at/docs/1.18/org/bukkit/Material.html  
 **LATEST**: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html  
 
 ## Sounds
@@ -47,6 +48,7 @@ is a cool [Noteblock "note picker reference"](https://gaming.stackexchange.com/q
 **1.15**: https://helpch.at/docs/1.15/org/bukkit/Sound.html  
 **1.16**: https://helpch.at/docs/1.16.5/org/bukkit/Sound.html  
 **1.17**: https://helpch.at/docs/1.17.1/org/bukkit/Sound.html  
+**1.18**: https://helpch.at/docs/1.18/org/bukkit/Sound.html  
 **LATEST**: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html  
 
 ## Particles
@@ -66,6 +68,7 @@ following lists.
 **1.15**: https://helpch.at/docs/1.15/org/bukkit/Particle.html  
 **1.16**: https://helpch.at/docs/1.16.5/org/bukkit/Particle.html  
 **1.17**: https://helpch.at/docs/1.17.1/org/bukkit/Particle.html  
+**1.18**: https://helpch.at/docs/1.18/org/bukkit/Particle.html  
 **LATEST**: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Particle.html  
 
 ## Entities
@@ -79,6 +82,7 @@ following lists.
 **1.15**: https://helpch.at/docs/1.15/org/bukkit/entity/EntityType.html  
 **1.16**: https://helpch.at/docs/1.16.5/org/bukkit/entity/EntityType.html  
 **1.17**: https://helpch.at/docs/1.17.1/org/bukkit/entity/EntityType.html  
+**1.18**: https://helpch.at/docs/1.18/org/bukkit/entity/EntityType.html  
 **LATEST**: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html  
 
 ## Potion Effects
@@ -92,6 +96,7 @@ following lists.
 **1.15**: https://helpch.at/docs/1.15/org/bukkit/potion/PotionEffectType.html  
 **1.16**: https://helpch.at/docs/1.16.5/org/bukkit/potion/PotionEffectType.html  
 **1.17**: https://helpch.at/docs/1.17.1/org/bukkit/potion/PotionEffectType.html  
+**1.18**: https://helpch.at/docs/1.18/org/bukkit/potion/PotionEffectType.html  
 **LATEST**: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html  
 
 ## Enchantments
@@ -105,4 +110,5 @@ following lists.
 **1.15**: https://helpch.at/docs/1.15/org/bukkit/enchantments/Enchantment.html  
 **1.16**: https://helpch.at/docs/1.16.5/org/bukkit/enchantments/Enchantment.html  
 **1.17**: https://helpch.at/docs/1.17.1/org/bukkit/enchantments/Enchantment.html  
+**1.18**: https://helpch.at/docs/1.18/org/bukkit/enchantments/Enchantment.html  
 **LATEST**: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html  
