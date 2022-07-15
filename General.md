@@ -89,6 +89,8 @@ Enchantments:
 #### `Skull_Owning_Player`: \<String\>
 Sets the skull data of the skull. Make sure to use `Type: player_head` or `Type: player_skull` with this depending on your server version.
 
+You can use Custom Skulls using the format `"UUID URL"`, check out [this video](https://www.youtube.com/watch?v=16XfZm3xqPs) for more information.
+
 #### `Potion_Color`: \<String\>
 Sets the colour of the potion. You can use [color codes](#color). Note that this requires server version 1.11 or higher.
 
