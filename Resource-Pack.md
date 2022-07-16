@@ -11,8 +11,12 @@ I'll compile a list of links to models/modellers
 ## Making Models
 Tutorial by Darkman_Bree
 
-## Converting Sounds
+## Adding Custom Sounds
+You can add your very own custom sounds into resource pack to use it via Minecraft's vanilla commands, WeaponMechanics, or even other plugin. To do so, you have to convert the sound you own into usable format in Minecraft.
 
+Please read the steps CAREFULLY, as adding custom sounds is rather troublesome in some way.
+
+## Converting Sounds
 We recommend using [Helium Converter](https://www.imploded.com/). Once you install, drag and drop your sound file(s) into the window, and hit "Output format" pull-down menu then select "Ogg". After that, hit "Encoder options..." button next to the pull-down menu, set "Compression" level to highest possible (in other words, worst quality/lowest bitrate), tick "Use normalization" and "Track normalization". The setting right before hit "Convert" button should look like this:
 ![](https://i.imgur.com/ScGMMao.png)
 
@@ -22,10 +26,31 @@ Assuming you are using WeaponMechanics's resource pack, there should be "sounds"
 We also have to define the name of sound used in WeaponMechanics, Minecraft's vanilla commands, etc in order to make it work. Once you add the sound files(s), navigate to sounds.json (found in assets/minecraft). Open it using your prefered editor or even notepad. It should be look like this:
 ![](https://i.imgur.com/iA55ic5.png)
 
-The rule of sounds.json is
+Let's say you made F2000 assault rifle and want to add "f2000.ogg" as firing sound and call the sound "shoot.f2000". You should write like this:
+`
+  "shoot.f2000":{
+    "category": "master",
+  "sounds": [ "shoot/f2000" ]
+  }
+`
 
-## Adding Custom sounds
-Please follow the step CAREFULLY. Wrong file conversion can cause immediate CTD or can't work at all. Older version of Minecraft were loading sounds even you didn't follow the right step, but it's no longer true on newer version (v1.13+) of Minecraft.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Troubleshooting For Adding Sounds
 
