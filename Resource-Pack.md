@@ -43,4 +43,9 @@ Try check those.
 1. The sound is not shorter than 0.5 seconds
 This is biggest trap for us, as I can easily assume you are going to add a lor of short sounds. Try check the length of sound files, and if you found a file in doubt, use [Audacity](https://www.audacityteam.org/) or something and add useless blank silent data into the sound file.
 2. Make sure you converted the sound file using option of "lowest bitrate possible"
-We have explained in [Converting Sounds]().
+We have explained in [Converting Sounds]() but here we go again; make sure the bitrate is lowest possible.
+
+### I updated Minecraft and resource packs, my sounds are now broken
+Mojang is tend to mess up how to treat sounds without a notice. For example, we could play higher bitrate sounds or 0.1 second sounds without issue until v1.12.x but they have applied to more strict rule on custom sounds. It's undocumented change so almost nobody noticed, including you, until now.
+
+If you are absolutely sure that you have followed exact steps but still not make it work, [visit our Discord](https://discord.com/invite/ERVgpfg) and ping me (Dotoo#2645). We will see what we can do it for you.
