@@ -20,7 +20,7 @@ Firstly, the sound file you are going to add must be:
 * Lowest bitrate possible
 * The start of the sound file has to be NOT silent
 
-We recommend using [Helium Converter](https://www.imploded.com/). Once you install, drag and drop your sound file(s) into the window, and hit "Output format" pull-down menu then select "Ogg". After that, hit "Encoder options..." button next to the pull-down menu, set "Compression" level to highest possible (in other words, worst quality/lowest bitrate), tick "Use normalization" and "Track normalization". The setting should look like this:
+We recommend using [Helium Converter](https://www.imploded.com/). Once you install, drag and drop your sound file(s) into the window, and hit "Output format" pull-down menu then select "Ogg". After that, hit "Encoder options..." button next to the pull-down menu, set "Compression" level to highest possible (in other words, worst quality/lowest bitrate), tick "Use normalization" and "Track normalization". The setting right before hit convert button should look like this:
 ![](https://i.imgur.com/ScGMMao.png)
 
 ## Adding Custom Sounds Into Resource Pack
