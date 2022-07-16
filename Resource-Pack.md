@@ -12,7 +12,7 @@ I'll compile a list of links to models/modellers
 Tutorial by Darkman_Bree
 
 ## Adding Custom Sounds
-You can add your very own custom sounds into resource pack to use it via Minecraft's vanilla commands, WeaponMechanics, or even other plugin. To do so, you have to convert the sound you own into usable format in Minecraft.
+You can add your very own custom sounds into resource pack to use via Minecraft's vanilla commands, WeaponMechanics, or even other plugin. To do so, you have to convert the sound you own into usable format in Minecraft.
 
 Please read the steps CAREFULLY, as adding custom sounds is rather troublesome in some way.
 
