@@ -35,6 +35,7 @@ Let's say you made F2000 assault rifle and want to add "f2000.ogg" as firing sou
 `
 So it should look like this:
 ![](https://i.imgur.com/8jEzCSx.png)
+
 If you are new to messing around .json files, make sure each section is ending with }, with final section in }
 
 ## Troubleshooting For Adding Sounds
