@@ -52,7 +52,7 @@ Install audio editor like Audacity and try zoom the very first part of the sound
 2. Check the file name and/or sounds.json
 This one is rather commonly happening and in fact one of many famous trouble in resource pack, but try double check if your sound.ogg file name and sounds.json name is NOT using upper case letters or any symbols. Minecraft cannot recognize the file and name if you do. I know this is elemental, but surprisingly a lot of people uses upper case letters unintentionally and never even notice the mistake.
 
-### Tried to play the sound, Minecraft crashes
+### Trggering Sound Crashes Minecraft
 Try check those.
 1. The sound is not shorter than 0.5 seconds
 This is biggest trap for us, as I can easily assume you are going to add a lor of short sounds. Try check the length of sound files, and if you found a file in doubt, use [Audacity](https://www.audacityteam.org/) or something and add useless blank silent data into the sound file.
