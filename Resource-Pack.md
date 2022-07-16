@@ -26,7 +26,7 @@ Assuming you are using WeaponMechanics's resource pack, there should be "sounds"
 We also have to define the name of sound used in WeaponMechanics, Minecraft's vanilla commands, etc in order to make it work. Once you add the sound files(s), navigate to sounds.json (found in assets/minecraft). Open it using your prefered editor or even notepad. It should be look like this:
 ![](https://i.imgur.com/iA55ic5.png)
 
-Let's say you made F2000 assault rifle and want to add "f2000.ogg" as firing sound and call the sound "shoot.f2000". You should write like this:
+Let's say you made F2000 assault rifle and want to add "f2000.ogg" as firing sound and call the sound "shoot.f2000". You should add:
 `
   "shoot.f2000":{
     "category": "master",
