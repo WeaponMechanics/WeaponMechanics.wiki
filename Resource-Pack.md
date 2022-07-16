@@ -12,15 +12,8 @@ I'll compile a list of links to models/modellers
 Tutorial by Darkman_Bree
 
 ## Converting Sounds
-Please follow the step CAREFULLY. Wrong file conversion can cause immediate CTD or can't work at all. Older version of Minecraft were loading sounds even you didn't follow the right step, but it's no longer true on newer version (v1.13+) of Minecraft.
 
-Firstly, the sound file you are going to add must be:
-* Ogg files (Don't worry, we will convert your .wav or .np3 anyway)
-* Longer than 0.5 seconds (if the sound is < 0.5 seconds, try use audacity to add blank sounds to make it longer)
-* Lowest bitrate possible
-* The start of the sound file has to be NOT silent
-
-We recommend using [Helium Converter](https://www.imploded.com/). Once you install, drag and drop your sound file(s) into the window, and hit "Output format" pull-down menu then select "Ogg". After that, hit "Encoder options..." button next to the pull-down menu, set "Compression" level to highest possible (in other words, worst quality/lowest bitrate), tick "Use normalization" and "Track normalization". The setting right before hit convert button should look like this:
+We recommend using [Helium Converter](https://www.imploded.com/). Once you install, drag and drop your sound file(s) into the window, and hit "Output format" pull-down menu then select "Ogg". After that, hit "Encoder options..." button next to the pull-down menu, set "Compression" level to highest possible (in other words, worst quality/lowest bitrate), tick "Use normalization" and "Track normalization". The setting right before hit "Convert" button should look like this:
 ![](https://i.imgur.com/ScGMMao.png)
 
 ## Adding Custom Sounds Into Resource Pack
@@ -29,5 +22,24 @@ Assuming you are using WeaponMechanics's resource pack, there should be "sounds"
 We also have to define the name of sound used in WeaponMechanics, Minecraft's vanilla commands, etc in order to make it work. Once you add the sound files(s), navigate to sounds.json (found in assets/minecraft). Open it using your prefered editor or even notepad. It should be look like this:
 ![](https://i.imgur.com/iA55ic5.png)
 
+The rule of sounds.json is
 
+## Adding Custom sounds
+Please follow the step CAREFULLY. Wrong file conversion can cause immediate CTD or can't work at all. Older version of Minecraft were loading sounds even you didn't follow the right step, but it's no longer true on newer version (v1.13+) of Minecraft.
 
+## Troubleshooting For Adding Sounds
+
+### I followed the steps but nothing happens
+Firstly, try play the sound using vanilla commands (The /playsound command). If it triggers the sound, it's your WeaponMechanics's config so do not mess around the custom sounds. It's fine.
+
+However, if /playsound does not play the sound, try check those;
+1. The starting point of the sound file is NOT silent
+Install audio editor like Audacity and try zoom the very first part of the sound. If it has no level of sounds, Minecraft somehow treat it as "silent" sound files. Usually, removing first bit of sound will solve the problem.
+2. Check the file name and/or sounds.json
+This one is rather commonly happening and in fact one of many famous trouble in resource pack, but try double check if your sound.ogg file name and sounds.json name is NOT using upper case letters or any symbols. Minecraft cannot recognize the file and name if you do. I know this is elemental, but surprisingly a lot of people uses upper case letters unintentionally and never even notice the mistake.
+
+Firstly, the sound file you are going to add must be:
+* Ogg files (Don't worry, we will convert your .wav or .np3 anyway)
+* Longer than 0.5 seconds (if the sound is < 0.5 seconds, try use audacity to add blank sounds to make it longer)
+* Lowest bitrate possible
+* Use lower case letters on EVERYTHING
