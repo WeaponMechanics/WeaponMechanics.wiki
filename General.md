@@ -75,13 +75,13 @@ introduced in minecraft 1.14.
 #### `Hide_Flags`: \<Boolean\>
 Hides all item flags (Enchantments, Attributes, Unbreakable, Destroys, Placed on, Potion effects, Dye color).
 
-#### `Enchantments`: \<String List\>
+#### `Enchantments`:
 Adds enchantments with given levels to the item. The format is `Enchant-Level`. For the complete list of
-enchantments, please look [here](References#enchantments).
+enchantments, please look [here](https://github.com/WeaponMechanics/MechanicsMain/wiki/References#Enchantments).
 
 Example:
 ```yaml
-Enchantments:
+  Enchantments:
   - "sharpness-5"
   - "smite-5"
 ```
@@ -94,12 +94,35 @@ You can use Custom Skulls using the format `"UUID URL"`, check out [this video](
 #### `Potion_Color`: \<String\>
 Sets the colour of the potion. You can use [color codes](#color). Note that this requires server version 1.11 or higher.
 
-#### `Attributes`: \<String List\>
-Adds attributes to item. The format is `attribute type-value-slot`. Attribute type defines what
-attribute is being modified. The value defines an attribute's value. Slot defines in which slot
-this attribute is applied.  
-Attribute types: `GENERIC_MOVEMENT_SPEED`, `GENERIC_MAX_HEALTH`, `GENERIC_ATTACK_DAMAGE` and `GENERIC_ATTACK_SPEED`  
-Slot types: `MAIN_HAND`, `OFF_HAND`, `FEET`, `LEGS`, `CHEST` and `HEAD`
+#### `Attributes`: 
+The format is `attribute-value-slot`. 
+When you don't define slot, the attribute will be applied no matter which
+slot it is in. For armor, it is recommended that you always define the slot. 
+
+Attributes:
+* `GENERIC_MOVEMENT_SPEED`
+* `GENERIC_MAX_HEALTH`
+* `GENERIC_ATTACK_DAMAGE`
+* `GENERIC_ATTACK_SPEED`
+* `GENERIC_KNOCKBACK_RESISTANCE`
+* `GENERIC_ARMOR`
+* `GENERIC_ARMOR_TOUGHNESS`  
+
+Slots:
+* `MAIN_HAND`
+* `OFF_HAND`
+* `FEET`
+* `LEGS`
+* `CHEST`
+* `HEAD`
+
+Example:
+```yaml
+  Attributes:
+  - GENERIC_MAX_HEALTH 5 feet               # gain 2.5 hearts
+  - GENERIC_KNOCKBACK_RESISTANCE 0.25 feet  # take 25% less knockback
+  - GENERIC_MOVEMENT_SPEED -0.07 feet       # go very slow
+```
 
 #### `Leather_Color`: \<Color\>
 See [color serializer](#Color).
