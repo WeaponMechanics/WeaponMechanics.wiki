@@ -22,3 +22,12 @@ Firstly, the sound file you are going to add must be:
 
 We recommend using [Helium Converter](https://www.imploded.com/). Once you install, drag and drop your sound file(s) into the window, and hit "Output format" pull-down menu then select "Ogg". After that, hit "Encoder options..." button next to the pull-down menu, set "Compression" level to highest possible (in other words, worst quality/lowest bitrate), tick "Use normalization" and "Track normalization". The setting should look like this:
 ![](https://i.imgur.com/ScGMMao.png)
+
+## Adding Custom Sounds Into Resource Pack
+Assuming you are using WeaponMechanics's resource pack, there should be "sounds" folder in assets/minecraft/sounds. In this tutorial, we are going to add another "shoot" sound so open up assets/minecraft/sounds/shoot folder and put the file(s) in there.
+
+We also have to define the name of sound used in WeaponMechanics, Minecraft's vanilla commands, etc in order to make it work. Once you add the sound files(s), navigate to sounds.json (found in assets/minecraft). Open it using your prefered editor or even notepad. It should be look like this:
+![](https://i.imgur.com/iA55ic5.png)
+
+
+
