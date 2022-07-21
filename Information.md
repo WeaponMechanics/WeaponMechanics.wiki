@@ -44,6 +44,7 @@
     Cancel:
       Block_Interactions: <true/false>
       Item_Interactions: <true/false>
+      Break_Blocks: <true/false>
       Drop_Item: <true/false>
       Swap_Hands: <true/false>
       Arm_Swing_Animation: <true/false>
@@ -261,6 +262,8 @@ recommendation to use `Drop_Item: true`, `Swap_Hands: true`, and `Arm_Swing_Anim
   * Cancels item interactions.
   * So this will cancel fishing rods, bows, foods, potions if that is your gun item.
   * Cancelling this will cause the weapon model to pop up and down more often.
+* `Break_Blocks`: \<Boolean\>
+  * Cancels blocks being broken by the gun.
 * `Drop_Item`: \<Boolean\>
   * Cancels people from dropping their guns.
 * `Swap_Hands`: \<Boolean\>
