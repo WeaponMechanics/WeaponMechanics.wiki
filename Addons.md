@@ -1,11 +1,11 @@
 ## Contents
-* [CrackShot](CrackShot-and-CrackShotPlus)
-* [Worldguard](WorldGuard)
-* [MythicMobs](MythicMobs)
-* [Vault](Vault)
-* [PlaceholderAPI](PlaceholderAPI)
-* [Vivecraft](Vivecraft)
-* [ArmorMechanics](ArmorMechanics)
+* [CrackShot](#CrackShot-and-CrackShotPlus)
+* [Worldguard](#WorldGuard)
+* [MythicMobs](#MythicMobs)
+* [Vault](#Vault)
+* [PlaceholderAPI](#PlaceholderAPI)
+* [Vivecraft](#Vivecraft)
+* [ArmorMechanics](#ArmorMechanics)
 
 ## CrackShot and CrackShotPlus
 [CrackShot] is a gun plugin made for older versions of Minecraft. [CrackShotPlus] is an addon for [CrackShot]. WeaponMechanics
