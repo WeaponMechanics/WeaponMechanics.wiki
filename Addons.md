@@ -1,4 +1,13 @@
-# CrackShot and CrackShotPlus
+## Contents
+* [CrackShot](CrackShot-and-CrackShotPlus)
+* [Worldguard](WorldGuard)
+* [MythicMobs](MythicMobs)
+* [Vault](Vault)
+* [PlaceholderAPI](PlaceholderAPI)
+* [Vivecraft](Vivecraft)
+* [ArmorMechanics](ArmorMechanics)
+
+## CrackShot and CrackShotPlus
 [CrackShot] is a gun plugin made for older versions of Minecraft. [CrackShotPlus] is an addon for [CrackShot]. WeaponMechanics
 has conversion tool which converts **most** of the CrackShot and CrackShotPlus configurations to WeaponMechanics configurations.  
 
@@ -6,7 +15,7 @@ To convert CrackShot and CrackShotPlus configurations, run command `/wm convert`
 
 
 
-# WorldGuard
+## WorldGuard
 
 [WorldGuard] is a plugin that allows you to form regions. In these regions, you add flags to add functionality.
 Using these flags allow you to prevent griefers from destroying builds and/or damaging players.
@@ -23,7 +32,7 @@ Using these flags allow you to prevent griefers from destroying builds and/or da
 
 
 
-# MythicMobs
+## MythicMobs
 [MythicMobs] is a plugin that allows you to create custom creatures with abilities. WeaponMechanics adds `weaponMechanicsShoot`, 
 which effectively allows creatures to shoot guns! For more information on how
 to use skills, check out the [MythicMobs wiki](https://git.mythiccraft.io/mythiccraft/MythicMobs/-/wikis/Skills/Start).
@@ -76,21 +85,24 @@ Gunner:
 
 
 
-# Vault
+## Vault
 [Vault] is permission, chat, and economy API to give plugins such as WeaponMechanics easy hooks into these systems. WeaponMechanics
 utilizes vault when the economy is required to for example get ammo.  
 
 
 
-# PlaceholderAPI
+## PlaceholderAPI
 [PlaceholderAPI] is a plugin that allows plugins to use each other's placeholders easily. WeaponMechanics doesn't add placeholders to it,
 but still, supports using any already registered placeholders in messages and commands.
 
 
 
-# Vivecraft
+## Vivecraft
 [Vivecraft] is a mod for Minecraft which allows usage of VR. WeaponMechanics adds support for Vivecraft so weapons actually use hand location and direction when shooting.
 
+
+## ArmorMechanics
+[ArmorMechanics] is an addon to WeaponMechanics. It adds the ability to create custom armor sets with bonus effects and bullet resistances. It also uses Mechanics, so you can add sound effects, titles, etc. to your armor. Supports 1.13+. 
 
 
 [CrackShot]: https://www.spigotmc.org/resources/48301/
@@ -100,3 +112,4 @@ but still, supports using any already registered placeholders in messages and co
 [Vault]: https://www.spigotmc.org/resources/34315/
 [PlaceholderAPI]: https://www.spigotmc.org/resources/6245/
 [Vivecraft]: https://www.spigotmc.org/resources/vivecraft-spigot-extensions.33166/
+[ArmorMechanics]: https://www.spigotmc.org/resources/armormechanics.103179/
