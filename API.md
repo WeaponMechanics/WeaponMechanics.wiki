@@ -1,12 +1,17 @@
 ## Developer API
 This page is for developers. If you are not a Java developer, [click here](Home) to go back home.
 
+* [Auto Download](#Auto-Download)
 * [Maven Repository](#Maven-Repository)
 * [Cloning Repository](#Cloning-Repository)
 * [WeaponMechanicsAPI](#WeaponMechanicsAPI)
 * [Weapon Events](#Events)
 * [Projectile Scripts](#Projectile-Scripts)
 * [Config Serialization](#Config-Serialization)
+
+## Auto Download
+We have a small library you can shade into your jar to automatically download our free plugins! Check
+it out [here](https://github.com/WeaponMechanics/MechanicsAutoDownload).
 
 ## Maven Repository
 We may forget to publish the latest version. If we do, you can send us a message on our discord or 
