@@ -18,5 +18,6 @@
   * [[Changelog]]
   * [[References]]
   * [[Placeholders]]
+  * [Resource Pack](Resource-Pack)
   * [Main config.yml](Config)
   * [Developer API](API)
