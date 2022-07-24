@@ -15,7 +15,6 @@
   * [[General]]
   * [Commands/Permissions](Commands-and-Permissions)
   * [[Addons]]
-  * [[Changelog]]
   * [[References]]
   * [[Placeholders]]
   * [Resource Pack](Resource-Pack)
