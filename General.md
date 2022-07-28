@@ -70,7 +70,7 @@ Sets if your weapon is unbreakable by vanilla durability.
 
 #### `Custom_Model_Data`: \<Integer\>
 Sets the [custom model data](https://www.planetminecraft.com/forums/communities/texturing/new-1-14-custom-item-models-tuto-578834/)
-introduced in minecraft 1.14.
+introduced in minecraft 1.14. You probably shouldn't use this for weapons, use [skins](Skins) instead.
 
 #### `Hide_Flags`: \<Boolean\>
 Hides all item flags (Enchantments, Attributes, Unbreakable, Destroys, Placed on, Potion effects, Dye color).
@@ -398,67 +398,58 @@ All messages support [[Placeholders]].
 
 ```yaml
 Message:
-  Send_Globally: <true/false>
-  Send_Globally_For_World: <true/false>
-  Chat:
-    Message: <message>
-    Click: <ClickEvent.Action>-<value>
-    Hover_Text: <message>
+  Send_All_Server: <true/false>
+  Send_All_World: <true/false>
+  Chat_Message: <String>
   Action_Bar:
-    Message: <message>
-    Time: <ticks>
+    Message: <String>
+    Time: 40/80/120/160/etc
   Title:
-    Title: <title>
-    Subtitle: <subtitle>
+    Title: <String>
+    Subtitle: <String>
     Fade_In: <ticks>
     Stay: <ticks>
     Fade_Out: <ticks>
   Boss_Bar:
-    Title: <title>
-    Bar_Color: <BarColor>
-    Bar_Style: <BarStyle>
+    Title: <String>
+    Color: <BossBar.Color>
+    Style: <BossBar.Overlay>
+    Progress: <0..1>
     Time: <ticks>
 ```
 
-#### `Send_Globally`: \<Boolean\>
-True to send globally for all players in the server.
+#### `Send_All_Server`: \<Boolean\>
+If this is `true`, the messages (actionbar, title, bossbar... everything) will be sent to all
+players connected to the server. This is useful for broadcasting information to everyone.
 
 #### `Send_Globally_For_World`: \<Boolean\>
-True to send for all players in the same world.
+If this is `true`, the messages will be sent to all players in the world where this mechanic happens.
+This is useful for servers that separate their gamemodes by world instead of using bungee. 
 
-#### `Chat`:
-This message is sent for the player in chat.
+#### `Chat_Message`:
+This is sent in the player's chat. 
 
-* `Message`: \<String\>
-  * The message to send.
-* `Click`: \<ClickEvent.Action\>-\<String\>
-  * Add click event for chat message. The second string defines what value is given for click.
-    * For example `Click: "SUGGEST_COMMAND-wm help"` would insert `/wm help` into the player's chatbox.
-  * Available click actions:
-    * `OPEN_URL`: Forces the user to click on a link. This does not force open a web browser, but it does "pause" the player to show them the link.
-    * `RUN_COMMAND`: Forces the player to execute a command.
-    * `SUGGEST_COMMAND`: Inserts the command into the player's chatbox.
-    * `COPY_TO_CLIPBOARD`: Copies the text to the player's clipboard.
-* `Hover_Text`: \<String\>
-  * The text shown when hovering mouse over chat message.
+* Uses [color codes](#Message-Color-Codes).
+* You can add click/hover actions using [minimessage](https://docs.adventure.kyori.net/minimessage/format.html#standard-tags).
 
 #### `Action_Bar`:
-This message is sent for player in action bar.
-Action bar is the message box right above hotbar.
+This is sent in the player's action bar, which is located right above the hotbar.
 
 * `Message`: \<String\>
   * The message to send.
 * `Time`: \<Integer\>
   * The time in ticks action bar message is shown.
+  * Use increments of 40 (40/80/120/160/200/240...). 
 
 #### `Title`:
-These messages are sent to either title and/or subtitle
-right into middle of the screen.
+This is sent in the player's title and/or subtitle, which is located in the center of their screen.
 
 * `Title`: \<String\>
-  * The message to send as title, this is shown bigger in player screen than subtitle.
+  * Titles are sent in large text in the middle of the screen.
+  * Uses [color codes](#Message-Color-Codes).
 * `Subtitle`: \<String\>
-  * The message to send as subtitle.
+  * Subtitles are sent right beneath the title.
+  * Uses [color codes](#Message-Color-Codes).
 * `Fade_In`: \<Integer\>
   * The amount of time, in ticks, for the message to fade into view.
 * `Stay`: \<Integer\>
@@ -468,13 +459,13 @@ right into middle of the screen.
   * The amount of time, in ticks, for the message to fade out of view.
 
 #### `Boss_Bar`:
-These messages are sent to boss bar. They can stack over each other.
-**This feature is only available in 1.9 and newer server versions!**
+These messages are sent to boss health bar, like when you fight the wither/dragon. 
 
 * `Title`: \<String\>
   * The boss bar message, which is displayed above the actual health bar.
+  * Uses [color codes](#Message-Color-Codes).
 * `Bar_Color`: \<BarColor\>
-  * Defines the boss bar color.
+  * **CAN ONLY BE SPECIFIC COLORS, see list below**.
   * Available bar colors:
     * `PINK`
     * `BLUE`
@@ -486,11 +477,11 @@ These messages are sent to boss bar. They can stack over each other.
 * `Bar_Style`: \<BarStyle\>
   * Defines the boss bar style.
   * Available bar styles:
-    * `SOLID`
-    * `SEGMENTED_6`
-    * `SEGMENTED_10`
-    * `SEGMENTED_12`
-    * `SEGMENTED_20`
+    * `PROGRESS`
+    * `NOTCHED_6`
+    * `NOTCHED_10`
+    * `NOTCHED_12`
+    * `NOTCHED_20`
 * `Time`: \<Integer\>
   * Defines the time in ticks boss bar is shown.
 
@@ -510,6 +501,7 @@ Sounds:
     * Find the name of the sound from your `sounds.json`.
     * Replace the \<sound\> argument with that name.
     * Add `custom:` before that sound.
+  * Not sure what a custom sound is? Check out our [sound converter tutorial](Resource-Pack#Converting-Sounds). 
 * `volume`: \<Double\>
   * Defines how far this sound can be heard.
   * `1.0` is equal to `16` blocks. Meaning if volume is `2.0`, this sound can be heard withing `32` blocks.
