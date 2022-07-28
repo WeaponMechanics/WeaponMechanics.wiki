@@ -351,25 +351,23 @@ effects during certain events.
 ```yaml
 Mechanics:
   Message:
-    Send_Globally: <true/false>
-    Send_Globally_For_World: <true/false>
-    Chat:
-      Message: <message>
-      Click: <ClickEvent.Action>-<value>
-      Hover_Text: <message>
+    Send_All_Server: <true/false>
+    Send_All_World: <true/false>
+    Chat_Message: <String>
     Action_Bar:
-      Message: <message>
-      Time: <ticks>
+      Message: <String>
+      Time: 40/80/120/160/etc
     Title:
-      Title: <title>
-      Subtitle: <subtitle>
+      Title: <String>
+      Subtitle: <String>
       Fade_In: <ticks>
       Stay: <ticks>
       Fade_Out: <ticks>
     Boss_Bar:
-      Title: <title>
-      Bar_Color: <BarColor>
-      Bar_Style: <BarStyle>
+      Title: <String>
+      Color: <BossBar.Color>
+      Style: <BossBar.Overlay>
+      Progress: <0..1>
       Time: <ticks>
   Sounds:
   - <sound>-<volume>-<pitch>
