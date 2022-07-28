@@ -57,10 +57,10 @@ If you want to use red dye as your item, you should use: `Type: dye:1`.
 For material lists for each version, please look [here](References).
 
 #### `Name`: \<String\>
-This is the display name for your item, like renaming your item in an anvil. You can use [color codes](#color).
+This is the display name for your item, like renaming your item in an anvil. You can use [color codes](#Message-Color-Codes).
 
 #### `Lore`: \<String List\>
-This is the lore of your item. There can be as many lines as you want. You can use [color codes](#color).
+This is the lore of your item. There can be as many lines as you want. You can use [color codes](#Message-Color-Codes).
 
 #### `Durability`: \<Integer\> 
 How damaged your item is. Make sure you only use this with things that can be damaged (bows, tools, swords, fishing rod).
