@@ -196,16 +196,14 @@ The following creates a recipe like an emerald sword
 ```
 
 ## Message Color Codes
+You're probably used to legacy color codes, like `&4` and `&6`. While they **can** be used, we highly recommend using
+the adventure format. We made a nice reference sheet for common usage (See image below), but for more complicated 
+usage, check out [their wiki](https://docs.adventure.kyori.net/minimessage/format.html). They also made a nice 
+[web editor](https://webui.adventure.kyori.net/) to help you construct your messages!
 
-In minecraft versions under 1.16, you can use basic color codes by using the `&` symbol.
+![colorcodes](https://user-images.githubusercontent.com/43940682/181638380-921e157d-15d2-46ab-abe6-189ce1795b9b.png)
 
-![colorcodes](https://user-images.githubusercontent.com/43940682/151718277-6fa069cc-3a1a-483e-991d-f9c040071a00.png)
-
-In minecraft versions 1.16 and higher, you can do the above, and have full HEX code support.
-If you are not familiar with HEX, it's basically just a number format. Here we use hex to
-store colors. You can use HEX format in config by using `&#<code>` where code is your 6 digit
-hex code. You can use an [Online Color Picker](https://htmlcolorcodes.com/color-picker/) to
-help find the hex code you want.
+(You can use `/mechanicscore table colors` to see this table in game)
 
 ## Color Serializer
 
