@@ -165,11 +165,9 @@ like a flint and steel).
   * These are the actual items that you put in the crafting table
   * You can use simple materials or advanced
   * Instead of explaining how to use this, just look at the examples
-  
-Still confused? Check out [my youtube tutorial](https://www.youtube.com/watch?v=OUhRLyh1mAg) 
-for adding a recipe to the AK-47.
 
-Examples: 
+[![image](https://user-images.githubusercontent.com/43940682/181919499-91ec8804-95e7-4dfb-847b-6e2ba3ae1bd6.png)](https://www.youtube.com/watch?v=OUhRLyh1mAg)
+
 
 The following creates a recipe like an emerald sword
 ```yaml
