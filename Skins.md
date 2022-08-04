@@ -35,9 +35,9 @@ Only 1 of these models can show at a time. The order to show the models is No_Am
 
 1. The `Default` skin is the hip-fire skin. It should probably be positioned like a normal item on the player's screen.  
 2. The `Scope` skin is used for aiming down iron-sights. It should probably be positioned in the middle of the player's screen.
-  * You can change the scoped skin for each [stacky scope level](Scoping#zoom_stacking) 
-  * For example, use `Scope_1` to replace the first stacky zoom (Remember that the first stacky zoom is actually the second zoom)
-  * You can use this to create [canted sights](https://support.pubg.com/hc/en-us/articles/360016470833-What-is-a-Canted-Sight-)
+    1. You can also change the model for each [stacked scope level](Scoping#zoom_stacking) 
+    2. For example, use `Scope_1` to replace the first stacked zoom (Remember that the first stacked zoom is actually the second zoom)
+    3. You can use this to create [canted sights](https://support.pubg.com/hc/en-us/articles/360016470833-What-is-a-Canted-Sight-)
 3. The `Reload` skin is used while reloading. It should probably be positioned pointed up on the player's screen. You could also animate a reload animation for your guns by using an animated model (Blockbench has support for this).
 4. The `Sprint` skin is used while the player is sprinting. It should probably positioned horizontally across the players screen.
 5. The `No_Ammo` skin is used when the gun has no loaded ammo.
@@ -45,7 +45,6 @@ Only 1 of these models can show at a time. The order to show the models is No_Am
 If you are new to resource packs, this can seem very complicated. You should check out the skins of the default weapons and look at
 the WeaponMechanics Resource Pack for examples on how to use Custom Model Data. 
 
-Each of `Default`, `Scope`, `Reload`, and `Sprint` uses the same config options below:
 * `Type`: <Material>
   * The material of the skin, if the material changed.
   * For **most** usages, you can delete this line. I personally recommend keeping your weapon skins to 1 item type.
