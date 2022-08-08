@@ -104,173 +104,106 @@ Or perhaps you are implementing a feature that causes block damage, and you want
 premade system. Either way, look at `BlockDamageData`.
 
 ## Events
-All events are subclasses of the `WeaponEvent`, so all events inherit the following methods:
-* `String getWeaponTitle()` - Returns the nonnull [weapon title] of the weapon used
-* `ItemStack getWeaponStack()` - Returns the nonnull item weapon used to shoot
-  * Never try to get the weapon item yourself, use this method.
-* `LivingEntity getShooter()` - Returns the nonnull living entity that caused the event
+You can find events in the [`me.deecaad.weaponmechanics.weapon.weaponevents`](https://github.com/WeaponMechanics/MechanicsMain/tree/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents) 
+package. All weapon events extend from the base [`WeaponEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponEvent.java) class. For the most up to date information, click on the links for each event... 
+The classes will have comments/method details. 
 
-Many events are split into 2 parts, the *pre-event* (The class with be prefixed with "Pre") and the *event*. The *pre-event*
-is fired before most calculations happen (Excluding [protection checks](Protections)). By cancelling
-a *pre-event*, WeaponMechanics skips the calculations necessary to complete the task (This can save CPU power, think about 
-the amount of resources it takes to calculate an explosion). *Events* generally allow more control over what is happening (e.g. Changing the amount of damage a weapon does).
+| Event                                                                                                                                                                                                             | Description                                           | Notes                                                              |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------|--------------------------------------------------------------------|
+| [`ProjectileEndEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/ProjectileEndEvent.java)                         | When a projectile is removed                          | * Consider using a [projectile script](#Projectile-Script) instead |
+| [`ProjectileExplodeEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/ProjectileExplodeEvent.java)                 | When a projectile explodes                            |                                                                    |
+| [`ProjectileHitBlockEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/ProjectileHitBlockEvent.java)               | When a projectile hits a block                        | * Consider using a [projectile script](#Projectile-Script) instead |
+| [`ProjectileHitEntityEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/ProjectileHitEntityEvent.java)             | When a projectile hits an entity                      | * Consider using a [projectile script](#Projectile-Script) instead |
+| [`ProjectilePreExplodeEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/ProjectilePreExplodeEvent.java)           | Right before a `ProjectileExplodeEvent` is calculated |                                                                    |
+| [`WeaponDamageEntityEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponDamageEntityEvent.java)               | When an entity is hurt by a projectile                |                                                                    |
+| [`WeaponEquipEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponEquipEvent.java)                             | When an entity equips a weapon                        |                                                                    |
+| [`WeaponFirearmEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponFirearmEvent.java)                         | When a firearm opens/closes                           |                                                                    |
+| [`WeaponKillEntityEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponKillEntityEvent.java)                   | When an entity is killed by a weapon                  |                                                                    |
+| [`WeaponMeleeHitEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponMeleeHitEvent.java)                       | When a melee swing hits                               |                                                                    |
+| [`WeaponMeleeMissEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponMeleeMissEvent.java)                     | When a melee swing misses                             |                                                                    |
+| [`WeaponPostShootEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponPostShootEvent.java)                     | After all `WeaponShootEvent`s are called              |                                                                    |
+| [`WeaponPreReloadEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponPreReloadEvent.java)                     | Before the reload calculations occur                  |                                                                    |
+| [`WeaponPreShootEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponPreShootEvent.java)                       | Before the shooting calculations occur                |                                                                    |
+| [`WeaponReloadCancelEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponReloadCancelEvent.java)               | When a reload is cancelled part-way through           |                                                                    |
+| [`WeaponReloadCompleteEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponReloadCompleteEvent.java)           | When a reload is completed successfully               |                                                                    |
+| [`WeaponReloadEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponReloadEvent.java)                           | When a player reloads their weapon                    |                                                                    |
+| [`WeaponScopeEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponScopeEvent.java)                             | Weapon a player scopes in with a weapon               |                                                                    |
+| [`WeaponSelectiveFireChangeEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponSelectiveFireChangeEvent.java) | When a weapon switches between single/burst/auto      |                                                                    |
+| [`WeaponShootEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponShootEvent.java)                             | When a projectile is launched                         | * Called multiple times each shot for shotguns                     |
 
-#### ProjectileEndEvent
-This event is called whenever a project ends. This may be because it hit a block, hit an
-entity, or timed out (There could be other reasons for this event to occur).
- 
- * `ICustomProjectile getProjectile()` - Gets the custom projectile involved with this event
- * `Location getLocation()` - Gets the current location of the projectile
- * `Location getLastLocation()` - Gets the previous location the projectile
 
-#### ProjectileExplodeEvent
-This event is called right before a projectile explodes.
+## Projectile Script
+When coding WMC, I realized that I needed a system to execute code every tick for each projectile,
+but I wanted to avoid the overhead from bukkit's event system. So now we have the 
+[`ProjectileScript`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/projectile/ProjectileScript.java). 
 
-* `boolean isCancelled()` - Returns true if this event has been cancelled
-* `void setCancelled(boolean)` - Sets the cancellation state of this event
-  * It's probably a bad idea to cancel this, but you can
-* `ICustomProjectile getProjectile()` - Gets the custom projectile involved with this event
-* `Location getLocation()` - Gets the current location of the projectile
-* `Location getLastLocation()` - Gets the previous location the projectile
-* `Explosion getExplosion()` - Gets the explosion that will be used
+The system is relatively easy to use. In each of your plugins, you will need a class that extends 
+[`ProjectileScriptManager`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/projectile/ProjectileScriptManager.java) (You'll call `new MyCustomScriptManager().register()`). The `register()` method will cause
+it to start to listen for projectile spawns. Every time ANY projectile spawns, the `attach(AProjectile)` method will be
+called. This is where you can attach your scripts.
 
-#### ProjectileHitBlockEvent
-This event is called whenever a projectile hits a block. This event is useful if you
-want to bounce the projectile off of the block or apply changes to the block (Maybe
-your gun is a paintball gun).
+For example, here is a script from WMC: 
+```java
+// Notice how it uses 'WeaponProjectile' instead of 'AProjectile'. Sometimes we 
+// specifically want a projectile shot from a gun (The falling blocks from explosions are projectiles!!)
+public class ProjectileSplashScript extends ProjectileScript<WeaponProjectile> {
 
-* `boolean isCancelled()` - Returns true if this event has been cancelled
-* `void setCancelled(boolean)` - Sets the cancellation state of this event
-* `ICustomProjectile getProjectile()` - Gets the custom projectile involved with this event
-* `Location getLocation()` - Gets the current location of the projectile
-* `Location getLastLocation()` - Gets the previous location the projectile
-* `Block getHitBlock()` - Gets the block that was hit
-* `BlockFace getHitFace()` - Gets the hit block face
+    private Mechanics mechanics;
+    private boolean wasInWater;
 
-#### ProjectileHitEntityEvent
-This event is called whenever a projectile hits an entity. Not to be confused with
-`ProjectileDamageEntityEvent` (which is called later). Any changes to the projectile should
-be made here, changes to the entity should be done in the `WeaponDamageEntityEvent`.
+    public ProjectileSplashScript(@NotNull Plugin owner, @NotNull WeaponProjectile projectile) {
+// snipped
+    }
 
-* `boolean isCancelled()` - Returns true if this event has been cancelled
-* `void setCancelled(boolean)` - Sets the cancellation state of this event
-* `ICustomProjectile getProjectile()` - Gets the custom projectile involved with this event
-* `Location getLocation()` - Gets the current location of the projectile
-* `Location getLastLocation()` - Gets the previous location the projectile
-* `Location getHitLocation()` - Gets the exact location the projectile hits the entity at
-* `LivingEntity getEntity()` - Gets the entity that was hit
-* `EntityType getEntityType()` - Gets the type of the entity that was hit
-* `DamagePoint getPoint()` - Gets the nullable body part the projectile hit
-* `void setPoint(DamagePoint)` - Sets the nullable point the projectile hit
-* `boolean isBackStab()` - Returns true if the bullet hit the entity's back
-* `void setBackStab(boolean)` - Sets the back stab state
+    @Override
+    public void onTickEnd() {
+        boolean isInWater = isInWater();
 
-#### WeaponDamageEntityEvent
-This event is called before damage is applied to the effected entity.
+        if (isInWater && !wasInWater) {
+// snipped
+        }
 
-* `LivingEntity getVictim()` - Returns the nonnull living entity that is getting damaged
-* `boolean isCancelled()` - Returns true if this event has been cancelled
-* `void setCancelled(boolean)` - Sets the cancellation state of this event
-* `ICustomProjectile getProjectile()` - Gets the projectile that hit the victim
-* `double getBaseDamage()` - Gets the base damage
-* `void setBaseDamage(double)` - Sets the base damage
-* `double getFinalDamage()` - Gets the final damage dealt to the entity
-* `void setFinalDamage(double)` - Sets the final damage
-  * Final damage is reset if `setBaseDamage(boolean)`, `setBackstab(boolean)`, 
-    `setCritical(boolean)` or `setDamagePoint(DamagePoint)` is used
-* `boolean isBackstab()` - Returns true if this is a backstab
-* `void setBackstab(boolean)` - Sets if this is a backstab or not
-* `boolean isCritical()` - Returns true if this is a critical hit
-* `void setCritical(boolean)` - Sets if this is a critical hit or not
-* `DamagePoint getDamagePoint()` - Gets the point where the bullet hit the entity
-* `void setDamagePoint(DamagePoint)` - Sets the point where the bullet hit the entity
-  * If you set this to null, no damage based on points will be applied
+        wasInWater = isInWater;
+    }
 
-#### WeaponKillEntityEvent
-This event is called after a `WeaponDamageEntityEvent` is fired and the damage
-kills the entity.
+    public boolean isInWater() {
+        Block block = projectile.getWorld().getBlockAt((int) projectile.getX(), (int) projectile.getY(), (int) projectile.getZ());
 
-* `LivingEntity getVictim()` - Returns the nonnull living entity that is getting damaged
-* `WeaponDamageEntityEvent getDamageEvent()` - Gets the nonnull event from the damage that killed the entity
+        // Weird water check for version compatibility... "STATIONARY_WATER"
+        return block.isLiquid() && block.getType().name().endsWith("WATER");
+    }
+}
+```
 
-#### WeaponPreShootEvent
-This event is called right after an entity attempts to shoot. This
-is a *pre-event* to [WeaponShootEvent]()
+Now we can attach that script in our manager
+```java
+// Make sure you create an instance of your manager in your main plugin class onEnable,
+// and call 'register()' on it. 
+public class CosmeticsScriptManager extends ProjectileScriptManager {
 
-* `boolean isCancelled()` - Returns true if this event has been cancelled
-* `void setCancelled(boolean)` - Sets the cancellation state of this event
+    public CosmeticsScriptManager(Plugin plugin) {
+        super(plugin);
+    }
 
-#### WeaponShootEvent
-This event is called right after the projectile launches. This event
-is called for each projectile (So for shotguns, this can be called multiple
-times for every shot).
+    @Override
+    public void attach(@NotNull AProjectile aProjectile) {
+        if (aProjectile instanceof WeaponProjectile) {
+            projectile.addProjectileScript(new ProjectileSplashScript(getPlugin(), projectile));
+        }
+    }
+}
+```
+So this will add the script for every projectile that is shot from a weapon. The projectiles will
+then use a Mechanics whenever the projectile enters water. A `ProjectileScript` can override the
+following methods:
 
-* `ICustomProjectile getProjectile()` - Gets the nonnull fired projectile
-* `void setProjectile(ICustomProjectile projectile)` - Sets the nonnull fired projectile
-  * This causes WeaponMechanics to forget about the previous projectile and
-    instead fire this projectile
+* `void onStart()` - When the projectile starts
+* `void onTickStart()` - The beginning of a tick, before the movement calculations
+* `void onTickEnd()` - The ending of a tick, after the movement calculations
+* `void onEnd()` - When the projectile ends
+* `void onCollide(Block)` - When the projectile collides with a block (May happen multiple times for bounce/through)
+* `void onCollide(Entity)` - When the projectile collides with an entity (May happen multiple times)
 
-#### WeaponPreReloadEvent
-This event is called right after the trigger check for reloading is successful.
-
-* `boolean isCancelled()` - Returns true if this event has been cancelled
-* `void setCancelled(boolean)` - Sets the cancellation state of this event
-
-#### WeaponReloadEvent
-This event is called right before a reload begins. Remember that reloads can occur
-if somebody attempts to shoot with a gun but there is no ammo in it, OR if the player
-triggers a reload directly. For weapons using `Ammo_Per_Reload`, this
-event will occur multiple times.
-
-* `boolean isCancelled()` - Returns true if this event has been cancelled
-* `void setCancelled(boolean)` - Sets the cancellation state of this event
-* `int getReloadTime()` - Gets the time in ticks the reload will occur for
-  * When using firearm action, this will also contain open and close time
-* `void setReloadTime()` - Sets the time in ticks the reload will occur for
-* `int getReloadAmount()` - Gets the reload amount that will be added for weapon
-* `void setReloadAmount()` - Sets the reload amount that will be added for weapon
-* `int getReloadAmount()` - Gets the magazine that will be used with weapon
-* `void setMagazineSize()` - Sets the magazine size that will be used with weapon
-* `int getFirearmOpenTime()` - Gets the firearm open time
-* `void setFirearmOpenTime()` - Sets the firearm open time
-  * Used only if weapon has firearm actions
-* `int getFirearmCloseTime()` - Gets the firearm close time
-* `void setFirearmCloseTime()` - Sets the firearm close time
-  * Used only if weapon has firearm actions
-* `int getReloadCompleteTime()` - Gets the reload complete time
-  * Calculates how long it takes for the reload to complete with firearm actions
-
-#### WeaponReloadCancelEvent
-This event is called whenever a player cancels a reload. A player can cancel
-a reload by dropping, shooting, or switching their weapon. This event can also
-occur if the entity reloading is killed.
-
-* `int getElapsedTime()` - Returns the amount of time that actually passed
-  
-#### WeaponReloadCompleteEvent
-This event is called right after a reload is completed. For weapons 
-using `Ammo_Per_Reload`, this event will occur multiple times.
-
-#### WeaponScopeEvent
-This event is called right before an entity zooms in.
-
-* `boolean isCancelled()` - Returns true if this event has been cancelled
-* `void setCancelled(boolean)` - Sets the cancellation state of this event
-* `ScopeType getScopeType()` - Returns the scope type (`IN`, `STACK`, `OUT`)
-* `int getZoomAmount()` - Returns the [zoom amount]
-  * If this returns 0, it likely means this is zooming out
-  * Make sure to check `ScopeType`
-* `void setZoomAmount(int)` - Sets the [zoom amount] for this zoom
-  * Make sure to set in range [1, 32]
-* `int getStackAmount()` - Returns the [stacky zoom] amount
-  * If this is 0, the feature is disabled or it is first stack
-
-#### WeaponEquipEvent
-This event is called whenever an entity "holds" a weapon. A weapon can be held
-if it is put in the mainhand/offhand.
-
-* `boolean isMainHand()` - Returns true if main hand is equipped
-* `boolean isOffHand()` - Returns true if off hand is equipped
 
 ## Config Serialization
 The config files are all loaded into 1 `me.deecaad.core.file.Configuration`.
@@ -365,5 +298,5 @@ public class Circle implements Serializer<Circle> {
 }
 ```
 Now that we have our serializer, we need to add it to the `FileReader`. Use `FileReader#addSerializer` 
-whenever you read your config. Alternatively, use `MechanicsCore.addSerializer()` to force ALL plugins that
-use MechanicsCore to use your serializer. Use with care. 
+whenever you read your config. If you want to add your serializer to WeaponMechanics, listen for the 
+`QueueSerializerEvent`.
