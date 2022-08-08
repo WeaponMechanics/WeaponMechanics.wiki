@@ -6,7 +6,7 @@ This page is for developers. If you are not a Java developer, [click here](Home)
 * [Cloning Repository](#Cloning-Repository)
 * [WeaponMechanicsAPI](#WeaponMechanicsAPI)
 * [Weapon Events](#Events)
-* [Projectile Scripts](#Projectile-Scripts)
+* [Projectile Scripts](#Projectile-Script)
 * [Config Serialization](#Config-Serialization)
 * [Commands](#Commands)
 
