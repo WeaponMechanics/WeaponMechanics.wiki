@@ -8,6 +8,7 @@ This page is for developers. If you are not a Java developer, [click here](Home)
 * [Weapon Events](#Events)
 * [Projectile Scripts](#Projectile-Scripts)
 * [Config Serialization](#Config-Serialization)
+* [Commands](#Commands)
 
 ## Auto Download
 We have a small library you can shade into your jar to automatically download our free plugins! Check
@@ -300,3 +301,28 @@ public class Circle implements Serializer<Circle> {
 Now that we have our serializer, we need to add it to the `FileReader`. Use `FileReader#addSerializer` 
 whenever you read your config. If you want to add your serializer to WeaponMechanics, listen for the 
 `QueueSerializerEvent`.
+
+## Commands
+MechanicsCore comes with a command api that uses [mojang's brigadier](https://github.com/Mojang/brigadier) system. 
+This is what allows colorful arguments and type validation (And things like `@e`). At the time of writing, this
+command system only works in 1.13+, but we may add *partial support* for older versions at a later date.
+
+Basically, you use a `CommandBuilder` to construct a series of commands/subcommands, and add arguments, then register the command.
+Here is a simple example:
+
+```java
+new CommandBuilder("teleport")
+    .withAliases("tp", "tele") // allow lazy people to type less
+    .withPermission("myplugin.commands.teleport") // automatically sets up bukkit permission
+    .withArgument("location", new LocationArgumentType()) // The "~ ~10 ~" arguments
+    .executes(CommandExecutor.entity((sender, args) -> { // use 'entity' to only allow entities to use the command
+        Location loc = (Location) args[0]; // this is safe, the type checking already happened
+        // handle teleportation code... idk google it
+    }))
+```
+I don't have the patience to type a wiki out for this... If you want a more complete command api
+checkout [CommandAPI](https://commandapi.jorel.dev/), the developer is very active and helpful (Our API is a simpler
+version of his!). Ping me `@CJCrafter` on discord for help with this.
+
+For more examples, check out the [`WeaponMechanicsCommand`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/commands/WeaponMechanicsCommand.java), 
+and [`ArmorMechanicsCommand`](https://github.com/WeaponMechanics/ArmorMechanics/blob/master/src/main/java/me/cjcrafter/armormechanics/Command.java).
