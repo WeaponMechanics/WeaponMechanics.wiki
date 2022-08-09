@@ -259,17 +259,17 @@ Color: "#FF0000" # Red
     Dual_Wield:
       Main_Hand: <TriggerType>
       Off_Hand: <TriggerType>
-    Deny_When:
-      Reloading: <true/false>
-      Zooming: <true/false>
-      Sneaking: <true/false>
-      Standing: <true/false>
-      Walking: <true/false>
-      Sprinting: <true/false>
-      Dual_Wielding: <true/false>
-      Swimming: <true/false>
-      In_Midair: <true/false>
-      Gliding: <true/false>
+    Circumstance:
+      Reloading: <DENY/REQUIRED>
+      Zooming: <DENY/REQUIRED>
+      Sneaking: <DENY/REQUIRED>
+      Standing: <DENY/REQUIRED>
+      Walking: <DENY/REQUIRED>
+      Sprinting: <DENY/REQUIRED>
+      Dual_Wielding: <DENY/REQUIRED>
+      Swimming: <DENY/REQUIRED>
+      In_Midair: <DENY/REQUIRED>
+      Gliding: <DENY/REQUIRED>
 ```
 Triggers are actions that are used to call specific methods in code. For example,
 in order for a shooting to occur there has to be a shoot trigger.
@@ -319,30 +319,33 @@ you want to allow shooting using `left_click`. See default weapon `.50 GS` for a
 
 Use one of the triggers from the list above.
 
-#### `Deny_When`:
-This is a list of things that can stop the plugin from triggering things. Say you
-don't want people to be able to reload guns in water, you can do that here. If any
-of these conditions are met, then the trigger does not occur.
+#### `Circumstance`:
+This is a list of things that can stop or allow the plugin to trigger things. Say you
+don't want people to be able to reload guns in water, you can do that here. As another example
+you can use this to disable shooting while player is not zooming.
+If any of these circumstances isn't valid, then the trigger does not occur.
 
-* `Reloading`: \<Boolean\>
+* `Reloading`: \<DENY/REQUIRED\>
   * If the player is reloading.
-* `Zooming`: \<Boolean\>
+* `Zooming`: \<DENY/REQUIRED\>
   * If the player is scoping.
-* `Sneaking`: \<Boolean\>
+* `Sneaking`: \<DENY/REQUIRED\>
   * If the player is sneaking (holding shift).
-* `Standing`: \<Boolean\>
+* `Standing`: \<DENY/REQUIRED\>
   * If the player isn't doing anything.
-* `Walking`: \<Boolean\>
+* `Walking`: \<DENY/REQUIRED\>
   * If the player is moving.
-* `Sprinting`: \<Boolean\>
-  * If the player is sprinting.
+* `Riding`: \<DENY/REQUIRED\>
+  * If the player is riding.
+* `Sprinting`: \<DENY/REQUIRED\>
+  * If the player is DENY/REQUIRED.
 * `Dual_Wielding`: \<Boolean\>
-  * If the player is dual wielding  (having weapon in both hands).
-* `Swimming`: \<Boolean\>
+  * If the player is dual wielding (having item in both hands).
+* `Swimming`: \<DENY/REQUIRED\>
   * If the player is in water.
-* `In_Midair`: \<Boolean\>
+* `In_Midair`: \<DENY/REQUIRED\>
   * If the player is not on the ground.
-* `Gliding`: \<Boolean\>
+* `Gliding`: \<DENY/REQUIRED\>
   * If the player is gliding using an elytra.
 
 ## Mechanics
