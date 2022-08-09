@@ -3,7 +3,6 @@
     Trigger: <TriggerSerializer>
     Projectile_Speed: <speed>
     Projectiles_Per_Shot: <amount>
-    Only_Shoot_While_Scoped: <true/false>
     Selective_Fire:
       Trigger: <TriggerSerializer>
       Default: <SINGLE/BURST/AUTO>
@@ -58,9 +57,6 @@ over 400.
 
 #### `Projectiles_Per_Shot`: \<Integer\>
 How many projectiles should be spawned for every shot? This is mainly for shotguns.
-
-#### `Only_Shoot_While_Scoped`: \<Boolean\>
-When set to `true`, this will prevent the player from shooting their gun *UNLESS* they zoom in using the [Scope](#Scoping) feature.
 
 #### `Selective_Fire`:
 Select fire is a simple implementation to allow choosing between `SINGLE`, `BURST` and `AUTO` fire modes.
