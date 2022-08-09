@@ -594,6 +594,18 @@ Movement:
   Movement_Speed: <speed>
   Towards_Target: <true/false>
   Vertical_Speed: <speed>
+  Circumstance:
+    Reloading: <DENY/REQUIRED>
+    Zooming: <DENY/REQUIRED>
+    Sneaking: <DENY/REQUIRED>
+    Standing: <DENY/REQUIRED>
+    Walking: <DENY/REQUIRED>
+    Riding: <DENY/REQUIRED>
+    Sprinting: <DENY/REQUIRED>
+    Dual_Wielding: <DENY/REQUIRED>
+    Swimming: <DENY/REQUIRED>
+    In_Midair: <DENY/REQUIRED>
+    Gliding: <DENY/REQUIRED>
 ```
 
 * `Movement_Speed`: \<Double\>
@@ -608,6 +620,9 @@ Movement:
   * Forces vertical movement amount. `Y` movement is set to `Vertical_Speed` value
   * In order to not allow vertical movement use `0` or if you want it to be
   really low use values like `3`.
+* `Circumstance`: \<Circumstance>\
+  * Used deny movement when circumstance is met.
+  * Works the same as with [triggers](#Circumstance).
 
 #### `Commands`:
 All commands support [[Placeholders]].
