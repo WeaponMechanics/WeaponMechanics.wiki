@@ -11,6 +11,10 @@ Update_Checker:
     Minor: <Integer>
     Patch: <Integer>
 
+Messages:
+  Permissions:
+    Use_Weapon: <String>
+
 Mechanics_Core_Download:
   Enabled: <Boolean>
   Connection_Timeout: <Integer>
@@ -76,6 +80,7 @@ Placeholder_Symbols:
   Dual_Wield_Split: <String>
 
 Damage:
+  Use_Vanilla_Damaging: <Boolean>
   Minimum_Rate: <Double>
   Maximum_Rate: <Double>
   Potions:
@@ -128,6 +133,10 @@ Default: `false`
   * `Required_Versions_Behind`:
     * How outdated the plugin has to be before nagging you to update.
     * Default: `1`
+
+#### `Messages`:
+
+Allows changing some of the messages WeaponMechanics sends.
 
 #### `Mechanics_Core_Download`:
   * `Enable`: \<Boolean\> 
@@ -204,6 +213,13 @@ These are the symbols used for various weapon states.
 #### `Damage`:
 Defines exactly how damage is applied to entities.
 
+  * `Use_Vanilla_Damaging`: \<Boolean\>
+    * Using `Use_Vanilla_Damaging` you can disable WeaponMechanics custom damaging system, and use vanilla. You only want to set this to true if you have compatibility issues with other plugins. Compatibility issues can likely happen with plugins which use custom armors.
+    * This means that if `Use_Vanilla_Damaging: true`:
+      1) Vanilla damaging system is used
+      2) You can't customize the damaging using this section
+      3) Vanilla knockback happens on hit
+      4) Weapon's Damage.Armor_Damage option is ignored
   * `Minimum_Rate`: \<Double\>
     * The minimum number to multiply damage by.
     * This makes sure that bullets don't accidentally heal people.
