@@ -29,6 +29,7 @@ minecraft handle it.
       Disable_Entity_Collisions: <true/false>
       Maximum_Alive_Ticks: <ticks>
       Maximum_Travel_Distance: <distance>
+      Size: <projectile size>
     Sticky:
       Blocks:
         Allow_Any: <true/false>
@@ -177,6 +178,12 @@ Defaults to `600` which is equal to `30` seconds.
 
 #### `Maximum_Travel_Distance`: \<Double\>
 Defines the maximum amount of distance this projectile can travel before being removed.  
+
+#### `Size`: \<Double\>
+Defines the size of projectile. This size is added to each direction. Meaning `0.5` is
+same as 1x1x1 in size. Important note about using this is that, this only works
+for entities and NOT for blocks.  
+Defaults to `0.1`. As an example `arrow` and `snowball` have this set to `0.3` in vanilla.
 
 ## Sticky
 Defines which blocks and entities this projectile can stick to.
