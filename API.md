@@ -202,8 +202,7 @@ following methods:
 * `void onTickStart()` - The beginning of a tick, before the movement calculations
 * `void onTickEnd()` - The ending of a tick, after the movement calculations
 * `void onEnd()` - When the projectile ends
-* `void onCollide(Block)` - When the projectile collides with a block (May happen multiple times for bounce/through)
-* `void onCollide(Entity)` - When the projectile collides with an entity (May happen multiple times)
+* `void onCollide(RayTraceResult)` - When the projectile collides with a block, liquid, or entity
 
 
 ## Config Serialization
