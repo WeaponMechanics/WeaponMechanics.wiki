@@ -3,7 +3,6 @@
     Base_Damage: <amount>
     Base_Explosion_Damage: <amount>
     Fire_Ticks: <ticks>
-    Enable_Friendly_Fire: <Boolean>
     Enable_Owner_Immunity: <Boolean>
     Armor_Damage: <Integer>
     Shooter_Mechanics: <MechanicsSerializer>
@@ -60,10 +59,6 @@ of the explosion. To change how an explosion's exposure behaves, see [explosion 
 The amount of time, in ticks, that the victim will be lit on fire.
 
 Note; 20 ticks = 1 second.
-
-#### `Enable_Friendly_Fire`: \<Boolean\>
-Defines whether friendly fire is allowed. Basically `true` means that
-shooter can damage players in same team.
 
 #### `Enable_Owner_Immunity`: \<Boolean\>
 Defines whether shooter is immune to this damage. `True` means that
