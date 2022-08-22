@@ -61,5 +61,6 @@ you can try to commission someone to design your weapons (Try looking on MCMarke
 Please make all of your bug reports on our [github](https://github.com/WeaponMechanics/MechanicsMain/issues/new/choose). You may
 also use that link to make feature requests, and report performance issues. 
 
-> **Where can I download the resource pack?**
+> **Where can I download the resource pack?**  
+
 The resource pack is automatically sent to players who join the server (This can be disabled in the `config.yml`). It is also automatically downloaded to the `YourServer > plugins > WeaponMechanics` folder. You can find the latest resource pack on our [github](https://github.com/WeaponMechanics/MechanicsMain).
