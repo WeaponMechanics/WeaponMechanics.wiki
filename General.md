@@ -375,10 +375,10 @@ Mechanics:
       Progress: <0..1>
       Time: <ticks>
   Sounds:
-  - <sound>-<volume>-<pitch>
-  - <sound>-<volume>-<pitch>-<delay>-<pitchNoise>
-  - custom:<sound>-<volume>-<pitch>
-  - custom:<sound>-<volume>-<pitch>-<delay>-<pitchNoise>
+  - <sound> <volume> <pitch>
+  - <sound> <volume> <pitch> <delay> <pitchNoise> <distance> <material> <category>
+  - custom:<sound> <volume> <pitch>
+  - custom:<sound> <volume> <pitch> <delay> <pitchNoise> <distance> <material> <category>
   - <etc.>
   Potion_Effects:
   - <PotionEffectType>-<Duration>-<Level>
@@ -491,10 +491,10 @@ These messages are sent to boss health bar, like when you fight the wither/drago
 #### `Sounds`: \<String List\>
 ```yaml
 Sounds:
-- <sound>-<volume>-<pitch>
-- <sound>-<volume>-<pitch>-<delay>-<pitchNoise>
-- custom:<sound>-<volume>-<pitch>
-- custom:<sound>-<volume>-<pitch>-<delay>-<pitchNoise>
+- <sound> <volume> <pitch>
+- <sound> <volume> <pitch> <delay> <pitchNoise> <distance> <material> <category>
+- custom:<sound> <volume> <pitch>
+- custom:<sound> <volume> <pitch> <delay> <pitchNoise> <distance> <material> <category>
 - <etc.>
 ```
 
@@ -506,9 +506,8 @@ Sounds:
     * Add `custom:` before that sound.
   * Not sure what a custom sound is? Check out our [sound converter tutorial](Resource-Pack#Converting-Sounds). 
 * `volume`: \<Double\>
-  * Defines how far this sound can be heard.
-  * `1.0` is equal to `16` blocks. Meaning if volume is `2.0`, this sound can be heard withing `32` blocks.
-  * Numbers smaller than `1.0` are still played within `16` blocks, but they are played quietly.
+  * A number between `0.0` and `1.0` will play the sound quietly. 
+  * A number `>1` will increase the distance that you can hear the sound (*PLEASE DON'T USE THIS, I ADDED `distance` FOR THIS!*). 
 * `pitch`: \<Double\>
   * Defines how fast the sound is played.
   * Pitch has to be between `0.5` and `2.0`. `0.5` means sound is played in half speed 
@@ -523,6 +522,21 @@ Sounds:
     then when sound is played the pitch can be anything between `0.9` and `1.1`.
   * It is optional to use pitch noise.
   * This is very useful for gun sounds since it can add a little bit of variation to the sound.
+* `distance`: \<Double\>
+  * The distance, in blocks, that players around you can hear the sound.
+  * For guns, I recommend higher values `>48`. 
+* `material`:
+  * This defines which material the player's head must be in to hear the sound.
+  * This is useful if you want players to hear a different sound if they are underwater, in a cave, etc.
+  * Options: `ALL`, `AIR`, `FLUID`, `CAVE_AIR`, `VOID_AIR`
+  * You can use `/minecraft:fill ~-5 ~-5 ~-5 ~5 ~5 ~5 cave_air` to set cave air
+  * If you have [WorldEdit](https://dev.bukkit.org/projects/worldedit), you can use `//replace air cave_air`
+  * Uses `ALL` by default.
+* `category`
+  * Defines which [SoundCategory](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/SoundCategory.html) to be played in.
+  * This is useful if you want to be able to turn down gun sound volume in `esc > Options... > Music & Sounds`
+  * Only works in `1.11.2` and higher.
+  * Uses `PLAYERS` by default.
 
 Simple example to play vanilla sounds:
 ```yaml
@@ -537,6 +551,17 @@ Sounds:
 - custom:mySound-1-1 # mySound with volume 1 (16 blocks) and pitch 1 (normal speed)
 - BLOCK_ANVIL_FALL-2-2 # BLOCK_ANVIL_FALL with volume 2 (32 blocks) and pitch 2 (double speed).
 - custom:myOtherSound-3-0.5-20 # myOtherSound with volume 3 (48 blocks) and pitch 0.5 (half speed) and delay of 20 ticks
+```
+
+Complex example to play AK-47 shoot sound normally, but if the player is in cave air use the AK-47 reverb sound. The
+sound is played at 75% volume, and the distance the player can hear the sound from varies depending on what material the
+player is in. 
+```yaml
+Sounds:
+- custom:shoot.ak47 0.75 1 0 0.1 64 AIR
+- custom:shoot.ak47 0.75 1 0 0.1 48 FLUID
+- custom:shoot.ak47 0.75 1 0 0.1 64 VOID_AIR
+- custom:shoot.ak47.reverb 0.75 1 0 0.1 72 CAVE_AIR
 ```
 
 #### `Potion_Effects`: \<String List\>
