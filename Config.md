@@ -77,7 +77,10 @@ Placeholder_Symbols:
     SINGLE: <String>
     BURST: <String>
     AUTO: <String>
-  Dual_Wield_Split: <String>
+  Dual_Wield:
+    Split: <String>
+    Main_Hand: <String>
+    Off_Hand: <String>
 
 Damage:
   Use_Vanilla_Damaging: <Boolean>
