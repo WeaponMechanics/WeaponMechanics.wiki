@@ -173,10 +173,10 @@ when explosion occurs behind victim.
 Defines how much projectile travel distance will increase or decrease damage.
 
 * `travel distance`: \<Double\>
-  * The amount of travel required to increase or decrease with given `damage amount`.
+  * How far must the projectile go before this dropoff activates?
   * If projectile has travelled `9` blocks and this list only has `10~-3`, then
     damage won't be decreased by `3` since that `10` blocks wasn't reached.
-    Only one element from this list is used and its chosen based on nearest
-    `travel distance` and current projectile travel distance.
+  * see [#100](https://github.com/WeaponMechanics/MechanicsMain/issues/100) if you want "smooth" dropoff instead.
 * `damage amount`: \<Double\>
   * The amount to increase (`+`) or decrease (`-`) damage.
+  * This number should probably *always* be negative, since you want projectiles to deal less damage
