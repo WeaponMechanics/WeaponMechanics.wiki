@@ -1,4 +1,5 @@
 ## Contents
+* [WeaponMechanicsCosmetics](#WeaponMechanicsCosmetics)
 * [CrackShot](#CrackShot-and-CrackShotPlus)
 * [Worldguard](#WorldGuard)
 * [MythicMobs](#MythicMobs)
@@ -6,6 +7,11 @@
 * [PlaceholderAPI](#PlaceholderAPI)
 * [Vivecraft](#Vivecraft)
 * [ArmorMechanics](#ArmorMechanics)
+
+## WeaponMechanicsCosmetics
+[WeaponMechanicsCosmetics] is a premium addon to WeaponMechanics. It adds visual/audio effects that makes your arsenal feel
+much more professional. 
+
 
 ## CrackShot and CrackShotPlus
 [CrackShot] is a gun plugin made for older versions of Minecraft. [CrackShotPlus] is an addon for [CrackShot]. WeaponMechanics
@@ -105,11 +111,12 @@ but still, supports using any already registered placeholders in messages and co
 [ArmorMechanics] is an addon to WeaponMechanics. It adds the ability to create custom armor sets with bonus effects and bullet resistances. It also uses Mechanics, so you can add sound effects, titles, etc. to your armor. Supports 1.13+. 
 
 
+[WeaponMechanicsCosmetics]: https://www.spigotmc.org/resources/104539/
 [CrackShot]: https://www.spigotmc.org/resources/48301/
 [CrackShotPlus]: https://www.spigotmc.org/resources/18085/
 [WorldGuard]: https://dev.bukkit.org/projects/worldguard
 [MythicMobs]: https://www.spigotmc.org/resources/5702/
 [Vault]: https://www.spigotmc.org/resources/34315/
 [PlaceholderAPI]: https://www.spigotmc.org/resources/6245/
-[Vivecraft]: https://www.spigotmc.org/resources/vivecraft-spigot-extensions.33166/
-[ArmorMechanics]: https://www.spigotmc.org/resources/armormechanics.103179/
+[Vivecraft]: https://www.spigotmc.org/resources/33166/
+[ArmorMechanics]: https://www.spigotmc.org/resources/103179/
