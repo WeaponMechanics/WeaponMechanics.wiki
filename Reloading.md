@@ -5,6 +5,7 @@
     Ammo_Per_Reload: <amount>
     Unload_Ammo_On_Reload: <true/false>
     Reload_Duration: <ticks>
+    Shoot_Delay_After_Reload: <ticks>
     Start_Mechanics: <MechanicsSerializer>
     Finish_Mechanics: <MechanicsSerializer>
     Ammo:
@@ -48,6 +49,9 @@ when reload is triggered is taken off from weapon and if `Ammo` is defined they'
 #### `Reload_Duration`: \<Integer\>
 Defines how long the actual reload will last in ticks before finishing. When using firearm actions
 the actual reload finish time also includes open and close times.
+
+#### `Shoot_Delay_After_Reload`: \<Integer\>
+If this gun starts reload, this is the time in ticks (20 ticks = 1 second) after the entity is able to fire the gun.  
 
 #### `Start_Mechanics`: \<Mechanics\>
 These mechanics are run when reloading starts.
