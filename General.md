@@ -522,17 +522,19 @@ Sounds:
     then when sound is played the pitch can be anything between `0.9` and `1.1`.
   * It is optional to use pitch noise.
   * This is very useful for gun sounds since it can add a little bit of variation to the sound.
-* `distance`: \<Double\>
-  * The distance, in blocks, that players around you can hear the sound.
-  * For guns, I recommend higher values `>48`. 
-* `material`:
+* `distance`: \<Double\> OR \<Double\>:\<Double\>
+  * The distance, in blocks, that players around you can hear the sound.  
+  * When `distance: 48`, maximum distance is `48` blocks. Meaning players within 48 blocks can only hear the sound.
+  * When `distance: 48-96`, minimum is `48` and maximum distance is `96` blocks. Meaning players within 48-96 blocks can only hear the sound.
+  * For guns, I recommend higher maximum values `>48`. 
+* `material`: \<Material\>
   * This defines which material the player's head must be in to hear the sound.
   * This is useful if you want players to hear a different sound if they are underwater, in a cave, etc.
   * Options: `ALL`, `AIR`, `FLUID`, `CAVE_AIR`, `VOID_AIR`
   * You can use `/minecraft:fill ~-5 ~-5 ~-5 ~5 ~5 ~5 cave_air` to set cave air
   * If you have [WorldEdit](https://dev.bukkit.org/projects/worldedit), you can use `//replace air cave_air`
   * Uses `ALL` by default.
-* `category`
+* `category`: \<SoundCategory\>
   * Defines which [SoundCategory](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/SoundCategory.html) to be played in.
   * This is useful if you want to be able to turn down gun sound volume in `esc > Options... > Music & Sounds`
   * Only works in `1.11.2` and higher.
