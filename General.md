@@ -391,6 +391,18 @@ Mechanics:
     Movement_Speed: <speed>
     Towards_Target: <true/false>
     Vertical_Speed: <speed>
+    Circumstance
+      Reloading: <DENY/REQUIRED>
+      Zooming: <DENY/REQUIRED>
+      Sneaking: <DENY/REQUIRED>
+      Standing: <DENY/REQUIRED>
+      Walking: <DENY/REQUIRED>
+      Riding: <DENY/REQUIRED>
+      Sprinting: <DENY/REQUIRED>
+      Dual_Wielding: <DENY/REQUIRED>
+      Swimming: <DENY/REQUIRED>
+      In_Midair: <DENY/REQUIRED>
+      Gliding: <DENY/REQUIRED>
   Commands:
   - <command>
   - console:<command>
