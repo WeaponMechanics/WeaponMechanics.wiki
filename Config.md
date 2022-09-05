@@ -48,6 +48,8 @@ Check_For_New_Player_Rate: <Integer>
 
 Check_Accurate_Hitboxes: <Boolean>
 
+Smooth_Damage_Dropoff: <Boolean>
+
 Explosions:
   Cuboid:
     Noise_Chance: <Double>
@@ -198,6 +200,12 @@ Most of the time block or entity only has one hitbox, but for
 example blocks such as STAIRS, CAULDRON, LECTERN or entities such as
 ENDER_DRAGON have multiple hitboxes. Disabling this option saves a bit
 of resources when ray tracing blocks or entities with multiple hitboxes.  
+
+Default: `true`
+
+#### `Smooth_Damage_Dropoff`: \<Boolean\>
+If set to true, the damage dropoff will change uniformly with distance.
+See https://github.com/WeaponMechanics/MechanicsMain/issues/100 for more information.
 
 Default: `true`
 
