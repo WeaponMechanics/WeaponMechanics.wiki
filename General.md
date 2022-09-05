@@ -391,7 +391,7 @@ Mechanics:
     Movement_Speed: <speed>
     Towards_Target: <true/false>
     Vertical_Speed: <speed>
-    Circumstance
+    Circumstance:
       Reloading: <DENY/REQUIRED>
       Zooming: <DENY/REQUIRED>
       Sneaking: <DENY/REQUIRED>
