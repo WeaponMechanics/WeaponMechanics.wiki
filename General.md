@@ -650,7 +650,7 @@ Movement:
 * `Movement_Speed`: \<Double\>
   * Defines the movement speed entity is thrown.
   * To throw backwards use negative number.
-  * The direction is either entity's direction or if `Towards_Targer: true` then
+  * The direction is either entity's direction or if `Towards_Target: true` then
   the direction is towards the target.
 * `Towards_Target`: \<Boolean\>
   * Defines whether entity is thrown towards some target. This can for example
