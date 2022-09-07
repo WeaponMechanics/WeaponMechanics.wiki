@@ -11,6 +11,24 @@ Update_Checker:
     Minor: <Integer>
     Patch: <Integer>
 
+Database:
+  Enable: <Boolean>
+  Type: <SQLITE/MYSQL>
+  MySQL:
+    Hostname: <String>
+    Port: <Integer>
+    Database: <String>
+    Username: <String>
+    Password: <String>
+  SQLite:
+    Absolute_Path: <String>
+
+Assists_Event:
+  Enable: <Boolean>
+  Only_Players: <Boolean>
+  Required_Damage_Amount: <Double>
+  Timer: <Integer>
+
 Messages:
   Permissions:
     Use_Weapon: <String>
@@ -138,6 +156,48 @@ Default: `false`
   * `Required_Versions_Behind`:
     * How outdated the plugin has to be before nagging you to update.
     * Default: `1`
+
+#### `Database`:
+  * WeaponMechanics stores statistics of players such as how much damage has the player done using some weapon.
+  * `Enable`: \<Boolean\> 
+    * Whether statistics should be tracked
+    * Default: `true`
+  * `Type`: \<String\> 
+    * What database type to use
+    * Available: `SQLITE` and `MYSQL`
+    * Default: `SQLITE`
+  * `MySQL`:
+    * `Hostname`: \<String\>
+      * Default: `localhost`
+    * `Port`: \<Integer\>
+      * Default: `3306`
+    * `Database`: \<String\>
+      * The database name
+      * Default: `weaponmechanics`
+    * `Username`: \<String\>
+      * Default: `root`
+    * `Password`: \<String\>
+      * Default: ``
+  * `SQLite`:
+    * `Absolute_Path`: \<String\>
+      * Where to store database file
+      * Default: `plugins/WeaponMechanics/weaponmechanics.db`
+
+#### `Assists_Event`:
+  * `Enable`: \<Boolean\> 
+    * Whether to assists should be tracked.
+    * Default: `true`
+  * `Only_Players`: \<Boolean\> 
+    * If assists should only track damage done to *players*.
+    * Default: `true`
+  * `Required_Damage_Amount`: \<Double\> 
+    * Defines the required total damage in order to receive assist
+    * `0` to disable 
+    * Default: `0`
+  * `Timer`: \<Integer\> 
+    * Defines the required time in ticks since last damage in order to receive assist
+    * `0` to disable
+    * Default: `100`
 
 #### `Messages`:
 
