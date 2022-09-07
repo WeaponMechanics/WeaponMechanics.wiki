@@ -16,9 +16,6 @@
   * [Addons](Addons)
   * [Developer API](API)
   * [References](References)
-  
-## Tutorials
-  * This is a W.I.P.
 
 ## Getting Started
 
