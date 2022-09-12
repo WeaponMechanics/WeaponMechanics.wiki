@@ -61,6 +61,42 @@ the WeaponMechanics Resource Pack for examples on how to use Custom Model Data.
   * If your server uses versions 1.14 or higher, I highly recommend using `Custom_Model_Data` instead.
   * This can only be used in minecraft versions 1.9 and higher.
 
+## WeaponMechanicsCosmetics (PAID)
+```diff
+- **You must have WeaponMechanicsCosmetics installed to use this feature!**
+```
+
+When you have [WeaponMechanicsCosmetics], then you can use changeable skins. Currently the only way to 
+change skins is using the `/skin` command. You can use all of the different skin options with your custom
+skin (`No_Ammo`, `Scope_<number>`, `Scope`, `Reload`, `Sprint`, `Default`). At the time of writing, we don't
+have any examples of the skins feature. 
+
+```yaml
+  Skin:
+    Default: [...]
+    Scope: [...]
+    [...]: [...]
+    skinname: # should be all lowercase
+    Default:
+      Type: <Material>
+      Legacy_Data: <Integer>
+      Custom_Model_Data: <Integer>
+      Durability: <Integer>
+    Scope:
+      Type: <Material>
+      Legacy_Data: <Integer>
+      Custom_Model_Data: <Integer>
+      Durability: <Integer>
+    [...]: [...]
+```
+
+You can then see the skin in game using `/skin skinname` while holding the gun. Then any time you pick up that
+type of gun, the `skinname` skin will be applied to it automatically. You can use `/skin default` while holding
+the gun to go back to default skin.
+
+You can use this by giving people permissions `weaponmechanics.skin.ak-47.skinname`.
+
 
 [CustomModelData]: https://www.planetminecraft.com/forums/communities/texturing/new-1-14-custom-item-models-tuto-578834/
 [Durability]: https://www.spigotmc.org/wiki/custom-item-models-in-1-9-and-up/
+[WeaponMechanicsCosmetics]: https://www.spigotmc.org/resources/104539/
