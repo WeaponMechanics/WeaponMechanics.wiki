@@ -17,14 +17,22 @@ it out [here](https://github.com/WeaponMechanics/MechanicsAutoDownload).
 ## Maven Repository
 We may forget to publish the latest version. If we do, you can send us a message on our discord or 
 simply use the latest version provided, which you can find [here](https://github.com/orgs/WeaponMechanics/packages?repo_name=MechanicsMain).
+
+1) Generate personal access token [here](https://github.com/settings/tokens). Token requires at least permission to `read:packages`.
+2) Create file `gradle.properties` in your project root and add following information there:
+```properties
+user=<your GitHub name>
+pass=<generated personal access token>
+```
+3) In your `build.gradle.kts` add following:
 ```gradle
 repositories {
     maven {
         name = "GitHubPackages"
         url = uri("https://maven.pkg.github.com/WeaponMechanics/MechanicsMain")
         credentials {
-            username = "CJCrafter"
-            password = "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" // this is a public token created in CJCrafter's name which will never expire
+            username = findProperty("user").toString()
+            password = findProperty("pass").toString()
         }
     }
 }
