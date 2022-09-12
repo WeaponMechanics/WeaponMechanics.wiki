@@ -2,6 +2,7 @@
   Scope:
     Trigger: <trigger serializer>
     Night_Vision: <true/false>
+    Pumpkin_Overlay: <true/false> # This is a WMC (Paid) feature
     Zoom_Amount: <1-10>
     Mechanics: <MechanicsSerializer>
     Shoot_Delay_After_Scope: <ticks>
@@ -16,9 +17,29 @@
 #### `Trigger`: \<Trigger\>
 This is the trigger used to actually use scope. See [the wiki for trigger](General#trigger)
 
-#### `Night_Vision`: \<Boolean\>
+#### `Night_Vision`: \<true/false\>
 Whether to give entity night vision effect during scoping. The night vision
 potion is given via packets.
+
+#### `Pumpkin_Overlay`: \<true/false\>
+```diff
+- **This is a WeaponMechanicsCosmetics (Paid) feature**
+```
+[Buy WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/).  
+
+When this is a true, a *"fake"* pumpkin will be put on the player's head. This can be used to
+create a scope reticle. Check `WeaponMechanicsCosmetics > config.yml` to change the name/lore of the pumpkin.
+Note that this feature doesn't work for players in Creative mode! Since creative players
+can duplicate items, the pumpkin sometimes stays on the head even after leaving the scope. For survival players,
+this is only a visual effects. If they were previously wearing a helmet, the server (and every other player) still
+thinks the shooter is wearing a helmet. 
+
+<details>
+<summary>Scope Reticle Image</summary>
+
+![reticle](https://user-images.githubusercontent.com/43940682/189747433-f1c82f3e-c757-47c7-9845-121146f15db8.png)
+</details>
+
 
 #### `Zoom_Amount`: \<Double\>
 Defines the zoom amount. The value has to be between `1` and `10`.
