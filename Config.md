@@ -6,10 +6,6 @@ Print_Traces: <Boolean>
 
 Update_Checker:
   Enable: <Boolean>
-  Required_Versions_Behind:
-    Major: <Integer>
-    Minor: <Integer>
-    Patch: <Integer>
 
 Database:
   Enable: <Boolean>
@@ -153,9 +149,6 @@ Default: `false`
   * `Enable`: \<Boolean\> 
     * Whether to check for updates.
     * Default: `true`
-  * `Required_Versions_Behind`:
-    * How outdated the plugin has to be before nagging you to update.
-    * Default: `1`
 
 #### `Database`:
   * WeaponMechanics stores statistics of players such as how much damage has the player done using some weapon.
