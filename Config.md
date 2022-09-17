@@ -60,8 +60,6 @@ Recoil_Millis_Between_Rotations: <Integer>
 
 Check_For_New_Player_Rate: <Integer>
 
-Check_Accurate_Hitboxes: <Boolean>
-
 Smooth_Damage_Dropoff: <Boolean>
 
 Explosions:
@@ -246,15 +244,6 @@ Default: `20`
 Defines how often a shot projectile checks to see if a new player can see it. Higher values improve performance.  
 
 Default: `50`
-
-#### `Check_Accurate_Hitboxes`: \<Boolean\>
-Defines whether accurate hitboxes of blocks and entities are checked. 
-Most of the time block or entity only has one hitbox, but for
-example blocks such as STAIRS, CAULDRON, LECTERN or entities such as
-ENDER_DRAGON have multiple hitboxes. Disabling this option saves a bit
-of resources when ray tracing blocks or entities with multiple hitboxes.  
-
-Default: `true`
 
 #### `Smooth_Damage_Dropoff`: \<Boolean\>
 If set to true, the damage dropoff will change uniformly with distance.
