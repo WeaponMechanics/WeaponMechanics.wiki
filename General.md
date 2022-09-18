@@ -7,7 +7,7 @@
 
 ## Item Serializer
 ```yaml
-Item: <Material>
+Item:
   Type: <Material>
   Name: <name>
   Lore:
@@ -41,11 +41,18 @@ Item: <Material>
       '0': <ItemSerializer>
       '1': <ItemSerializer>
       <etc.>
+    Output_Amount: <Integer>
 ```
 
-#### `Item`: \<String\>
-Items can be serialized as one-liners with only item type defined.  
-Meaning if the item type is defined after the `Item` keyword, all following configuration options are ignored and only item type is used.
+#### Inline Items
+For simple items (items with no name/lore/enchants/anything, just plain vanilla items), you can use *inline items*.
+This just means you give only the [material](References#Material), and nothing else.
+
+Examples:
+```yaml
+Item: DIRT
+Item: DIAMOND_HOE
+```
 
 #### `Type`: \<String\>
 This is the material of your item, e.g. `diamond_hoe`. This is not case-sensitive. **NEVER USE MAGIC NUMBERS**.
@@ -76,14 +83,14 @@ introduced in minecraft 1.14. You probably shouldn't use this for weapons, use [
 Hides all item flags (Enchantments, Attributes, Unbreakable, Destroys, Placed on, Potion effects, Dye color).
 
 #### `Enchantments`:
-Adds enchantments with given levels to the item. The format is `Enchant-Level`. For the complete list of
+Adds enchantments with given levels to the item. The format is `Enchant Level`. For the complete list of
 enchantments, please look [here](https://github.com/WeaponMechanics/MechanicsMain/wiki/References#Enchantments).
 
 Example:
 ```yaml
   Enchantments:
-  - "sharpness-5"
-  - "smite-5"
+  - "sharpness 5"
+  - "smite 5"
 ```
 
 #### `Skull_Owning_Player`: \<String\>
@@ -92,10 +99,10 @@ Sets the skull data of the skull. Make sure to use `Type: player_head` or `Type:
 You can use Custom Skulls using the format `"UUID URL"`, check out [this video](https://www.youtube.com/watch?v=16XfZm3xqPs) for more information.
 
 #### `Potion_Color`: \<String\>
-Sets the colour of the potion. You can use [color codes](#color). Note that this requires server version 1.11 or higher.
+Sets the color of the potion. You can use [color codes](#color). Note that this requires server version 1.11 or higher.
 
 #### `Attributes`: 
-The format is `attribute-value-slot`. 
+The format is `attribute value slot`. 
 When you don't define slot, the attribute will be applied no matter which
 slot it is in. For armor, it is recommended that you always define the slot. 
 
@@ -134,22 +141,27 @@ on your server version.
 * `Power`: \<Integer\>
   * Defines the power of firework
 * `Effects`: \<String List\>
-  * `<FireworkType>-<ColorSerializer>-<Trail>-<Flicker>-<fade ColorSerializer>`
-  * `FireworkType`: \<FireworkType\>
+  * Format: `<shape> <color> <trail> <flicker> <fadeColor>`
+  * `shape`: 
     * Required value which defines firework type
     * Available values: `BALL`, `BALL_LARGE`, `STAR`, `BURST`, `CREEPER`
-  * `ColorSerializer`: \<Color\>
+  * `color`:
     * Required value which defines firework color
+    * For example, `#ff0000` is red.
     * See [color serializer](#Color)
-  * `Trail`: \<Boolean\>
+  * `trail`: 
+    * true or false
     * Optional value which defines whether firework has [trail](https://minecraft.fandom.com/wiki/Firework_Star#Additional_effects)
-  * `Flicker`: \<Boolean\>
+  * `flicker`: 
+    * true or false
     * Optional value which defines whether firework has [flicker](https://minecraft.fandom.com/wiki/Firework_Star#Additional_effects) (twinkle).
-  * `fade ColorSerializer`: \<Color\>
+  * `fadeColor`:
     * Optional value which defines firework fade color
+    * For example, `#ffff00` is yellow.
+    * See [color serializer](#Color)
 
 #### `Deny_Use_In_Crafting`: \<Boolean\>
-If `true` this item can't be used in any kind of crafting.  
+If `true` this item can't be used in any kind of crafting (This also disables shift clicking).
 
 #### `Recipe`: 
 This creates a crafting recipe for your item so you can craft it in a 
@@ -159,12 +171,16 @@ like a flint and steel).
 
 * `Shape`:
   * This is where you define where your items go.
-  * Each item gets a unique character
-  * You can have 3 items each line
+  * Each item gets a unique character.
+  * You can have 3 items each line.
 * `Ingredients`:
-  * These are the actual items that you put in the crafting table
-  * You can use simple materials or advanced
-  * Instead of explaining how to use this, just look at the examples
+  * These are the actual items that you put in the crafting table.
+  * You can use simple materials or advanced.
+  * Please check out the [video below]() for how to use this feature. 
+* `Output_Amount`:
+  * The number of items made from each recipe
+  * ![crafting_output](https://user-images.githubusercontent.com/43940682/190881222-e6df9d5c-2934-4494-b8b5-93032097e52a.png)
+  * Defaults to 1
 
 [![image](https://user-images.githubusercontent.com/43940682/181919499-91ec8804-95e7-4dfb-847b-6e2ba3ae1bd6.png)](https://www.youtube.com/watch?v=OUhRLyh1mAg)
 
@@ -248,7 +264,7 @@ Color: "red" # RED
 Color: "255-0-0" # RED 
 ```
 ```yaml
-Color: "#FF0000" # Red
+Color: "#FF0000" # RED
 ```
 
 ## Trigger
@@ -273,7 +289,7 @@ Color: "#FF0000" # Red
       Gliding: <DENY/REQUIRED>
 ```
 Triggers are actions that are used to call specific methods in code. For example,
-in order for a shooting to occur there has to be a shoot trigger.
+in order for a weapon to shoot, there has to be a trigger for shooting. 
 
 Triggers:
 * `"start_sneak"`
@@ -500,7 +516,7 @@ These messages are sent to boss health bar, like when you fight the wither/drago
 * `Time`: \<Integer\>
   * Defines the time in ticks boss bar is shown.
 
-#### `Sounds`: \<String List\>
+#### `Sounds`:
 ```yaml
 Sounds:
 - <sound> <volume> <pitch>
@@ -578,7 +594,7 @@ Sounds:
 - custom:shoot.ak47.reverb 0.75 1 0 0.1 72 CAVE_AIR
 ```
 
-#### `Potion_Effects`: \<String List\>
+#### `Potion_Effects`:
 ```yaml
 Potion_Effects:
 - <PotionEffectType>-<Duration>-<Level>
@@ -586,25 +602,28 @@ Potion_Effects:
 - <etc.>
 ```
 
-* `PotionEffectType`: \<PotionEffectType\>
+* `PotionEffectType`: 
   * Which potion effect should be used.
   * See list of available potion effects [here](References#potion-effects).
   * This is a required option. 
-* `Duration`: \<Integer\>
+* `Duration`:
   * The amount of time in ticks that the potion will be applied.
   * 20 ticks = 1 second.
   * This is a required option. 
-* `Level`: \<Integer\>
+* `Level`:
   * Which level should be used.
   * Should be at least level 1.
   * This is a required option. 
-* `Allow Particles`: \<Boolean\>
+* `Allow Particles`:
+  * true or false
   * `false` means that the effected mobs/players will not have any potion particles floating around them.
   * Defaults to `true`
-* `Extra Particles`: \<Boolean\>
+* `Extra Particles`:
+  * true or false
   * `true` means that this potion effect will produce more particles.
   * This requires `Allow Particles` to be `true`.
-* `Icon`: \<Boolean\>
+* `Icon`:
+  * true or false
   * Defines whether the potion effect icon is shown in screen corner.
   * Only available in server version 1.14 and newer.
   * It is optional to use icon.
@@ -647,19 +666,20 @@ Movement:
     Gliding: <DENY/REQUIRED>
 ```
 
-* `Movement_Speed`: \<Double\>
+* `Movement_Speed`:
   * Defines the movement speed entity is thrown.
   * To throw backwards use negative number.
   * The direction is either entity's direction or if `Towards_Target: true` then
   the direction is towards the target.
-* `Towards_Target`: \<Boolean\>
+* `Towards_Target`:
+  * true or false
   * Defines whether entity is thrown towards some target. This can for example
   be shooter or victim in damage mechanics.
-* `Vertical_Speed`: \<Double\>
+* `Vertical_Speed`:
   * Forces vertical movement amount. `Y` movement is set to `Vertical_Speed` value
   * In order to not allow vertical movement use `0` or if you want it to be
   really low use values like `3`.
-* `Circumstance`: \<Circumstance>\
+* `Circumstance`:
   * Used deny movement when circumstance is met.
   * Works the same as with [triggers](#Circumstance).
 
@@ -672,7 +692,7 @@ Commands:
 - console:<command>
 ```
 
-* `command`: \<String\>
+* `command`: 
   * Makes player run certain command
   * To use a console for running command:
     * Add `console:` before that command.
