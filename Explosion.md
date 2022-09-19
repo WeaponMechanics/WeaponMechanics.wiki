@@ -1,13 +1,3 @@
-## Explosion Features
-Explosions are useful for damage blocks and entities in an area of effect. WeaponMechanics does not use
-vanilla minecraft explosions, so you have complete control over how the explosion interacts with the 
-environment.  
-
-Exposure is a complicated topic, and it is important to understand before coding your own weapons. If your exposure
-to an explosion is high, then you take more damage/knockback. If your exposure is low, you take very little damage.
-Your exposure is calculated differently depending on what you choose for `Explosion_Exposure`. For example, `Default`
-exposure calculates solid blocks between you and the explosion to determine whether you take damage or not.
-
 ```yaml
   Explosion:
     Disable_Vanilla_Knockback: <true/False>
@@ -66,10 +56,11 @@ exposure calculates solid blocks between you and the explosion to determine whet
       Damage_Per_Hit: <Integer>
       Default_Block_Durability: <Integer>
       Blacklist: <true/false>
+      Default_Mask: <Material>
       Block_List:
-        - <Material>:<Data>~<Integer>
+        - <Material*> <Integer> <Material>
       Shots_To_Break_Blocks:
-        - <Material>:<Data>~<Integer>
+        - <Material*> <Integer*> <Material>
     Regeneration:
       Ticks_Before_Start: <Integer> 
       Max_Blocks_Per_Update: <Integer> 
@@ -237,25 +228,29 @@ This will cause block calculations to be completely skipped, saving some resourc
   * How much damage to deal to the block. Defaults to 1.
 * `Default_Block_Durability`:
   * Default durability of each block that isn't defined in `Block_List`. Defaults to 1.
+* `Default_Mask`:
+  * Mask the block that replaces the broken block.
+  * Defaults to `AIR`, which just breaks the blocks.
+  * For paintball style guns, you could set this to `RED_CONCRETE`.
 * `Blacklist`:
   * If true, blocks in `Block_List` cannot be broken (and `Shots_To_Break_Blocks` will be
   used for block durability since they can't be added to the `Block_List`).
   * If false, only blocks in `Block_List` can be broken.
 * `Block_List`:
-  * List follows format: `<Material>:<Data>~<Integer>`.
-  * See [Materials for your version]().
+  * List follows format: `<Material>~<Integer>~<Material>` meaning: `blockToBreak shotsToBreakIt mask`
+  * See [Materials for your version](References#materials).
   * Examples:
     * `- DIRT` Destroys dirt with one shot.
     * `- OBSIDIAN~5` Destroys obsidian with 5 shots.
     * `- STAINED_GLASS_PANE~1` Destroys all stained-glass panes with 1 shot (`1.12` and lower).
     * `- STAINED_GLASS_PANE:7~2` Overrides ^, destroys gray stained-glass panes with 2 shots (`1.12` and lower).
-    * `- GRAY_STAINED_GLASS_PANE` Destroys gray stained-glass panes with 1 shot (`1.13` and higher).
+    * `- GRAY_STAINED_GLASS_PANE 1 DIRT` Destroys gray stained-glass panes and replaces it with dirt with 1 shot (`1.13` and higher).
 * `Shots_To_Break_Blocks`:
   * Same thing as `Block_List`, but is only used if `Blacklist: true`.
 
 #### `Regeneration`:
 This should be used together with `Block_Damage`. If you don't want blocks to regenerate, simply
-don't add this.
+don't add this. [Look here](https://gist.github.com/CJCrafter/91bf4828ca8401977eeb7e56207fbf26) for examples.
 
 Note: Block regeneration isn't perfect. Redstone (especially redstone loops) can cause redstone to break
 before/during block regeneration. Hopper reliant systems (Like item sorters) will have minor issues as well.
