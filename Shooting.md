@@ -13,6 +13,7 @@
       Shots_Per_Burst: <amount>
       Ticks_Between_Each_Shot: <ticks>
     Consume_Item_On_Shoot: <true/false>
+    Reset_Fall_Distance: <true/false>
     Spread:
       Spread_Image:
         Name: <path>
@@ -128,9 +129,15 @@ while only shooting the gun once.
   * For most use cases, this number should be less than 20.
   * 20 ticks = 1 second.
   
-#### `Consume_Item_On_Shoot`: \<Boolean\>
+#### `Consume_Item_On_Shoot`: \<true/false\>
 When set to `true`, this will consume one weapon item on shoot.  
 The main purpose of this is to be used with things such as grenades.  
+
+#### `Reset_Fall_Distance`: \<true/false\>
+When set to `true`, this will reset Minecraft's fall distance counter. So if you
+shoot just before you hit the ground, you won't take fall damage. This should only
+be used for "rocket jump" type weapons, since players can use it to completely
+disable fall damage. 
 
 ## Spread:
 Spread is used to define how "random" a bullet's path is. You obviously don't want a bullet to fly perfectly
