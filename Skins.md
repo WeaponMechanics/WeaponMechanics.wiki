@@ -66,6 +66,7 @@ the WeaponMechanics Resource Pack for examples on how to use Custom Model Data.
 - **You must have WeaponMechanicsCosmetics installed to use this feature!**
 ```
 
+#### Customizable Skins
 When you have [WeaponMechanicsCosmetics], then you can use changeable skins. Currently the only way to 
 change skins is using the `/skin` command. You can use all of the different skin options with your custom
 skin (`No_Ammo`, `Scope_<number>`, `Scope`, `Reload`, `Sprint`, `Default`). At the time of writing, we don't
@@ -95,6 +96,31 @@ type of gun, the `skinname` skin will be applied to it automatically. You can us
 the gun to go back to default skin.
 
 You can use this by giving people permissions `weaponmechanics.skin.ak-47.skinname`.
+
+#### Hand Skin
+Hand skins are items put in the off-hand of the player. This can be used to show a fake hand holding the gun. 
+This feature doesn't work for players in creative mode.
+```yaml
+  Hand:
+    Item: <ItemSerializer>
+    Default: [...]
+    Scope: [...]
+    [...]: [...]
+    skinname: # should be all lowercase
+    Default:
+      Type: <Material>
+      Legacy_Data: <Integer>
+      Custom_Model_Data: <Integer>
+      Durability: <Integer>
+    Scope:
+      Type: <Material>
+      Legacy_Data: <Integer>
+      Custom_Model_Data: <Integer>
+      Durability: <Integer>
+    [...]: [...]
+```
+
+Wiki is a WIP
 
 
 [CustomModelData]: https://www.planetminecraft.com/forums/communities/texturing/new-1-14-custom-item-models-tuto-578834/
