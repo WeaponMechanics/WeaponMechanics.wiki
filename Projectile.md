@@ -1,6 +1,6 @@
 This section defines how your projectile moves and interacts with the environment. Remember that your projectiles
-are not actually entities, this plugin just uses math to determine if a projectile hits something instead of letting
-minecraft handle it.
+are not actual entities. Instead, WeaponMechanics uses math and ray-tracing to simulate the position/movement of the 
+projectile. 
 
 ```yaml
   Projectile: <path to another Projectile key>
@@ -94,8 +94,8 @@ minecraft handle it.
 
 #### Projectile: \<path to another Projectile key\>
 
-If you don't want to duplicate same kind of `projectile` settings for each weapon,
-you can simply make one and use it in each weapon. It is optional to use this, but recommended.
+Usually, you want to reuse projectile configurations between weapons (to avoid retyping the same
+config over and over). Here is a basic example:
 
 Example where weapons `my_weapon` and `my_other_weapon` would both use `my_projectile`
 as their projectile configurations.
@@ -190,11 +190,11 @@ Defines which blocks and entities this projectile can stick to.
 
 #### `Blocks`:
 * `Allow_Any`: \<Boolean\>
-    * If this is true then all blocks are stickable.
+    * If this is true then the projectile can stick to all blocks.
     * This overrides `Whitelist` and `List`.
 * `Whitelist`: \<Boolean\>
     * Whether the use `List` as whitelist or blacklist.
-    * `True` = only blocks listed in `List` can be sticked to.
+    * `True` = only blocks listed in `List` can be stuck to. 
 * `List`: \<Material list\>
     * [Material](References#materials) list of stickable/unstickable blocks depending on `Whitelist`.
 
@@ -230,7 +230,7 @@ Defaults to `1`. Setting value to `-1` means infinite.
     * `True` = only blocks listed in `List` can be bounced off.
 * `List`: \<Material list\>
     * [Material](References#materials) list of bounceable blocks depending on `Whitelist`.
-    * Second arg is `speed multiplier` which multiplies the projectile's current speed with its value.
+    * The second argument is `speed multiplier` which multiplies the projectile's current speed with its value.
 
 #### `Entities`:
 * `Allow_Any`: \<Boolean\>
@@ -246,11 +246,11 @@ Defaults to `1`. Setting value to `-1` means infinite.
     * `True` = only entities listed in `List` can be bounced off.
 * `List`: \<EntityType list\>
     * [Entity](References#entities) list of bounceable entities depending on `Whitelist`.
-    * Second arg is `speed multiplier` which multiplies the projectile's current speed with its value.
+    * Second argument is `speed multiplier` which multiplies the projectile's current speed with its value.
 
 #### `Rolling`:
 This is useful for grenades for example. First, you want them to bounce off walls and
-when the motion gets low enough they'll just start rolling on the ground. When the motion of the projectile decreases to near `0`, it is automatically sticked to the current block below.
+when the motion gets low enough they'll just start rolling on the ground. When the motion of the projectile decreases to near `0`, it is automatically stuck to the current block below.
 
 * `Required_Motion_To_Start_Rolling`: \<Double\>
     * Defines the required motion to start rolling.
@@ -280,7 +280,7 @@ Defaults to `1`. Setting value to `-1` means infinite.
     * `True` = only blocks listed in `List` can be passed through.
 * `List`: \<Material list\>
     * [Material](References#materials) list of valid blocks depending on `Whitelist`.
-    * Second arg is `speed multiplier` which multiplies the projectile's current speed with its value.
+    * Second argument is `speed multiplier` which multiplies the projectile's current speed with its value.
 
 #### `Entities`:
 * `Allow_Any`: \<Boolean\>
@@ -296,7 +296,7 @@ Defaults to `1`. Setting value to `-1` means infinite.
     * `True` = only entities listed in `List` can be passed through.
 * `List`: \<EntityType list\>
     * [Entity](References#entities) list of valid entities depending on `Whitelist`.
-    * Second arg is `speed multiplier` which multiplies the projectile's current speed with its value.
+    * The second argument is `speed multiplier` which multiplies the projectile's current speed with its value.
 
 ## Mechanics:
 Casts mechanics to projectile's location. Useful when you want to make beeping for a grenade.  
