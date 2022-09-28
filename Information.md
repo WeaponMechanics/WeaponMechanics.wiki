@@ -43,7 +43,7 @@
 ```
 
 #### `Weapon_Item`:
-Defines the item used as weapon. This is the actual minecraft item that your gun looks like.  
+Defines the item used as the weapon. This is the actual Minecraft item that your gun looks like.  
 This uses the [item serializer](General#item-serializer).
 
 #### `Weapon_Info_Display`:
@@ -79,7 +79,7 @@ You can also use [colors].
 
 #### `Action_Bar`:
 This message is sent to the player in the action bar.
-The action bar is the message box right above hotbar.
+The action bar is the message box right above the hotbar.
 
 * `Message`: \<String\>
   * The message to send.
@@ -170,7 +170,7 @@ See default weapon ``.50 GS`` for dual-wielding example.
   * `true` = only weapons listed in `Weapons` can be used.
 * `Weapons`: \<String list\>
   * List of valid weapons. You should enter the weapon titles of the guns.
-  * This list's behaviour changes based on `whitelist`
+  * This list's behavior changes based on the value of `Whitelist`
 * `Mechanics_On_Deny`: \<Mechanics\>
   * These mechanics will be run when dual wielding is denied.
   * Useful for sending denial messages and denial sounds.
