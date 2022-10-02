@@ -70,6 +70,8 @@ dependencies {
 </details>
 
 ## Cloning Repository
+See the [full video tutorial](https://www.youtube.com/watch?v=2hT9ZuDQ5MA&t=1s) on cloning WeaponMechanics.
+
 After cloning the git repository, you need to download the spigot dependencies. To build a `WeaponMechanics-x.x.x.jar` file, 
 we need each spigot server file from 1.8.8 -> LATEST. Luckily, there is a `.batch` file that will do all the work for you. 
 Navigate to `MechanicsMain > lib > download-spigot-lib.bat`, and run that file.
