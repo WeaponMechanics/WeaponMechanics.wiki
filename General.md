@@ -558,6 +558,7 @@ Sounds:
 * `material`: \<Material\>
   * This defines which material the player's head must be in to hear the sound.
   * This is useful if you want players to hear a different sound if they are underwater, in a cave, etc.
+  * See [my tutorial](https://www.youtube.com/watch?v=wn9BCQQdiOY) on how to add reverb to your sounds. 
   * Options: `ALL`, `AIR`, `FLUID`, `CAVE_AIR`, `VOID_AIR`
   * You can use `/minecraft:fill ~-5 ~-5 ~-5 ~5 ~5 ~5 cave_air` to set cave air
   * If you have [WorldEdit](https://dev.bukkit.org/projects/worldedit), you can use `//replace air cave_air`
