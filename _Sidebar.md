@@ -4,7 +4,7 @@
   * [[Skins]]
   * [[Projectile]]
   * [[Shooting]]
-  * [[Reloading]]
+  * [Reloading & Ammo](Reloading)
   * [[Damage]]
   * [[Explosion]]
   * [[Scoping]]
@@ -13,7 +13,7 @@
 
 # Other
   * [[General]]
-  * [Commands/Permissions](Commands-and-Permissions)
+  * [Commands & Permissions](Commands-and-Permissions)
   * [[Addons]]
   * [[References]]
   * [[Placeholders]]
