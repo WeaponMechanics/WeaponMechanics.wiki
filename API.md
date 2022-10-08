@@ -19,7 +19,8 @@ We may forget to publish the latest version. If we do, you can send us a message
 simply use the latest version provided, which you can find [here](https://github.com/orgs/WeaponMechanics/packages?repo_name=MechanicsMain).
 
 1) Generate personal access token [here](https://github.com/settings/tokens). Token requires at least permission to `read:packages`.
-2) Create file `gradle.properties` in your project root and add following information there:
+2) Create file `gradle.properties` in your project root and add the following information there:
+3) Add your `gradle.properties` to a line in your `.gitignore` file. [Here is an example](https://github.com/WeaponMechanics/MechanicsMain/blob/master/.gitignore#L25).
 ```properties
 user=<your GitHub name>
 pass=<generated personal access token>
@@ -77,14 +78,14 @@ we need each spigot server file from 1.8.8 -> LATEST. Luckily, there is a `.batc
 Navigate to `MechanicsMain > lib > download-spigot-lib.bat`, and run that file.
 
 This batch file just downloads and runs the latest `BuildTools.jar` for each version. This process will take *a long time* (20 minutes minimum), 
-I personally recommend running the batch file then grabbing some lunch. You will only need to run this process once. For new minecraft
+I personally recommend running the batch file and then grabbing some lunch. You will only need to run this process once. For new Minecraft
 versions (1.17.1+) the jar file is downloaded automatically using [paperweight](https://github.com/PaperMC/paperweight-test-plugin).
 After this process is complete, you will find all of the jar files in the `MechanicsMain > lib > nms` folder. 
 
-This part is optional. We don't need to keep the build tools data and craftbukkit jar files, so lets remove them. Run 
+This part is optional. We don't need to keep the build tools data and CraftBukkit jar files, so let us remove them. Run 
 the `remove-craftbukkit-jars.bat` file and `clean-buildtools.bat`. 
 
-Now, you can run the gradle task
+Now, you can run the Gradle task
 `MechanicsMain > Tasks > shadow > shadowJar`. Your compiled jar files will be located in the `BuildMechanicsCore` and `BuildWeaponMechanics` modules. 
 
 ## WeaponMechanicsAPI
@@ -116,7 +117,7 @@ premade system. Either way, look at `BlockDamageData`.
 
 ## Events
 You can find events in the [`me.deecaad.weaponmechanics.weapon.weaponevents`](https://github.com/WeaponMechanics/MechanicsMain/tree/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents) 
-package. All weapon events extend from the base [`WeaponEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponEvent.java) class. For the most up to date information, click on the links for each event... 
+package. All weapon events extend from the base [`WeaponEvent`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/weaponevents/WeaponEvent.java) class. For the most up-to-date information, click on the links for each event... 
 The classes will have comments/method details. 
 
 | Event                                                                                                                                                                                                             | Description                                           | Notes                                                              |
@@ -146,7 +147,7 @@ The classes will have comments/method details.
 
 ## Projectile Script
 When coding WMC, I realized that I needed a system to execute code every tick for each projectile,
-but I wanted to avoid the overhead from bukkit's event system. So now we have the 
+but I wanted to avoid the overhead from Bukkit's event system. So now we have the 
 [`ProjectileScript`](https://github.com/WeaponMechanics/MechanicsMain/blob/master/WeaponMechanics/src/main/java/me/deecaad/weaponmechanics/weapon/projectile/ProjectileScript.java). 
 
 The system is relatively easy to use. In each of your plugins, you will need a class that extends 
@@ -187,7 +188,7 @@ public class ProjectileSplashScript extends ProjectileScript<WeaponProjectile> {
 }
 ```
 
-Now we can attach that script in our manager
+Now we can attach that script to our manager
 ```java
 // Make sure you create an instance of your manager in your main plugin class onEnable,
 // and call 'register()' on it. 
@@ -206,7 +207,7 @@ public class CosmeticsScriptManager extends ProjectileScriptManager {
 }
 ```
 So this will add the script for every projectile that is shot from a weapon. The projectiles will
-then use a Mechanics whenever the projectile enters water. A `ProjectileScript` can override the
+then use Mechanics whenever the projectile enters the water. A `ProjectileScript` can override the
 following methods:
 
 * `void onStart()` - When the projectile starts
@@ -251,7 +252,7 @@ It's important to make sure your `Serializer` serializes an `Explosion` or a sub
 would expect. This applies to all serializers.
 
 #### Creating serializer
-Lets create a serializer that saves a circle with x points into config. Lets say the config looks like this:
+Let us create a serializer that saves a circle with x points into the config. Here is what that might look like:
 
 ```yaml
 Hello_World:
@@ -313,7 +314,7 @@ whenever you read your config. If you want to add your serializer to WeaponMecha
 `QueueSerializerEvent`.
 
 ## Commands
-MechanicsCore comes with a command api that uses [mojang's brigadier](https://github.com/Mojang/brigadier) system. 
+MechanicsCore comes with a command API that uses [mojang's brigadier](https://github.com/Mojang/brigadier) system. 
 This is what allows colorful arguments and type validation (And things like `@e`). At the time of writing, this
 command system only works in 1.13+, but we may add *partial support* for older versions at a later date.
 
@@ -330,7 +331,7 @@ new CommandBuilder("teleport")
         // handle teleportation code... idk google it
     }))
 ```
-I don't have the patience to type a wiki out for this... If you want a more complete command api
+I don't have the patience to type a wiki out for this... If you want a more complete command API
 checkout [CommandAPI](https://commandapi.jorel.dev/), the developer is very active and helpful (Our API is a simpler
 version of his!). Ping me `@CJCrafter` on discord for help with this.
 
