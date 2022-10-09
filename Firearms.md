@@ -10,8 +10,6 @@
       Mechanics: <MechanicsSerializer>
 ```
 
-test
-
 #### `Type`: \<FirearmType\>
 Defines how weapon's firearm actions will behave. There are 4 different 
 firearm types. These firearm actions can add a layer of depth, especially
