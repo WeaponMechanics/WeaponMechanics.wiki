@@ -355,7 +355,7 @@ If any of these circumstances isn't valid, then the trigger does not occur.
 * `Riding`: \<DENY/REQUIRED\>
   * If the player is riding.
 * `Sprinting`: \<DENY/REQUIRED\>
-  * If the player is DENY/REQUIRED.
+  * If the player is sprinting.
 * `Dual_Wielding`: \<Boolean\>
   * If the player is dual wielding (having item in both hands).
 * `Swimming`: \<DENY/REQUIRED\>
