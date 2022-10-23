@@ -63,6 +63,9 @@ These mechanics are run when reloading is finished.
 See [the wiki for mechanics](General#mechanics).
 
 ## Ammo
+
+Check out the [Ammo Tutorial](https://youtu.be/eJwB0G1a4cE)!
+
 `Ammo` is used to make weapons that require something to be able to reload.
 If `Ammo` isn't used weapons basically have infinite ammo, even though
 they can still need reloading.  
