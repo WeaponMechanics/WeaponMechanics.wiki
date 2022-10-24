@@ -89,32 +89,36 @@ right-click.
 **Developers**: This value is multiplied by 50 during serialization because it is stored as milliseconds.
 
 #### `Fully_Automatic_Shots_Per_Second`: \<Integer\>
-This makes your weapon a fully automatic weapon. It is recommended to use values [1, 20], but you can use larger
-numbers if you want (This will make it look like your gun is firing multiple projectiles at once due to limitations
-in Minecraft). I suggest using one of the following: `1`, `2`, `4`, `5`, `10`, `15`, `20`.
+This makes your weapon a fully automatic weapon. It is recommended to use values `[1, 20]`. Numbers `>20` will
+cause the gun to launch multiple projectiles during the same tick. Since there are only `20` server ticks
+every second, not every fire-rate is perfect. You *shouldn't* be able to hear the `<50` millisecond fluctuations. Either
+way:
 
-| Fire Rate 	| RPM  	|
-|-----------	|------	|
-| 1         	| 60   	|
-| 2         	| 120  	|
-| 3         	| 180  	|
-| 4         	| 240  	|
-| 5         	| 300  	|
-| 6         	| 360  	|
-| 7         	| 420  	|
-| 8         	| 480  	|
-| 9         	| 540  	|
-| 10        	| 600  	|
-| 11        	| 660  	|
-| 12        	| 720  	|
-| 13        	| 780  	|
-| 14        	| 840  	|
-| 15        	| 900  	|
-| 16        	| 960  	|
-| 17        	| 1020 	|
-| 18        	| 1080 	|
-| 19        	| 1140 	|
-| 20        	| 1200 	|
+`Perfect`: No fluctuations of any kind.  
+`Good`: Even distribution of fluctuations.
+
+| Fire Rate 	 | RPM  	 | Rating  |
+|-------------|--------|---------|
+| 1         	 | 60   	 | Perfect |
+| 2         	 | 120  	 | Perfect |
+| 3         	 | 180  	 |         |
+| 4         	 | 240  	 | Perfect |
+| 5         	 | 300  	 | Perfect |
+| 6         	 | 360  	 |         |
+| 7         	 | 420  	 |         |
+| 8         	 | 480  	 |         |
+| 9         	 | 540  	 |         |
+| 10        	 | 600  	 | Perfect |
+| 11        	 | 660  	 |         |
+| 12        	 | 720  	 |         |
+| 13        	 | 780  	 |         |
+| 14        	 | 840  	 |         |
+| 15        	 | 900  	 | Good    |
+| 16        	 | 960  	 | Good    |
+| 17        	 | 1020 	 |         |
+| 18        	 | 1080 	 | Good    |
+| 19        	 | 1140 	 | Good    |
+| 20        	 | 1200 	 | Good    |
 
 #### `Burst`:
 These options make your gun a burst gun. This is useful for firing a few bullets in rapid succession
