@@ -20,10 +20,11 @@
 ## Getting Started
 
 To install the plugin:
-1. Download both `WeaponMechanics-x-x-x.jar` AND `MechanicsCore-x-x-x.jar` from [releases](https://github.com/WeaponMechanics/MechanicsMain/releases/latest).
-2. Add both of those files to the `YourServer > plugins` folder
+1. Download the latest version of `ProtocolLib` [here](https://ci.dmulloy2.net/job/ProtocolLib/lastSuccessfulBuild/artifact/target/ProtocolLib.jar).
+2. Download both `WeaponMechanics-x-x-x.jar` AND `MechanicsCore-x-x-x.jar` from [releases](https://github.com/WeaponMechanics/MechanicsMain/releases/latest).
+3. Add both of those files to the `YourServer > plugins` folder
     1. If your server is online (Pebblehost, for example), you may need to use FileZilla to upload your files.
-3. Start your server.
+4. Start your server.
 
 Now you'll notice a new folder at `YourServer > plugins > WeaponMechanics.` In there, you will
 be able to add/change configurations.
