@@ -422,7 +422,19 @@ Mechanics:
   Commands:
   - <command>
   - console:<command>
+  Particles:
+    Particle_1: <particle>
+    Particle_2: <particle>
+    etc: <particle>
 ```
+#### Quick Links
+* [Message](#Message)
+* [Sounds](#Sounds)
+* [Potion Effects](#Potion_Effects)
+* [Firework](#Firework)
+* [Movement](#Movement)
+* [Commands](#Commands)
+* [Particles](#Particles)
 
 #### `Message`:
 All messages support [[Placeholders]].
@@ -697,3 +709,14 @@ Commands:
   * Makes player run certain command
   * To use a console for running command:
     * Add `console:` before that command.
+
+#### `Particles`:
+```yaml
+Particles:
+  Particle_1: <particle>
+  Particle_2: <particle>
+  etc: <particle>
+```
+
+Requires [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/). Uses
+the [particle serializer](https://github.com/WeaponMechanics/WeaponMechanicsCosmeticsWiki/wiki/Trails#particle-serializer).
