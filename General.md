@@ -3,6 +3,7 @@
 * [Message Color Codes](#Message-Color-Codes)
 * [Color Serializer](#Color-Serializer)
 * [Trigger](#Trigger)
+* [Vector Serializer](#Vector-Serializer)
 * [Mechanics](#Mechanics)
 
 ## Item Serializer
@@ -364,6 +365,28 @@ If any of these circumstances isn't valid, then the trigger does not occur.
   * If the player is not on the ground.
 * `Gliding`: \<DENY/REQUIRED\>
   * If the player is gliding using an elytra.
+
+## Vector Serializer
+Vectors are sets of 3 numbers used to define a direction. Format is usually `<x> <y> <z>`.
+
+We support many different formats:
+* Simple
+  * `LEFT`, `RIGHT`, `UP`, `DOWN`, `FORWARD`, `BACKWARD`
+  * This is relative to the player's head. 
+* Absolute
+  * `<x> <y> <z>`
+  * This is NOT relative to anything, this is an absolute direction.
+* Relative
+  * `~<x> <y> <z>`
+  * This is the advanced version of left/right/up/etc. 
+  * This is relative to the player's head. 
+
+Examples:
+```yaml
+Direction: UP  # 1 block up
+Offset: 0 2 1  # 2 blocks up and 1 block in the positive z direction, regardless of player direction
+Velocity: ~0 2 1  # 2 blocks up and 1 block in front of the player
+```
 
 ## Mechanics
 Mechanics are widely usable in WeaponMechanics. Using these you can play additional
