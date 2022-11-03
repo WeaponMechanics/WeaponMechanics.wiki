@@ -774,10 +774,10 @@ Uses all options from the [Item Serializer](#Item-Serializer), but it adds the f
   * The time, in ticks, before the item is removed.
 * `Offset`:
   * The x y z offset to spawn the item at, relative to the player.
-  * Uses the [Vector Serializer](#Vector-Serialzier).
+  * Uses the [Vector Serializer](#Vector-Serializer).
 * `Velocity`:
   * The velocity the item should have when it spawns.
-  * Uses the [Vector Serializer](#Vector-Serialzier).
+  * Uses the [Vector Serializer](#Vector-Serializer).
 
 Example:
 ```yaml
