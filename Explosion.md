@@ -50,17 +50,14 @@
           Block: <true/false>
       Mechanics: <MechanicsSerializer>
     Block_Damage:
-      Break_Blocks: <true/false>
-      Spawn_Falling_Block_Chance: <Double>
+      Spawn_Falling_Block_Chance: <Chance>
       Drop_Broken_Block_Chance: <Chance>
       Damage_Per_Hit: <Integer>
       Default_Block_Durability: <Integer>
-      Blacklist: <true/false>
+      Default_Mode: <CANCEL/BREAK/CRACK>
       Default_Mask: <Material>
-      Block_List:
-        - <Material*> <Integer> <Material>
-      Shots_To_Break_Blocks:
-        - <Material*> <Integer*> <Material>
+      Blocks:
+        - <Material*> <CANCEL/BREAK/CRACK*> <ShotsToBreakBlock> <Mask>
     Regeneration:
       Ticks_Before_Start: <Integer> 
       Max_Blocks_Per_Update: <Integer> 
@@ -208,45 +205,45 @@ carpet bombing, or gas bombing (Mojang does not comply with the Geneva conventio
 
 #### `Block_Damage`:
 `Block_Damage` allows control over how damage applies to blocks. For example, if you only
-want blocks to crack instead of break, or if you want blocks like stone/concrete/bricks etc to take
+want blocks to crack instead of break, or if you want blocks like stone/concrete/bricks/etc to take
 more damage before breaking.
 
 If you don't want to cause any sort of block damage, simply don't add `Block_Damage` to your weapon.
-This will cause block calculations to be completely skipped, saving some resources.
+This will cause block calculations to be completely skipped.
 
-* `Break_Blocks`: 
-  * True if you want blocks to break.
 * `Spawn_Falling_Block_Chance`:
   * The chance of spawning a falling block of the block that is broken.
-  * Setting this to `0.5` means that roughly half of the broken blocks will be "flung" up.
-  * Note that these falling blocks are completely fake, and will not break your world in any way.
+  * Setting this to `50%` means that half of the broken blocks will be "flung" up.
+  * Note that these falling blocks are completely fake, and will not affect your world in any way.
 * `Drop_Broken_Block_Chance`:
   * The chance of spawning an item from breaking a block. 
   * This probably shouldn't be used with block regeneration (Since the block might regenerate AND drop).
-  * Set this to a number between 0.0 and 1.0.
+  * Set this to a number between 0% and 100% (**make sure to include the %**)
 * `Damage_Per_Hit`: 
   * How much damage to deal to the block. Defaults to 1.
 * `Default_Block_Durability`:
-  * Default durability of each block that isn't defined in `Block_List`. Defaults to 1.
+  * Defines how many hits it takes to break blocks. 
+  * This can be overridden per block in the `Blocks` list.
+* `Default_Mode`:
+  * Defines how blocks should be damaged.
+  * `CANCEL`: Don't apply any damage to blocks.
+  * `CRACK`: Show block cracking animation, but don't break the blocks.
+  * `BREAK`: Show block cracking animation, then break the blocks. 
+  * This can be overridden per block in the `Blocks` list.
 * `Default_Mask`:
-  * Mask the block that replaces the broken block.
-  * Defaults to `AIR`, which just breaks the blocks.
-  * For paintball style guns, you could set this to `RED_CONCRETE`.
-* `Blacklist`:
-  * If true, blocks in `Block_List` cannot be broken (and `Shots_To_Break_Blocks` will be
-  used for block durability since they can't be added to the `Block_List`).
-  * If false, only blocks in `Block_List` can be broken.
+  * Defines the [material](References#materials) used to replace the block.
+  * Default value is `AIR`, which just breaks the blocks.
+  * For paintball-style guns, you could set this to `RED_CONCRETE`.
+  * This can be overridden per block in the `Blocks` list.
 * `Block_List`:
-  * List follows format: `<Material>~<Integer>~<Material>` meaning: `blockToBreak shotsToBreakIt mask`
+  * Format is: `<Material> <CANCEL/CRACK/BREAK> <Integer>~<Material>`
   * See [Materials for your version](References#materials).
   * Examples:
-    * `- DIRT` Destroys dirt with one shot.
-    * `- OBSIDIAN~5` Destroys obsidian with 5 shots.
-    * `- STAINED_GLASS_PANE~1` Destroys all stained-glass panes with 1 shot (`1.12` and lower).
-    * `- STAINED_GLASS_PANE:7~2` Overrides ^, destroys gray stained-glass panes with 2 shots (`1.12` and lower).
-    * `- GRAY_STAINED_GLASS_PANE 1 DIRT` Destroys gray stained-glass panes and replaces it with dirt with 1 shot (`1.13` and higher).
-* `Shots_To_Break_Blocks`:
-  * Same thing as `Block_List`, but is only used if `Blacklist: true`.
+    * `- BEDROCK CANCEL` Stops bedrock from being broken
+    * `- DIRT BREAK` Destroys dirt with one shot.
+    * `- OBSIDIAN CRACK 5` Shows the full crack animation after 5 shots but doesn't break.
+    * `- GRAY_STAINED_GLASS_PANE BREAK 1 DIRT` Destroys gray stained-glass panes and replaces it with dirt with 1 shot (`1.13` and higher).
+    * `- $glass BREAK 2` breaks all glass block types in 2 shots.
 
 #### `Regeneration`:
 This should be used together with `Block_Damage`. If you don't want blocks to regenerate, simply
