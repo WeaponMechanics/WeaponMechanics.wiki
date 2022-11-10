@@ -17,14 +17,14 @@
     Spread:
       Spread_Image:
         Name: <path>
-        Field_Of_View_Width: <degrees> 
-        Field_Of_View_Height: <degrees> 
+        Field_Of_View_Width: <degrees>
+        Field_Of_View_Height: <degrees>
       Base_Spread: <base spread>
-      Modify_Spread_When: <ModifySpreadWhenSerializer> # Scroll down for more information
+      Modify_Spread_When: <ModifySpreadWhenSerializer>  # Scroll down for more information
       Changing_Spread:
         Starting_Amount: <amount>
         Reset_Time: <ticks>
-        Increase_Change_When: <IncreaseChangeWhenSerializer> # Scroll down for more information
+        Increase_Change_When: <IncreaseChangeWhenSerializer>  # Scroll down for more information
         Bounds:
           Reset_After_Reaching_Bound: <true/false>
           Minimum: <minimum spread>
@@ -43,8 +43,9 @@
         List:
           - <horizontal recoil>-<vertical recoil>-<chance to skip>%
           - <etc.>
-      Modify_Recoil_When: <ModifyRecoilWhenSerializer> # Scroll down for more information
+      Modify_Recoil_When: <ModifyRecoilWhenSerializer>  # Scroll down for more information
     Mechanics: <MechanicsSerializer>
+    Custom_Durability: <CustomDurability>  # Scroll down for more information 
 ```
 #### `Trigger`: \<Trigger\>
 This is the trigger used to actually shoot the gun. See [the wiki for trigger](General#trigger).
@@ -52,7 +53,7 @@ This is the trigger used to actually shoot the gun. See [the wiki for trigger](G
 #### `Projectile_Speed`: \<Double\>
 Speed is measured in *blocks per second* (`m/s`). Note that `Projectile_Speed: 20` is very slow,
 since the projectile will only move 1 block for each tick. You probably don't want to use a value
-over 400. 
+over 400.
 
 **Developers**: This value is divided by 20.0 when serialized.
 
@@ -64,7 +65,7 @@ Select fire is a simple implementation to allow choosing between `SINGLE`, `BURS
 
 The first fire mode is always `SINGLE` when the weapon is received unless the `Default` option is used to change it.
 
-The order of changing fire modes is `1. SINGLE`, `2. BURST`, `3. AUTO`. 
+The order of changing fire modes is `1. SINGLE`, `2. BURST`, `3. AUTO`.
 The order can also be just `1. SINGLE`, `2. AUTO` if `BURST` isn't enabled for this weapon.
 
 Selective fire current state can be shown [weapon info display](Information#weapon_info_display),
@@ -72,7 +73,7 @@ and their symbols can be changed in file `WeaponMechanics/config.yml` at the `Pl
 
 * `Trigger`: \<Trigger\>
   * The trigger which changes fire mode to next one
-* `Default`: 
+* `Default`:
   * Determines the first fire mode when weapon is received
   * Options: `SINGLE`, `BURST` and `AUTO`
 * `Mechanics`: \<Mechanics\>
@@ -82,9 +83,9 @@ and their symbols can be changed in file `WeaponMechanics/config.yml` at the `Pl
 If your gun is in standard or burst mode, this is the time in ticks (20 ticks = 1 second) between being able
 to fire your gun.
 
-Note, if you are holding right-click, this may be inaccurate by 1 tick (Due to how Minecraft 
-handles holding right-click). This also means it is faster to spam right-click than to hold 
-right-click. 
+Note, if you are holding right-click, this may be inaccurate by 1 tick (Due to how Minecraft
+handles holding right-click). This also means it is faster to spam right-click than to hold
+right-click.
 
 **Developers**: This value is multiplied by 50 during serialization because it is stored as milliseconds.
 
@@ -132,20 +133,20 @@ while only shooting the gun once.
   * The amount of time, in ticks, between each bullet.
   * For most use cases, this number should be less than 20.
   * 20 ticks = 1 second.
-  
+
 #### `Consume_Item_On_Shoot`: \<true/false\>
 When set to `true`, this will consume one weapon item on shoot.  
-The main purpose of this is to be used with things such as grenades.  
+The main purpose of this is to be used with things such as grenades.
 
 #### `Reset_Fall_Distance`: \<true/false\>
 When set to `true`, this will reset Minecraft's fall distance counter. So if you
 shoot just before you hit the ground, you won't take fall damage. This should only
 be used for "rocket jump" type weapons, since players can use it to completely
-disable fall damage. 
+disable fall damage.
 
 ## Spread:
 Spread is used to define how "random" a bullet's path is. You obviously don't want a bullet to fly perfectly
-straight every time. You can replicate video games by making guns less accurate if the player is moving or jumping, 
+straight every time. You can replicate video games by making guns less accurate if the player is moving or jumping,
 or you could define exact spread shapes by using images.
 
 **REMEMBER**: Spread and accuracy are 2 different concepts and are inversely related. This
@@ -190,14 +191,14 @@ means that if your gun has a *high* spread, it will have a *low* accuracy.
           Maximum: <maximum spread>
 ```
 
-#### `Spread_Image`: 
+#### `Spread_Image`:
 Spread images are `.png` files located in `server > plugins > WeaponMechanics > spread_patterns`. If you
 use this feature, *you cannot use other spread features*.
 
 * `Name`: \<String\>
   * The name of the image
   * You do not need to add `.png` to the end
-* `Field_Of_View_Width`: \<Double\> 
+* `Field_Of_View_Width`: \<Double\>
   * How wide the image should be translated to spread
   * This is a bit confusing, but basically the edge of your image will use this value
   * Try playing around with numbers like `22.5`, `45`, and `90`
@@ -211,7 +212,7 @@ use this feature, *you cannot use other spread features*.
 You can draw your own spread patterns using a program like paint, paint.net or photoshop. To
 make a spread image, use dark blacks to define where bullets will shoot. You can use a
 gradient of greys to change how often a bullet will be shot from a certain pixel. I personally
-recommend you keep images smaller than 64x64 to save on RAM usage, though there should not be 
+recommend you keep images smaller than 64x64 to save on RAM usage, though there should not be
 any impact on CPU usage. Make sure you are not using colours in the image!
 
 Here is a `512 x 512` example of a gear:
@@ -221,32 +222,32 @@ Here is a `512 x 512` example of a gear:
 #### `Base_Spread`: \<Double\>
 This is the randomness applied vertically and horizontally.
 
-#### `Modify_Spread_When`: 
+#### `Modify_Spread_When`:
 This modifies the amount from `Base_Spread`. You can use set amounts or percentages.
 When using set amounts, the number is added to the base spread. For example, if
 `Base_Spread: 5` and `Zooming: -3`, your spread while zooming will be `5 + -3 = 2`.
-When using percentages, the formula is `Spread = BaseSpread * Zooming / 100`. For 
+When using percentages, the formula is `Spread = BaseSpread * Zooming / 100`. For
 example, if `Base_Spread: 10` and `Zooming: 25%`, `10 * 25 / 100 = 2.5`.
 
-* `Zooming`: \<Double\> 
+* `Zooming`: \<Double\>
   * When the shooter is currently scoping/zooming with their weapon.
 * `Sneaking`: \<Double\>
   * When the player is sneaking/crouching (`shift` key).
 * `Standing`: \<Double\>
   * When not doing any of these others.
-* `Walking`: \<Double\> 
+* `Walking`: \<Double\>
   * When the shooter is moving.
-* `Riding`: \<Double\> 
+* `Riding`: \<Double\>
   * When the shooter is riding any entity.
-* `Sprinting`: \<Double\> 
+* `Sprinting`: \<Double\>
   * When the player is sprinting.
-* `Dual_Wielding`: \<Double\> 
+* `Dual_Wielding`: \<Double\>
   * When the player is dual wielding (Has weapon in both hands).
-* `Swimming`: \<Double\> 
+* `Swimming`: \<Double\>
   * When the shooter is in water (Not 1.13+ player swimming, just if they are in water).
-* `In_Midair`: \<Double\> 
+* `In_Midair`: \<Double\>
   * When the shooter is in the air (Not on the ground).
-* `Gliding`: \<Double\> 
+* `Gliding`: \<Double\>
   * When the player is gliding (Using elytra).
 
 Note:
@@ -266,7 +267,7 @@ Modify_Spread_When:
 
 #### `Changing_Spread`:
 This changes the spread after each shot. This is generally used for guns that get less accurate the more
-you fire them. Many online shooters use this (Sometimes very subtly). This is very commonly used in automatic 
+you fire them. Many online shooters use this (Sometimes very subtly). This is very commonly used in automatic
 guns that are being sprayed.
 
 * `Starting_Amount`: \<Double\>
@@ -280,25 +281,25 @@ guns that are being sprayed.
   * Personally, I think you should only use the `Always` option. You can use the others if you want.
   * `Always`: \<Double\>
     * Every shot.
-  * `Zooming`: \<Double\> 
+  * `Zooming`: \<Double\>
     * When the shooter is currently scoping/zooming with their weapon.
   * `Sneaking`: \<Double\>
     * When the player is sneaking/crouching (`shift` key).
   * `Standing`: \<Double\>
     * When not doing any of these others.
-  * `Walking`: \<Double\> 
+  * `Walking`: \<Double\>
     * When the shooter is moving.
-  * `Riding`: \<Double\> 
+  * `Riding`: \<Double\>
     * When the shooter is riding any entity.
-  * `Sprinting`: \<Double\> 
+  * `Sprinting`: \<Double\>
     * When the player sprinting.
-  * `Dual_Wielding`: \<Double\> 
+  * `Dual_Wielding`: \<Double\>
     * When the player is dual wielding (Has weapon in both hands).
-  * `Swimming`: \<Double\> 
+  * `Swimming`: \<Double\>
     * When the shooter is in water (Not 1.13+ player swimming, just if they are in water).
-  * `In_Midair`: \<Double\> 
+  * `In_Midair`: \<Double\>
     * When the shooter is in mid-air (Not on the ground).
-  * `Gliding`: \<Double\> 
+  * `Gliding`: \<Double\>
     * When the player is gliding (Using elytra).
 * `Bounds`:
   * These are the maximum and minimum values for **changing** spread. (CHANGING spread value will always stay within those bounds)
@@ -311,7 +312,7 @@ guns that are being sprayed.
     * The highest changing spread value allowed
 
 Spread is a very important concept for a server. It defines how people use their guns in their
-environment. Some First-Person-Shooters (FPS) don't use spread, and instead, rely on a gun's 
+environment. Some First-Person-Shooters (FPS) don't use spread, and instead, rely on a gun's
 [Recoil](#Recoil). Some FPS will use only spread or a combination of spread and recoil. There
 is no "right" way to do this, but you should make sure that all of your guns are built off of
 the same concept.
@@ -380,7 +381,7 @@ Notes:
   * Whether the recoil pattern should start again after reaching its end.
   * `True` = when `List` has reached its end, the recoil pattern will start again.
   * `False` = when `List` has reached its end, there won't be recoil until push and recovery
-  has finished and the new shot is made.
+    has finished and the new shot is made.
 * `List`: \<String list\>
   * `<horizontal recoil>`: First arg means horizontal recoil and it works like said [above](#horizontal-double-list)
   * `<vertical recoil>`: The second arg means vertical recoil and it also works like said [above](#vertical-double-list)
@@ -390,6 +391,131 @@ Notes:
 #### `Modify_Recoil_When`:
 Same as [Modify_Spread_When](#modify_spread_when), but for recoil.
 
-## Mechanics
+#### Mechanics
+See [the wiki for mechanics](General#mechanics). This can be used to play shooting sounds.
 
-See [the wiki for mechanics](General#mechanics)
+## Custom Durability
+Custom Durability can be used to make guns "wear down" over time. This way,
+users cannot use the same weapon forever (Unless they maintain the weapon's
+condition by repairing it).
+
+```yaml
+    Custom_Durability:
+      Max_Durability: <Integer>
+      Lose_Max_Durability_Per_Repair: <Integer>
+      Min_Max_Durability: <Integer>
+      Durability_Per_Shot: <Integer>
+      Chance_To_Lose: <Chance>
+      Broken_Item: <ItemSerializer>
+      Lose_Durability_Mechanics: <Mechanics>
+      Break_Mechanics: <Mechanics>
+      
+      # OPTIONAL REPAIR MODULES
+      Repair_Items:
+        Repair_Kit_1: 
+          Item: <ItemSerializer>
+          Repair_Amount: <Integer>
+        Repair_Kit_2: 
+          Item: <ItemSerializer>
+          Repair_Amount: <Integer>
+      Repair_Per_Exp: <Integer>
+      Repair_Mechanics: <Mechanics>
+      Deny_Repair_Mechanics: <Mechanics>
+```
+
+<details>
+    <summary>Complete Example (Click)</summary>
+
+```yaml
+    Custom_Durability:
+      Max_Durability: 1000
+      Min_Max_Durability: 0
+      Lose_Max_Durability_Per_Repair: 100
+      Durability_Per_Shot: 1
+      Chance_To_Lose: 100%
+      Broken_Item: 
+        Type: IRON_SHOVEL
+        Name: "<red>Broken AK-47"
+      Break_Mechanics:
+        Sounds:
+          - ENTITY_ITEM_BREAK 1
+      Repair_Mechanics:
+        Sounds:
+          - BLOCK_ANVIL_USE 1
+      Deny_Repair_Mechanics:
+        Sounds:
+          - ENTITY_VILLAGER_NO 1
+        Message:
+          Action_Bar:
+            Message: "<red>Cannot repair item any more"
+            Time: 40
+      Repair_Per_Exp: 1
+      Repair_Items:
+        Item_1:
+          Type: RED_WOOL
+          Repair_Amount: 300
+```
+</details>
+
+#### `Max_Durability`: \<Integer\>
+The maximum durability of the weapon. This is also used as the *starting durability*
+of the gun.
+
+#### `Lose_Max_Durability_Per_Repair`: \<Integer>\
+Every time you use a [repair item](#Repair_Items), the gun loses some
+maximum durability (So it cannot be repaired infinitely). Defaults to `0`.
+
+#### `Min_Max_Durability`: \<Integer\>
+The minimum durability after using `Lose_Max_Durability_Per_Repair`. This default to `0`,
+which causes the weapon to disable repairing completely so the weapon breaks entirely when
+it runs out of durability.
+
+#### `Durability_Per_Shot` \<Integer\>
+How much durability to use every time the weapon is used. Defaults to `1`.
+
+#### `Chance_To_Lose`: \<Chance\>
+The percentage chance to lose durability each shot. Defaults to `100%`.
+
+#### `Broken_Item`: \<ItemSerializer\>
+If you delete this line, when the weapon is broken it is gone forever (Just like
+vanilla Minecraft tools/weapons/armor that break before you repair them). But if
+you define an item here, the weapon will *"turn into"* this broken weapon (and it
+will no longer be able to shoot/reload/scope/anything). This broken weapon can then
+be repaired.
+
+Uses the [ItemSerializer](General#Item-Serializer).
+
+#### `Lose_Durability_Mechanics`: \<Mechanics\>
+The [Mechanics](General#Mechanics) to play when the weapon loses durability.
+
+#### `Break_Mechanics`: \<Mechanics\>
+The [Mechanics](General#Mechanics) to play when the weapon breaks.
+Consider playing the `ENTITY_ITEM_BREAK` sound.
+
+#### `Repair_Items`
+These are items that can be used to repair your weapons. Like when
+you put an `IRON_INGOT` into an anvil to repair your iron tools.
+You can use custom named items to control exactly which items can be
+used for repairs.
+
+Alternatively, you can use [repair kits](https://gist.github.com/CJCrafter/354748cd5b97c043004fb7b0753eb118).
+
+* `Item`: The [Item](General#Item-Serializer) to use for repairing.
+* `Repair_Amount`: How much durability to repair.
+
+#### `Repair_Per_Exp`: \<Integer\>
+Like the [mending enchantment](https://minecraft.fandom.com/wiki/Mending),
+this repairs your durability while HOLDING the weapon AND RECEIVING
+experience (usually from killing mobs, the `/exp` command doesn't work in
+my testing).
+
+#### `Repair_Mechanics`: \<Mechanics\>
+The [Mechanics](General#Mechanics) to play when the weapon is repaired
+from an item. Consider playing the `BLOCK_ANVIL_USE` sound.
+
+#### `Deny_Repair_Mechanics`: \<Mechanics\>
+The [Mechanics](General#Mechanics) to play when the player attempts
+to repair the weapon with an item BUT the item is already fully
+repaired. 
+
+
