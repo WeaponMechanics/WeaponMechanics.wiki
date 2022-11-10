@@ -20,11 +20,11 @@
         Field_Of_View_Width: <degrees> 
         Field_Of_View_Height: <degrees> 
       Base_Spread: <base spread>
-      Modify_Spread_When: <ModifySpreadWhenSerializer> # Scroll down for more information
+      Modify_Spread_When: <ModifySpreadWhenSerializer>  # Scroll down for more information
       Changing_Spread:
         Starting_Amount: <amount>
         Reset_Time: <ticks>
-        Increase_Change_When: <IncreaseChangeWhenSerializer> # Scroll down for more information
+        Increase_Change_When: <IncreaseChangeWhenSerializer>  # Scroll down for more information
         Bounds:
           Reset_After_Reaching_Bound: <true/false>
           Minimum: <minimum spread>
@@ -43,8 +43,9 @@
         List:
           - <horizontal recoil>-<vertical recoil>-<chance to skip>%
           - <etc.>
-      Modify_Recoil_When: <ModifyRecoilWhenSerializer> # Scroll down for more information
+      Modify_Recoil_When: <ModifyRecoilWhenSerializer>  # Scroll down for more information
     Mechanics: <MechanicsSerializer>
+    Custom_Durability: <CustomDurability>  # Scroll down for more information 
 ```
 #### `Trigger`: \<Trigger\>
 This is the trigger used to actually shoot the gun. See [the wiki for trigger](General#trigger).
@@ -390,6 +391,131 @@ Notes:
 #### `Modify_Recoil_When`:
 Same as [Modify_Spread_When](#modify_spread_when), but for recoil.
 
-## Mechanics
+#### Mechanics
+See [the wiki for mechanics](General#mechanics). This can be used to play shooting sounds.
 
-See [the wiki for mechanics](General#mechanics)
+## Custom Durability
+Custom Durability can be used to make guns "wear down" over time. This way, 
+users cannot use the same weapon forever (Unless they maintain the weapon's
+condition by repairing it). 
+
+```yaml
+    Custom_Durability:
+      Max_Durability: <Integer>
+      Lose_Max_Durability_Per_Repair: <Integer>
+      Min_Max_Durability: <Integer>
+      Durability_Per_Shot: <Integer>
+      Chance_To_Lose: <Chance>
+      Broken_Item: <ItemSerializer>
+      Lose_Durability_Mechanics: <Mechanics>
+      Break_Mechanics: <Mechanics>
+      
+      # OPTIONAL REPAIR MODULES
+      Repair_Items:
+        Repair_Kit_1: 
+          Item: <ItemSerializer>
+          Repair_Amount: <Integer>
+        Repair_Kit_2: 
+          Item: <ItemSerializer>
+          Repair_Amount: <Integer>
+      Repair_Per_Exp: <Integer>
+      Repair_Mechanics: <Mechanics>
+      Deny_Repair_Mechanics: <Mechanics>
+```
+
+<details>
+    <summary>Complete Example (Click)</summary>
+
+```yaml
+    Custom_Durability:
+      Max_Durability: 1000
+      Min_Max_Durability: 0
+      Lose_Max_Durability_Per_Repair: 100
+      Durability_Per_Shot: 1
+      Chance_To_Lose: 100%
+      Broken_Item: 
+        Type: IRON_SHOVEL
+        Name: "<red>Broken AK-47"
+      Break_Mechanics:
+        Sounds:
+          - ENTITY_ITEM_BREAK 1
+      Repair_Mechanics:
+        Sounds:
+          - BLOCK_ANVIL_USE 1
+      Deny_Repair_Mechanics:
+        Sounds:
+          - ENTITY_VILLAGER_NO 1
+        Message:
+          Action_Bar:
+            Message: "<red>Cannot repair item any more"
+            Time: 40
+      Repair_Per_Exp: 1
+      Repair_Items:
+        Item_1:
+          Type: RED_WOOL
+          Repair_Amount: 300
+```
+</details>
+
+#### `Max_Durability`: \<Integer\>
+The maximum durability of the weapon. This is also used as the *starting durability*
+of the gun. 
+
+#### `Lose_Max_Durability_Per_Repair`: \<Integer>\
+Every time you use a [repair item](#Repair_Items), the gun loses some
+maximum durability (So it cannot be repaired infinitely). Defaults to `0`.
+
+#### `Min_Max_Durability`: \<Integer\>
+The minimum durability after using `Lose_Max_Durability_Per_Repair`. This default to `0`,
+which causes the weapon to disable repairing completely so the weapon breaks entirely when
+it runs out of durability. 
+
+#### `Durability_Per_Shot` \<Integer\>
+How much durability to use every time the weapon is used. Defaults to `1`.
+
+#### `Chance_To_Lose`: \<Chance\>
+The percentage chance to lose durability each shot. Defaults to `100%`.
+
+#### `Broken_Item`: \<ItemSerializer\>
+If you delete this line, when the weapon is broken it is gone forever (Just like
+vanilla Minecraft tools/weapons/armor that break before you repair them). But if
+you define an item here, the weapon will *"turn into"* this broken weapon (and it
+will no longer be able to shoot/reload/scope/anything). This broken weapon can then
+be repaired. 
+
+Uses the [ItemSerializer](General#Item-Serializer).
+
+#### `Lose_Durability_Mechanics`: \<Mechanics\>
+The [Mechanics](General#Mechanics) to play when the weapon loses durability. 
+
+#### `Break_Mechanics`: \<Mechanics\>
+The [Mechanics](General#Mechanics) to play when the weapon breaks. 
+Consider playing the `ENTITY_ITEM_BREAK` sound. 
+
+#### `Repair_Items`
+These are items that can be used to repair your weapons. Like when
+you put an `IRON_INGOT` into an anvil to repair your iron tools. 
+You can use custom named items to control exactly which items can be
+used for repairs. 
+
+Alternatively, you can use [repair kits](https://gist.github.com/CJCrafter/354748cd5b97c043004fb7b0753eb118).
+
+* `Item`: The [Item](General#Item-Serializer) to use for repairing.
+* `Repair_Amount`: How much durability to repair. 
+
+#### `Repair_Per_Exp`: \<Integer\>
+Like the [mending enchantment](https://minecraft.fandom.com/wiki/Mending), 
+this repairs your durability while HOLDING the weapon AND RECEIVING 
+experience (usually from killing mobs, the `/exp` command doesn't work in 
+my testing).
+
+#### `Repair_Mechanics`: \<Mechanics\>
+The [Mechanics](General#Mechanics) to play when the weapon is repaired
+from an item. Consider playing the `BLOCK_ANVIL_USE` sound. 
+
+#### `Deny_Repair_Mechanics`: \<Mechanics\>
+The [Mechanics](General#Mechanics) to play when the player attempts
+to repair the weapon with an item BUT the item is already fully
+repaired. 
+
+
