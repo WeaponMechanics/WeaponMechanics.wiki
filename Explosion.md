@@ -50,17 +50,14 @@
           Block: <true/false>
       Mechanics: <MechanicsSerializer>
     Block_Damage:
-      Break_Blocks: <true/false>
-      Spawn_Falling_Block_Chance: <Double>
+      Spawn_Falling_Block_Chance: <Chance>
       Drop_Broken_Block_Chance: <Chance>
       Damage_Per_Hit: <Integer>
       Default_Block_Durability: <Integer>
-      Blacklist: <true/false>
+      Default_Mode: <CANCEL/BREAK/CRACK>
       Default_Mask: <Material>
-      Block_List:
-        - <Material*> <Integer> <Material>
-      Shots_To_Break_Blocks:
-        - <Material*> <Integer*> <Material>
+      Blocks:
+        - <Material*> <CANCEL/BREAK/CRACK*> <ShotsToBreakBlock> <Mask>
     Regeneration:
       Ticks_Before_Start: <Integer> 
       Max_Blocks_Per_Update: <Integer> 
@@ -208,45 +205,45 @@ carpet bombing, or gas bombing (Mojang does not comply with the Geneva conventio
 
 #### `Block_Damage`:
 `Block_Damage` allows control over how damage applies to blocks. For example, if you only
-want blocks to crack instead of break, or if you want blocks like stone/concrete/bricks etc to take
+want blocks to crack instead of break, or if you want blocks like stone/concrete/bricks/etc to take
 more damage before breaking.
 
 If you don't want to cause any sort of block damage, simply don't add `Block_Damage` to your weapon.
-This will cause block calculations to be completely skipped, saving some resources.
+This will cause block calculations to be completely skipped.
 
-* `Break_Blocks`: 
-  * True if you want blocks to break.
 * `Spawn_Falling_Block_Chance`:
   * The chance of spawning a falling block of the block that is broken.
-  * Setting this to `0.5` means that roughly half of the broken blocks will be "flung" up.
-  * Note that these falling blocks are completely fake, and will not break your world in any way.
+  * Setting this to `50%` means that half of the broken blocks will be "flung" up.
+  * Note that these falling blocks are completely fake, and will not affect your world in any way.
 * `Drop_Broken_Block_Chance`:
   * The chance of spawning an item from breaking a block. 
   * This probably shouldn't be used with block regeneration (Since the block might regenerate AND drop).
-  * Set this to a number between 0.0 and 1.0.
+  * Set this to a number between 0% and 100% (**make sure to include the %**)
 * `Damage_Per_Hit`: 
   * How much damage to deal to the block. Defaults to 1.
 * `Default_Block_Durability`:
-  * Default durability of each block that isn't defined in `Block_List`. Defaults to 1.
+  * Defines how many hits it takes to break blocks. 
+  * This can be overridden per block in the `Blocks` list.
+* `Default_Mode`:
+  * Defines how blocks should be damaged.
+  * `CANCEL`: Don't apply any damage to blocks.
+  * `CRACK`: Show block cracking animation, but don't break the blocks.
+  * `BREAK`: Show block cracking animation, then break the blocks. 
+  * This can be overridden per block in the `Blocks` list.
 * `Default_Mask`:
-  * Mask the block that replaces the broken block.
-  * Defaults to `AIR`, which just breaks the blocks.
-  * For paintball style guns, you could set this to `RED_CONCRETE`.
-* `Blacklist`:
-  * If true, blocks in `Block_List` cannot be broken (and `Shots_To_Break_Blocks` will be
-  used for block durability since they can't be added to the `Block_List`).
-  * If false, only blocks in `Block_List` can be broken.
+  * Defines the [material](References#materials) used to replace the block.
+  * Default value is `AIR`, which just breaks the blocks.
+  * For paintball-style guns, you could set this to `RED_CONCRETE`.
+  * This can be overridden per block in the `Blocks` list.
 * `Block_List`:
-  * List follows format: `<Material>~<Integer>~<Material>` meaning: `blockToBreak shotsToBreakIt mask`
+  * Format is: `<Material> <CANCEL/CRACK/BREAK> <Integer>~<Material>`
   * See [Materials for your version](References#materials).
   * Examples:
-    * `- DIRT` Destroys dirt with one shot.
-    * `- OBSIDIAN~5` Destroys obsidian with 5 shots.
-    * `- STAINED_GLASS_PANE~1` Destroys all stained-glass panes with 1 shot (`1.12` and lower).
-    * `- STAINED_GLASS_PANE:7~2` Overrides ^, destroys gray stained-glass panes with 2 shots (`1.12` and lower).
-    * `- GRAY_STAINED_GLASS_PANE 1 DIRT` Destroys gray stained-glass panes and replaces it with dirt with 1 shot (`1.13` and higher).
-* `Shots_To_Break_Blocks`:
-  * Same thing as `Block_List`, but is only used if `Blacklist: true`.
+    * `- BEDROCK CANCEL` Stops bedrock from being broken
+    * `- DIRT BREAK` Destroys dirt with one shot.
+    * `- OBSIDIAN CRACK 5` Shows the full crack animation after 5 shots but doesn't break.
+    * `- GRAY_STAINED_GLASS_PANE BREAK 1 DIRT` Destroys gray stained-glass panes and replaces it with dirt with 1 shot (`1.13` and higher).
+    * `- $glass BREAK 2` breaks all glass block types in 2 shots.
 
 #### `Regeneration`:
 This should be used together with `Block_Damage`. If you don't want blocks to regenerate, simply
@@ -267,73 +264,46 @@ can protect your redstone using world guard flags.
 #### `Flashbang`:
 A flashbang is a type of suppressive weapon, commonly used by SWAT teams. [Click here](https://www.youtube.com/watch?v=BAb_LpCbD7M)
 for a video demonstrating what a flashbang is. In video game design, it is common for a flashbang to cause your
-screen to turn white, but in reality they only stun your ears (not your eyes).
+screen to turn white, but in reality, they only stun your ears (not your eyes).
 
 * `Effect_Distance`:
-  * The distance, in blocks, that the flashbang will effect players
+  * The distance, in blocks, that the flashbang will affect players
 * `Mechanics`:
-  * The mechanics to effect all players hit by a flashbang. 
-  * You should probably play an ear ringing sound.
+  * The mechanics affect all players hit by a flashbang. 
+  * You should probably play an ear-ringing sound.
   * See the [wiki for Mechanics](General#mechanics)
 
 ## Examples:
-This explosion breaks all blocks in a 4.5 block radius, **except** diamond blocks, 
-gold blocks, and iron blocks. Every block will break in 1 shot **except** stone, 
-diorite, andesite, and granite. The explosion will detonate right after it hits a block.
+This explosion breaks a few specific blocks (see below) in a 5.5-block radius (using the vanilla explosion
+method). Blocks begin to regenerate after 2 minutes. 
 
-Note: Designed in 1.15, will not work in 1.12 and lower.
+Bedrock, obsidian, and netherite cannot be damaged. Any material that has "glass"
+in the name is broken in 2 shots, except for any material with "glass_pane" in the name, which can
+be broken in 1 shot. Any material with "wood" in the name can be broken in 6 shots, and dirt can be
+broken in 4 shots. All other materials cannot be broken, but they appear to take 12 shots of damage
+and show the crack animation. 10 seconds after a block is broken, it is regenerated.
 ```yaml
   Explosion:
-    Disable_Vanilla_Knockback: true
-    Explosion_Exposure: None
-    Explosion_Shape: Sphere
+    Explosion_Exposure: DEFAULT
+    Explosion_Shape: DEFAULT
     Explosion_Type_Data:
-      Radius: 4.5
-    Detonation:
-      Impact_When:
-        Block: true
-    Block_Damage:
-      Break_Blocks: true
-      Blacklist: true
-      Block_List:
-        - diamond_block
-        - gold_block
-        - iron_block
-      Shots_To_Break_Blocks:
-        - stone~2
-        - diorite~2
-        - andesite~2
-        - granite~2
+      Yield: 5.5
+    Block_Damage: 
+      Spawn_Falling_Block_Chance: 20% 
+      Default_Block_Durability: 12
+      Default_Mode: CRACK
+      Blocks:
+        - bedrock CANCEL
+        - obsidian CANCEL
+        - netherite_block CANCEL
+        - $glass BREAK 2
+        - $glass_pane BREAK 1
+        - $wood BREAK 6
+        - dirt BREAK 4
     Regeneration:
-      Ticks_Before_Start: 200
-      Max_Blocks_Per_Update: 1
-      Ticks_Between_Updates: 3
-```
-
-8 seconds after shooting a gun, 1 bomb from an airstrike will drop from 100 blocks 
-above the projectile. The dropped bomb will look like an iron-bar. Once that bomb hits
-the ground, a creeper sized explosion will hurt all living entities (There won't be any
-damage to the blocks). That explosion will send out 12 bombs that all explode, each of which
-spawn in 12 bombs that explode. This means that 145 explosions will occur total.
-```yaml
-  Explosion:
-    Explosion_Shape: Default
-    Explosion_Exposure: Default
-    Explosion_Type_Data:
-      Yield: 4
-    Detonation:
-      Detonate_After_Ticks: 160 
-      Impact_When:
-        Shoot: true 
-    Cluster_Bomb: 
-      Projectile_Speed: 15.0
-      Number_Of_Bombs: 12 
-      Number_Of_Splits: 2 
-    Airstrike:
-      Dropped_Projectile: <ProjectileSerializer>
-      Minimum_Bombs: 1 
-      Maximum_Bombs: 1
-      Height: 100.0 
+      Ticks_Before_Start: 2400 
+      Max_Blocks_Per_Update: 4
+      Ticks_Between_Updates: 5
 ```
 
 [Vanilla_Explosion]: https://minecraft.gamepedia.com/Explosion

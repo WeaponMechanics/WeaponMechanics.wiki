@@ -14,7 +14,7 @@
         Trigger: <TriggerSerializer>
         Mechanics: <MechanicsSerializer>
       Ammo_Types: <path to another Ammo Types key>
-        1_Ammo_Type:
+        Unique_Ammo_Type:
           Symbol: <symbol>
           Item_Ammo:
             Bullet_Item: <ItemSerializer>
@@ -92,7 +92,7 @@ Defines the ammo types that can be used with this weapon.
 
 ```yaml
       Ammo_Types: <path to another Ammo Types key>
-        1_Ammo_Type:
+        Unique_Ammo_Type:
           Symbol: <symbol>
           Item_Ammo:
             Bullet_Item: <ItemSerializer>

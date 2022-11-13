@@ -3,6 +3,7 @@
 * [Message Color Codes](#Message-Color-Codes)
 * [Color Serializer](#Color-Serializer)
 * [Trigger](#Trigger)
+* [Vector Serializer](#Vector-Serializer)
 * [Mechanics](#Mechanics)
 
 ## Item Serializer
@@ -365,6 +366,31 @@ If any of these circumstances isn't valid, then the trigger does not occur.
 * `Gliding`: \<DENY/REQUIRED\>
   * If the player is gliding using an elytra.
 
+## Vector Serializer
+Vectors are sets of 3 numbers used to define a direction. Format is usually `<x> <y> <z>`.
+
+We support many different formats:
+* Simple
+  * `LEFT`, `RIGHT`, `UP`, `DOWN`, `FORWARD`, `BACKWARD`
+  * This is relative to the player's head. 
+* Absolute
+  * `<x> <y> <z>`
+  * This is NOT relative to anything, this is an absolute direction.
+* Relative
+  * `~<x> <y> <z>`
+  * This is the advanced version of left/right/up/etc. 
+  * This is relative to the player's head. 
+* Random
+  * `r<speed>`
+
+Examples:
+```yaml
+Direction: UP  # 1 block up
+Offset: 0 2 1  # 2 blocks up and 1 block in the positive z direction, regardless of player direction
+Velocity: ~0 2 1  # 2 blocks up and 1 block in front of the player
+Location: r2  # in a random direction at 2 blocks per second. 
+```
+
 ## Mechanics
 Mechanics are widely usable in WeaponMechanics. Using these you can play additional
 effects during certain events.
@@ -422,10 +448,17 @@ Mechanics:
   Commands:
   - <command>
   - console:<command>
-  Particles:
+  Particles:  # requires WeaponMechanicsCosmetics
     Particle_1: <particle>
     Particle_2: <particle>
     etc: <particle>
+  Items:  # requires WeaponMechanicsCosmetics
+    Item_1: <ItemSerializer>
+      Time: <ticks>
+      Offset: <VectorSerializer>
+      Velocity: <VectorSerializer>
+    Item_2: <ItemSerializer>
+    etc: <ItemSerializer>
 ```
 #### Quick Links
 * [Message](#Message)
@@ -711,6 +744,7 @@ Commands:
     * Add `console:` before that command.
 
 #### `Particles`:
+Spawns particles. Requires [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/).
 ```yaml
 Particles:
   Particle_1: <particle>
@@ -718,5 +752,40 @@ Particles:
   etc: <particle>
 ```
 
-Requires [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/). Uses
-the [particle serializer](https://github.com/WeaponMechanics/WeaponMechanicsCosmeticsWiki/wiki/Trails#particle-serializer).
+Uses the [particle serializer](https://github.com/WeaponMechanics/WeaponMechanicsCosmeticsWiki/wiki/Trails#particle-serializer).
+
+
+#### `Items`
+Spawns fake items that be used as bullet shells. Requires [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/).
+
+```yaml
+Items:
+  Item_1: <ItemSerializer>
+    Time: <ticks>
+    Offset: <VectorSerializer>
+    Velocity: <VectorSerializer>
+  Item_2: <ItemSerializer>
+  etc: <ItemSerializer>
+```
+
+Uses all options from the [Item Serializer](#Item-Serializer), but it adds the following: 
+
+* `Time`: 
+  * The time, in ticks, before the item is removed.
+* `Offset`:
+  * The x y z offset to spawn the item at, relative to the player.
+  * Uses the [Vector Serializer](#Vector-Serializer).
+* `Velocity`:
+  * The velocity the item should have when it spawns.
+  * Uses the [Vector Serializer](#Vector-Serializer).
+
+Example:
+```yaml
+  Shoot:
+    Mechanics:
+      Items:
+        My_Shotgun_Shell:
+          Time: 60  # 3 seconds
+          Offset: ~0.1 0.5 0  # make sure the shell pops out from the gun, not the player's head
+          Velocity: RIGHT  # have the shell eject to the right
+```
