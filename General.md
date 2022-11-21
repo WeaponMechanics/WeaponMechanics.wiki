@@ -43,6 +43,8 @@ Item:
       '1': <ItemSerializer>
       <etc.>
     Output_Amount: <Integer>
+  Tags:
+    - <String> <Integer>
 ```
 
 #### Inline Items
@@ -212,6 +214,10 @@ The following creates a recipe like an emerald sword
           - "&7Testing testing 123"
       '#': STICK
 ```
+
+#### `Tags`:
+These are custom NBT tags given to your item that have **NO EFFECT** on the behavior of the item. This is
+useful for commands, like: `/minecraft:clear @p feather{"PublicBukkitValues":{"custom:<your_tag_here>":<your number here>}}`.
 
 ## Message Color Codes
 You're probably used to legacy color codes, like `&4` and `&6`. While they **can** be used, we highly recommend using
