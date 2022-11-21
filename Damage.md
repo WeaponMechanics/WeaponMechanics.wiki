@@ -3,7 +3,8 @@
     Base_Damage: <amount>
     Base_Explosion_Damage: <amount>
     Fire_Ticks: <ticks>
-    Enable_Owner_Immunity: <Boolean>
+    Enable_Owner_Immunity: <true/false>
+    Ignore_Teams: <true/false>
     Armor_Damage: <Integer>
     Shooter_Mechanics: <MechanicsSerializer>
     Victim_Mechanics: <MechanicsSerializer>
@@ -60,9 +61,13 @@ The amount of time, in ticks, that the victim will be lit on fire.
 
 Note; 20 ticks = 1 second.
 
-#### `Enable_Owner_Immunity`: \<Boolean\>
-Defines whether shooter is immune to this damage. `True` means that
+#### `Enable_Owner_Immunity`: \<true/false\>
+Defines whether shooter is immune to this damage. `true` means that
 shooter is immune to this damage.
+
+#### `Ignore_Teams`: \<true/false\>
+By default, WeaponMechanics checks scoreboard teams (`/team`) to disable
+friendly fire between teammates. Setting `Ignore_Teams: true` allows friendly fire. 
 
 #### `Armor_Damage`: \<Integer\>
 Defines the amount of durability loss on a victim's armor.
