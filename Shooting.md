@@ -457,7 +457,7 @@ condition by repairing it).
       Repair_Per_Exp: 1
       Repair_Items:
         Item_1:
-          Type: RED_WOOL
+          Item: RED_WOOL
           Repair_Amount: 300
 ```
 </details>
