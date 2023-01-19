@@ -1,5 +1,4 @@
-> ### [[Home]]
-> ### [[Mechanics]]
+> ### [[Home]] • [[Mechanics]]
 # Mechanics
   * [ActionBar](ActionBarMechanic)
   * [BossBar](BossBarMechanic)
