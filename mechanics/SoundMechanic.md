@@ -10,7 +10,7 @@ which plays a resource pack sound.
 | `pitch`              | Effects how quickly the sound is played. `0.5` is the lowest pitch, `2.0` is the highest pitch                                                                                           |      1.0      |
 | `noise`              | Adds randomness to the pitch so it is less repetitive, I recommend a value less then 0.2                                                                                                 |      0.0      |
 | `category`           | Defines which [sound settings category](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/SoundCategory.html) is used. This lets players turn down the sound effect in sound settings. |    PLAYERS    |
-| `listeners`          | This is a [Mechanics#Targeters] that defines who can hear the sound. Used to make per-player sound effects. Do not use the `@` symbol, remove it for this.                               |    World()    |
+| `listeners`          | This is a [Mechanics#Targeters] that defines who can hear the sound. Do not use the `@` symbol, remove it for this.                                                                      |    World()    |
 | `listenerConditions` | This is a [Mechanics#Conditions] that defines who can hear the sound. Used to make per-player sound effects. Do not use the `?` symbol, remove it for this.                              |  empty list   |
 
 
@@ -38,7 +38,7 @@ This example plays the enderman hurt sound at the source of the mechanics.
 ## Example 2
 ```yaml
 Mechanics:
-  - Sound(sound=ENTITY_ENDERMAN_HURT, noise=0.1, category=HOSTILE, listeners=Source, listenerConditions=[materialCategory=FLUID]) @Target
+  - Sound(sound=ENTITY_ENDERMAN_HURT, noise=0.1, category=HOSTILE, listeners=Source, listenerConditions=[MaterialCategory(category=FLUID)]) @Target
 ```
 This example plays the enderman hurt sound at the targeted location. The pitch will vary by about 10%
 up and down randomly. Players can mute the sound by turning down the `Hostile` sound setting. The only
@@ -48,7 +48,7 @@ player who can hear the sound is the `Source` of the mechanic, and only if they 
 ```yaml
 Mechanics:
   - Sound(sound=ENTITY_ENDERMAN_HURT, pitch=0.5, listenerConditions=[MaterialCategory(category=FLUID)]) @Target
-  - Sound(sound=ENTITY_ENDERMAN_HURT, pitch=2.0, listenerConditions=[MaterialCategory(catgeory=FLUID, inverted=true)]) @Target
+  - Sound(sound=ENTITY_ENDERMAN_HURT, pitch=2.0, listenerConditions=[MaterialCategory(category=FLUID, inverted=true)]) @Target
 ```
 This example plays the enderman hurt sound at the targeted location. Players who are underwater will
 hear a very low-pitched sound, but players above water will hear a high-pitched sound. 
