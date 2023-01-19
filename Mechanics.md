@@ -1,4 +1,4 @@
-### Quick Links
+## Quick Links
 * [Getting Started](#Getting_Started)
 * [Mechanics](#Mechanics)
 * [Targeters](#Targeters)
@@ -7,18 +7,18 @@
 
 This is Weapon<u>**Mechanics**</u> after all, so no wonder Mechanics gets its own wiki page! You may have noticed that
 the wiki is filled with lines like `Weapon_Get_Mechanics: <Mechanics>`. Whenever you see that **<Mechanics>** 
-tag, that means that it uses this wiki page to explain all of the options. 
+tag, which means it uses this wiki page to explain all options. 
 
-### Getting Started
+## Getting Started
 
 ```yaml
   Weapon_Get_Mechanics:
     - Sound(sound=ENTITY_GENERIC_EXPLOSION) @Source ?Biome(biome=PLAINS)
 ```
 Each line consists of 3 important components:
-1. The <u>*Mechanic*</u> (`Sound(sound=ENTITY_GENERIC_EXPLOSION)`)
-2. The <u>*Targeter*</u> (`@Source`)
-3. The <u>*Conditions*</u> (`?Biome(biome=PLAINS)`)
+1. The <u>*Mechanic*</u> -> `Sound(sound=ENTITY_GENERIC_EXPLOSION)`
+2. The <u>*Targeter*</u> -> `@Source`
+3. The <u>*Conditions*</u> -> `?Biome(biome=PLAINS)`
 
 The <u>*Targeter*</u> is **optional**, and defaults to `@Source`. So this example is equivalent to the example above:
 ```yaml
