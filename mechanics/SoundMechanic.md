@@ -52,3 +52,12 @@ Mechanics:
 ```
 This example plays the enderman hurt sound at the targeted location. Players who are underwater will
 hear a very low-pitched sound, but players above water will hear a high-pitched sound. 
+
+## Example 4
+```yaml
+Mechanics:
+  - Sound(sound=ENTITY_ENDERMAN_HURT, delayBeforePlay=5) @Target
+  - Sound(sound=ENTITY_ENDERMAN_HURT, delayBeforePlay=20, repeatAmount=5, repeatInterval=19) @Target
+```
+This example plays the enderman hurt sound after 5 ticks (1/4 of a second). 15 ticks after that,
+the sound plays again 5 times (1 time every second).
