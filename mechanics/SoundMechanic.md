@@ -1,4 +1,4 @@
-## SoundMechanic
+## Sound Mechanic
 The sound mechanic can be used to play a [sound](References#sounds) at
 a location. Not to be confused with [CustomSound](CustomSoundMechanic),
 which plays a resource pack sound. 
