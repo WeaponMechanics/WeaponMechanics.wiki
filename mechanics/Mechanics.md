@@ -1,5 +1,5 @@
 ## Quick Links
-* [Getting Started](#Getting_Started)
+* [Getting Started](#Getting-Started)
 * [Mechanics](#Mechanics)
 * [Targeters](#Targeters)
 * [Conditions](#Conditions)
@@ -35,18 +35,19 @@ Every Mechanic has these options available to them:
 
 #### List of Mechanics
 
-| Mechanic      | Quick Description                                           | Requires Entity Targeter | Requires Addon                                                         |
-|---------------|-------------------------------------------------------------|:------------------------:|------------------------------------------------------------------------|
-| `ActionBar`   | Sends a colored message to the player's action bar          |    :heavy_check_mark:    |                                                                        |
-| `BossBar`     | Creates a bossbar at the top of the player's screen         |    :heavy_check_mark:    |                                                                        |
-| `CustomSound` | Plays a sound from a resource pack at the targeted location |           :x:            |                                                                        |
-| `Firework`    | Spawns a "fake" firework at the targeted location           |           :x:            |                                                                        |
-| `Leap`        | Pushes the source entity towards the target                 |           :x:            |                                                                        |
-| `Message`     | Sends a colored message in chat                             |    :heavy_check_mark:    |                                                                        |
-| `Particle`    | Spawns a particle at the targeted location                  |           :x:            | [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/) |
-| `Potion`      | Effects the targeted entity with a potion effect            |    :heavy_check_mark:    |                                                                        |
-| `Sound`       | Plays a sound at the targeted location                      |           :x:            |                                                                        |
-| `Title`       | Sends a colored title and subtitle to the player            |    :heavy_check_mark:    |                                                                        |
+| Mechanic                           | Quick Description                                           | Requires Entity Targeter | Requires Addon                                                         |
+|------------------------------------|-------------------------------------------------------------|:------------------------:|------------------------------------------------------------------------|
+| [ActionBar](ActionBarMechanic)     | Sends a colored message to the player's action bar          |    :heavy_check_mark:    |                                                                        |
+| [BossBar](BossBarMechanic)         | Creates a bossbar at the top of the player's screen         |    :heavy_check_mark:    |                                                                        |
+| [Command](CommandMechanic)         | Forces the player (or console) to execute a command         |    :heavy_check_mark:    |                                                                        |
+| [CustomSound](CustomSoundMechanic) | Plays a sound from a resource pack at the targeted location |           :x:            |                                                                        |
+| [Firework](FireworkMechanic)       | Spawns a "fake" firework at the targeted location           |           :x:            |                                                                        |
+| [Leap](LeapMechanic)               | Pushes the source entity towards the target                 |           :x:            |                                                                        |
+| [Message](MessageMechanic)         | Sends a colored message in chat                             |    :heavy_check_mark:    |                                                                        |
+| [Particle](ParticleMechanic)       | Spawns a particle at the targeted location                  |           :x:            | [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/) |
+| [Potion](PotionMechanic)           | Effects the targeted entity with a potion effect            |    :heavy_check_mark:    |                                                                        |
+| [Sound](SoundMechanic)             | Plays a sound at the targeted location                      |           :x:            |                                                                        |
+| [Title](TitleMechanic)             | Sends a colored title and subtitle to the player            |    :heavy_check_mark:    |                                                                        |
 
 
 ## Targeters
@@ -60,11 +61,43 @@ A targeter is not required, and defaults to `@Source`, so these 2 are equivalent
   - Sound(sound=ENTITY_GENERIC_EXPLOSION) 
 ```
 
+Every Mechanic can use the `offset=<vector>` argument. Check out the [vector serializer](General#vector-serializer)
+for more information on how to use vectors. Using the `offset` operation automatically makes that targeter
+become a location targeter, even if it previously was an entity targeter, so `offset` can not be used with
+any mechanic that requires an entity (potions, for example).
 
+| Targeter                 | Quick Description                                  |  Is Entity Target  | Requires Addon |
+|--------------------------|----------------------------------------------------|:------------------:|----------------|
+| [Source](SourceTargeter) | The entity/location where the mechanics originated |  most of the time  |                |
+| [Target](TargetTargeter) | The entity/location where                          |     sometimes      |                |
+| [World](WorldTargeter)   | Every entity the current world, or target world    | :heavy_check_mark: |                |
 
 ## Conditions
 Conditions are used to filter out specific entities from Targeters. Conditions are not required. 
 By default, no conditions are used. Conditions are prefixed with the `?` symbol. You can use as 
-many conditions as you would like on one line. 
+many conditions as you would like on one line.
+
+Conditions are checked for every entity targeted by the targeter. For example, if you use 
+`@World() ?EntityType(entity=PLAYER)`, then only players in this world will be targeted. 
+This can be used to filter out certain entities/locations. Check out the [Sound](SoundMechanic)
+and [CustomSound](CustomSoundMechanic) for examples on how this can be used. 
+
+Every Condition can use the `inverted=<true/false>` argument. When `true`, the condition will be *inverted*, so
+the opposite must be true. For example, `?Biome(biome=PLAINS, inverted=true)` will make sure the mechanic can only
+be executed in biomes OTHER THAN plains. 
+
+| Condition                                     | Quick Description                                               | Requires Addon |
+|-----------------------------------------------|-----------------------------------------------------------------|----------------|
+| [Biome](BiomeCondition)                       | Makes sure the targeted location is in a certain biome          |                |
+| [EntityType](EntityTypeCondition)             | Makes sure the targeted entity is a certain type, like a PLAYER |                |
+| [MaterialCategory](MaterialCategoryCondition) | Makes sure the targeted location is in a certain block type     |                |
+| [Range](RangeCondition)                       | Makes sure the targeted location is within a certain range      |                |
+
 
 ## Examples
+Need more examples? Check out the pages on this wiki's sidebar. Each page has its own set of examples.
+
+```yaml
+Mechanics:
+  - TODO
+```

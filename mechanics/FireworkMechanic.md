@@ -21,13 +21,11 @@ square brackets `[]` and separate each value with a comma `,`. Each firework-eff
 
 Here is a table of each of the firework shapes:
 
-| Shape      | Image                                                                                                                                                                           |
-|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| BALL       | ![BALL](https://static.wikia.nocookie.net/minecraft_gamepedia/images/1/19/Firework_Star_%28Small_Sphere%29.gif/revision/latest/scale-to-width-down/200?cb=20200129202358)       |
-| LARGE_BALL | ![LARGE_BALL](https://static.wikia.nocookie.net/minecraft_gamepedia/images/d/dd/Firework_Star_%28Large_Sphere%29.gif/revision/latest/scale-to-width-down/200?cb=20200129202124) |
-| BURST      | ![BURST](https://static.wikia.nocookie.net/minecraft_gamepedia/images/1/15/Firework_Star_%28Burst%29.gif/revision/latest/scale-to-width-down/200?cb=20210910145239)             |
-| CREEPER    | ![CREEPER](https://static.wikia.nocookie.net/minecraft_gamepedia/images/0/0f/Firework_Star_%28Creeper_Shape%29.gif/revision/latest/scale-to-width-down/200?cb=20200129230228)   |
-| STAR       | ![STAR](https://static.wikia.nocookie.net/minecraft_gamepedia/images/c/ca/Firework_Star_%28Star_Shape%29.gif/revision/latest/scale-to-width-down/200?cb=20200129191920)         |
+| Shape      |                                                                                      Image                                                                                      | Shape   |                                                                                     Image                                                                                     |
+|------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|---------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| BALL       |    ![BALL](https://static.wikia.nocookie.net/minecraft_gamepedia/images/1/19/Firework_Star_%28Small_Sphere%29.gif/revision/latest/scale-to-width-down/200?cb=20200129202358)    | CREEPER | ![CREEPER](https://static.wikia.nocookie.net/minecraft_gamepedia/images/0/0f/Firework_Star_%28Creeper_Shape%29.gif/revision/latest/scale-to-width-down/200?cb=20200129230228) |
+| LARGE_BALL | ![LARGE_BALL](https://static.wikia.nocookie.net/minecraft_gamepedia/images/d/dd/Firework_Star_%28Large_Sphere%29.gif/revision/latest/scale-to-width-down/200?cb=20200129202124) | STAR    |    ![STAR](https://static.wikia.nocookie.net/minecraft_gamepedia/images/c/ca/Firework_Star_%28Star_Shape%29.gif/revision/latest/scale-to-width-down/200?cb=20200129191920)    |
+| BURST      |       ![BURST](https://static.wikia.nocookie.net/minecraft_gamepedia/images/1/15/Firework_Star_%28Burst%29.gif/revision/latest/scale-to-width-down/200?cb=20210910145239)       |         |                                                                                                                                                                               |
 
 ## Example 1
 ```yaml
