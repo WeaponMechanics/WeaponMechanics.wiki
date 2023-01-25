@@ -66,11 +66,12 @@ for more information on how to use vectors. Using the `offset` operation automat
 become a location targeter, even if it previously was an entity targeter, so `offset` can not be used with
 any mechanic that requires an entity (potions, for example).
 
-| Targeter                 | Quick Description                                  |  Is Entity Target  | Requires Addon |
-|--------------------------|----------------------------------------------------|:------------------:|----------------|
-| [Source](SourceTargeter) | The entity/location where the mechanics originated |  most of the time  |                |
-| [Target](TargetTargeter) | The entity/location where                          |     sometimes      |                |
-| [World](WorldTargeter)   | Every entity the current world, or target world    | :heavy_check_mark: |                |
+| Targeter                               | Quick Description                                  |  Is Entity Target  | Requires Addon |
+|----------------------------------------|----------------------------------------------------|:------------------:|----------------|
+| [ServerPlayers](ServerPlayersTargeter) | Targets every player connected to the server       | :heavy_check_mark: |                |
+| [Source](SourceTargeter)               | The entity/location where the mechanics originated | :heavy_check_mark: |                |
+| [Target](TargetTargeter)               | The entity/location where                          |     sometimes      |                |
+| [World](WorldTargeter)                 | Every entity the current world, or target world    | :heavy_check_mark: |                |
 
 ## Conditions
 Conditions are used to filter out specific entities from Targeters. Conditions are not required. 
@@ -86,12 +87,13 @@ Every Condition can use the `inverted=<true/false>` argument. When `true`, the c
 the opposite must be true. For example, `?Biome(biome=PLAINS, inverted=true)` will make sure the mechanic can only
 be executed in biomes OTHER THAN plains. 
 
-| Condition                                     | Quick Description                                               | Requires Addon |
-|-----------------------------------------------|-----------------------------------------------------------------|----------------|
-| [Biome](BiomeCondition)                       | Makes sure the targeted location is in a certain biome          |                |
-| [EntityType](EntityTypeCondition)             | Makes sure the targeted entity is a certain type, like a PLAYER |                |
-| [MaterialCategory](MaterialCategoryCondition) | Makes sure the targeted location is in a certain block type     |                |
-| [Range](RangeCondition)                       | Makes sure the targeted location is within a certain range      |                |
+| Condition                                     | Quick Description                                               | Requires Addon                                             |
+|-----------------------------------------------|-----------------------------------------------------------------|------------------------------------------------------------|
+| [Biome](BiomeCondition)                       | Makes sure the targeted location is in a certain biome          |                                                            |
+| [CustomBiome](CustomBiomeCondition)           | Makes sure the targeted location is in a certain custom biome   | [BiomeManager](https://www.spigotmc.org/resources/106419/) |
+| [EntityType](EntityTypeCondition)             | Makes sure the targeted entity is a certain type, like a PLAYER |                                                            |
+| [MaterialCategory](MaterialCategoryCondition) | Makes sure the targeted location is in a certain block type     |                                                            |
+| [Range](RangeCondition)                       | Makes sure the targeted location is within a certain range      |                                                            |
 
 
 ## Examples

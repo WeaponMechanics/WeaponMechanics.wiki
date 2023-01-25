@@ -2,6 +2,7 @@
 # Mechanics
   * [ActionBar](ActionBarMechanic)
   * [BossBar](BossBarMechanic)
+  * [Command](CommandMechanic)
   * [CustomSound](CustomSoundMechanic)
   * [Firework](FireworkMechanic)
   * [Leap](LeapMechanic)
@@ -12,12 +13,14 @@
   * [Title](TitleMechanic)
 
 # Targeters
+  * [ServerPlayers](ServerPlayersTargeter)
   * [Source](SourceTargeter)
   * [Target](TargetTargeter)
   * [World](WorldTargeter)
-
+  
 # Conditions
   * [Biome](BiomeCondition)
+  * [CustomBiome](CustomBiomeCondition)
   * [EntityType](EntityTypeCondition)
   * [MaterialCategory](MaterialCategoryCondition)
   * [Range](RangeCondition)
