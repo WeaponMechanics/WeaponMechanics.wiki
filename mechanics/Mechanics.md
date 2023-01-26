@@ -7,7 +7,7 @@
 
 This is Weapon<u>**Mechanics**</u> after all, so no wonder Mechanics gets its own wiki page! You may 
 have noticed that the wiki is filled with lines like `Weapon_Get_Mechanics: <Mechanics>`. The 
-**<Mechanics>** tag means the config key uses all the options on this wiki page.
+**\<Mechanics\>** tag means the config key uses all the options on this wiki page.
 
 ## Getting Started
 Each line in the list consists of 3 important components:
