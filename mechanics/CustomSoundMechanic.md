@@ -19,8 +19,6 @@ For more help with custom sounds, I suggest seeing:
 | `listeners`          | This is a [Mechanics#Targeters] that defines who can hear the sound. Do not use the `@` symbol, remove it for this.                                                                      |    World()    |
 | `listenerConditions` | This is a [Mechanics#Conditions] that defines who can hear the sound. Used to make per-player sound effects. Do not use the `?` symbol, remove it for this.                              |  empty list   |
 
-The `category` option is only available in Minecraft 1.11 and higher. 
-
 Volumes below 1.0 actually change the volume of the sound. Volumes above 1.0
 don't increase the volume, instead the distance travels further and further away.
 For every addition 1 volume, the distance increases by 16 blocks.
@@ -38,7 +36,7 @@ Here is a quick chart of example values:
 ## Example 1
 ```yaml
 Mechanics:
-  - CustomSound(sound=shoot.ak47, volume=6)
+  - CustomSound{sound=shoot.ak47, volume=6}
 ```
 This example plays the shoot.ak47 sound from the resource pack's [sounds.json](https://minecraft.fandom.com/wiki/Sounds.json).
 The sound can be heard at full volume from `6 * 16 = 96` blocks away. 
@@ -46,8 +44,8 @@ The sound can be heard at full volume from `6 * 16 = 96` blocks away.
 ## Example 2
 ```yaml
 Mechanics:
-  - CustomSound(sound=shoot.ak47, volume=6, noise=0.05, listenerConditions=[Range(max=40)])
-  - CustomSound(sound=shoot.ak47far, volume=6, noise=0.05, listenerConditions=[Range(min=40)])
+  - CustomSound{sound=shoot.ak47, volume=6, noise=0.05, listenerConditions=[Range{max=40}]}
+  - CustomSound{sound=shoot.ak47far, volume=6, noise=0.05, listenerConditions=[Range{min=40}]}
 ```
 This example plays the shoot.ak47 sound from the resource pack's [sounds.json](https://minecraft.fandom.com/wiki/Sounds.json).
 The sound can be heard from the range `[0, 40)` blocks. For players further than 40 blocks away,
@@ -57,10 +55,10 @@ can be used to make custom "distance dropoff effects"
 ## Example 3
 ```yaml
 Mechanics:
-  - CustomSound(sound=shoot.ak47, volume=6, noise=0.05, listenerConditions=[MaterialCategory(category=AIR)])
-  - CustomSound(sound=shoot.ak47underwater, volume=6, noise=0.05, listenerConditions=[MaterialCategory(category=FLUID)])
-  - CustomSound(sound=shoot.ak47indoor, volume=6, noise=0.05, listenerConditions=[MaterialCategory(category=CAVE_AIR)])
-  - CustomSound(sound=shoot.ak47narrowhallway, volume=6, noise=0.05, listenerConditions=[MaterialCategory(category=VOID_AIR)])
+  - CustomSound{sound=shoot.ak47, volume=6, noise=0.05, listenerConditions=[MaterialCategory{category=AIR}]}
+  - CustomSound{sound=shoot.ak47underwater, volume=6, noise=0.05, listenerConditions=[MaterialCategory{category=FLUID}]}
+  - CustomSound{sound=shoot.ak47indoor, volume=6, noise=0.05, listenerConditions=[MaterialCategory{category=CAVE_AIR}]}
+  - CustomSound{sound=shoot.ak47narrowhallway, volume=6, noise=0.05, listenerConditions=[MaterialCategory{category=VOID_AIR}]}
 ```
 This example plays different sounds for each listening player depending on where that player is.
 If the player is:

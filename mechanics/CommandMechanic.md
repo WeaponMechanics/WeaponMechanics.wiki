@@ -9,7 +9,7 @@ The command mechanic forces an entity to run a command, or forces console to run
 ## Example 1
 ```yaml
 Mechanics:
-  - Command(command=/feed)
+  - Command{command=/feed}
 ```
 This example forces the source entity to run the `/feed` command (From the EssentialsX plugin).
 If the entity does not have the correct permissions, the command will not be executed. 

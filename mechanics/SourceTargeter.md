@@ -6,6 +6,6 @@ then the source will always be the entity who shot the gun.
 ## Example 1
 ```yaml
 Mechanics:
-  - Message(message=Is your hand bigger then your face\\?) @Source()
+  - Message{message=Is your hand bigger then your face\\?} @Source{}
 ```
 This example sends a message to the source of the mechanics

@@ -15,6 +15,6 @@ the [ActionBar Mechanic](ActionBarMechanic), and the [Title Mechanic](TitleMecha
 ## Example 1
 ```yaml
 Mechanics:
-  - BossBar(title=<yellow>Every good boy deserves fudge) @Target
+  - BossBar{title=<yellow>Every good boy deserves fudge} @Target{}
 ```
 This example sends a red boss bar with yellow text at the top of the target's screen. 

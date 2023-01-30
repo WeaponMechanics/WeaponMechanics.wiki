@@ -30,14 +30,14 @@ Here is a table of each of the firework shapes:
 ## Example 1
 ```yaml
 Mechanics:
-  - Firework(effects=[(color=RED), (color=GREEN), (color=BLUE)])
+  - Firework{effects=[{color=RED}, {color=GREEN}, {color=BLUE}]}
 ```
 This example spawns a firework with red, green, and blue particles. The firework explodes instantly.
 
 ## Example 2
 ```yaml
 Mechanics:
-  - Firework(effects=[(shape=CREEPER, color=GREEN, trail=true, flicker=true)], flightTime=60)
+  - Firework{effects=[{shape=CREEPER, color=GREEN, trail=true, flicker=true}], flightTime=60}
 ```
 This examples spawns a firework that flies for 3 seconds before exploding. The explosion is green,
 and creeper shapes. The particles appear to have a trail, and twinkle as they fade out. 
@@ -45,7 +45,7 @@ and creeper shapes. The particles appear to have a trail, and twinkle as they fa
 ## Example 3
 ```yaml
 Mechanics:
-  - Firework(effects=[(shape=BALL, color=#FF0000), (shape=STAR, color=#FFFF00)])
+  - Firework{effects=[{shape=BALL, color=#FF0000}, {shape=STAR, color=#FFFF00}]}
 ```
 This example spawns a firework with a red ball effect and a yellow star effect. The firework
 explodes instantly. 

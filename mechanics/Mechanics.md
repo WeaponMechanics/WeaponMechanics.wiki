@@ -14,9 +14,9 @@ Each line in the list consists of 3 important components:
 
 | Component                   | Quick Description                        | Example                                 |      Required      |
 |-----------------------------|------------------------------------------|-----------------------------------------|:------------------:|
-| [Mechanic](#Mechanics)      | The action                               | `Sound(sound=ENTITY_GENERIC_EXPLOSION)` | :heavy_check_mark: |
-| [Targeter](#Targeters)      | Who the action is affecting              | `@Source`                               |        :x:         |
-| [Condition(s)](#Conditions) | Who *exactly* should the targeter affect | `?Biome(biome=PLAINS)`                  |        :x:         |
+| [Mechanic](#Mechanics)      | The action                               | `Sound{sound=ENTITY_GENERIC_EXPLOSION}` | :heavy_check_mark: |
+| [Targeter](#Targeters)      | Who the action is affecting              | `@Source{}`                             |        :x:         |
+| [Condition(s)](#Conditions) | Who *exactly* should the targeter affect | `?Biome{biome=PLAINS}`                  |        :x:         |
 
 I understand your confusion, but before you ask for help, please take a look at 
 [the wiki examples](#Examples) and the [default weapons](https://github.com/WeaponMechanics/MechanicsMain/tree/master/WeaponMechanics/src/main/resources/WeaponMechanics/weapons).
@@ -55,10 +55,10 @@ Targeters define *WHO* or *WHERE* gets effects by the Mechanic. Some targeters o
 and some targeters effect many entities. Targeters are prefixed with the `@` symbol. You can only have
 1 targeter on each line (So instead of using multiple targeters, copy)
 
-A targeter is not required, and defaults to `@Source`, so these 2 are equivalent.
+A targeter is not required, and defaults to `@Source{}`, so these 2 are equivalent.
 ```yaml
-  - Sound(sound=ENTITY_GENERIC_EXPLOSION) @Source
-  - Sound(sound=ENTITY_GENERIC_EXPLOSION) 
+  - Sound{sound=ENTITY_GENERIC_EXPLOSION} @Source{}
+  - Sound{sound=ENTITY_GENERIC_EXPLOSION} 
 ```
 
 Every Mechanic can use the `offset=<vector>` argument. Check out the [vector serializer](General#vector-serializer)
@@ -79,12 +79,12 @@ By default, no conditions are used. Conditions are prefixed with the `?` symbol.
 many conditions as you would like on one line.
 
 Conditions are checked for every entity targeted by the targeter. For example, if you use 
-`@World() ?EntityType(entity=PLAYER)`, then only players in this world will be targeted. 
+`@World{} ?EntityType{entity=PLAYER}`, then only players in this world will be targeted. 
 This can be used to filter out certain entities/locations. Check out the [Sound](SoundMechanic)
 and [CustomSound](CustomSoundMechanic) for examples on how this can be used. 
 
 Every Condition can use the `inverted=<true/false>` argument. When `true`, the condition will be *inverted*, so
-the opposite must be true. For example, `?Biome(biome=PLAINS, inverted=true)` will make sure the mechanic can only
+the opposite must be true. For example, `?Biome{biome=PLAINS, inverted=true}` will make sure the mechanic can only
 be executed in biomes OTHER THAN plains. 
 
 | Condition                                     | Quick Description                                               | Requires Addon                                             |

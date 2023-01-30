@@ -31,14 +31,14 @@ Here is a quick chart of example values:
 ## Example 1
 ```yaml
 Mechanics:
-  - Sound(sound=ENTITY_ENDERMAN_HURT)
+  - Sound{sound=ENTITY_ENDERMAN_HURT}
 ```
 This example plays the enderman hurt sound at the source of the mechanics.
 
 ## Example 2
 ```yaml
 Mechanics:
-  - Sound(sound=ENTITY_ENDERMAN_HURT, noise=0.1, category=HOSTILE, listeners=Source, listenerConditions=[MaterialCategory(category=FLUID)]) @Target
+  - Sound{sound=ENTITY_ENDERMAN_HURT, noise=0.1, category=HOSTILE, listeners=Source, listenerConditions=[MaterialCategory{category=FLUID}]} @Target{}
 ```
 This example plays the enderman hurt sound at the targeted location. The pitch will vary by about 10%
 up and down randomly. Players can mute the sound by turning down the `Hostile` sound setting. The only
@@ -47,8 +47,8 @@ player who can hear the sound is the `Source` of the mechanic, and only if they 
 ## Example 3
 ```yaml
 Mechanics:
-  - Sound(sound=ENTITY_ENDERMAN_HURT, pitch=0.5, listenerConditions=[MaterialCategory(category=FLUID)]) @Target
-  - Sound(sound=ENTITY_ENDERMAN_HURT, pitch=2.0, listenerConditions=[MaterialCategory(category=FLUID, inverted=true)]) @Target
+  - Sound{sound=ENTITY_ENDERMAN_HURT, pitch=0.5, listenerConditions=[MaterialCategory{category=FLUID}]} @Target{}
+  - Sound{sound=ENTITY_ENDERMAN_HURT, pitch=2.0, listenerConditions=[MaterialCategory{category=FLUID, inverted=true}]} @Target{}
 ```
 This example plays the enderman hurt sound at the targeted location. Players who are underwater will
 hear a very low-pitched sound, but players above water will hear a high-pitched sound. 
@@ -56,8 +56,8 @@ hear a very low-pitched sound, but players above water will hear a high-pitched 
 ## Example 4
 ```yaml
 Mechanics:
-  - Sound(sound=ENTITY_ENDERMAN_HURT, delayBeforePlay=5) @Target
-  - Sound(sound=ENTITY_ENDERMAN_HURT, delayBeforePlay=20, repeatAmount=5, repeatInterval=19) @Target
+  - Sound{sound=ENTITY_ENDERMAN_HURT, delayBeforePlay=5} @Target{}
+  - Sound{sound=ENTITY_ENDERMAN_HURT, delayBeforePlay=20, repeatAmount=5, repeatInterval=19} @Target{}
 ```
 This example plays the enderman hurt sound after 5 ticks (1/4 of a second). 15 ticks after that,
 the sound plays again 5 times (1 time every second).

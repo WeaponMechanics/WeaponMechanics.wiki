@@ -7,6 +7,6 @@ connected to the server.
 ## Example 1
 ```yaml
 Mechanics:
-  - Message(message=You should buy a rank on my server) @ServerPlayers()
+  - Message{message=You should buy a rank on my server} @ServerPlayers{}
 ```
 This example sends a message to every player on the server

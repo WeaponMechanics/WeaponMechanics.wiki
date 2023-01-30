@@ -11,6 +11,6 @@ the [Title Mechanic](TitleMechanic), and the [BossBar Mechanic](BossBarMechanic)
 ## Example 1
 ```yaml
 Mechanics:
-  - Message(message=<gradient:#5e4fa2:#f79459>Hello There) @World() ?Range(max=50)
+  - Message{message=<gradient:#5e4fa2:#f79459>Hello There} @World{} ?Range{max=50}
 ```
 This example sends a message with a gradient of colors to everyone within 50 blocks. 

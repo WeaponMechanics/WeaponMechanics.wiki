@@ -18,6 +18,6 @@ the [ActionBar Mechanic](ActionBarMechanic), and the [BossBar Mechanic](BossBarM
 ## Example 1
 ```yaml
 Mechanics:
-  - Title(title=<gold>Big Message, subtitle=<gray>Little Message) @Target
+  - Title{title=<gold>Big Message, subtitle=<gray>Little Message} @Target{}
 ```
 This example sends the red action bar message to everyone in the world.

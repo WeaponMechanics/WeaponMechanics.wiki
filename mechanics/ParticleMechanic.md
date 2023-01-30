@@ -23,24 +23,24 @@ option.
 ## Example 1
 ```yaml
 Mechanics:
-  - Particle(particle=FLAME) @World()
+  - Particle{particle=FLAME} @World{}
 ```
 This example spawns 1 flame particle on every player in the current world. 
 
 ## Example 2
 ```yaml
 Mechanics:
-  - Particle(particle=SMOKE, velocity=~0 0 1) @Source(offset=~0 1 0.5)
+  - Particle{particle=SMOKE, velocity=~0 0 1} @Source{offset=~0 1 0.5}
 ```
 This example spawns 1 smoke particle. The particle will be spawned 1 block above and 0.5 blocks in front
 of the source. The smoke particle will be moving forward at 1m/s after it spawns. This can be used to make
-the muzzle flash effect (but you will have to adjust the numbers slightly so it looks like the particle
+the muzzle flash effect (but you will have to adjust the numbers slightly, so it looks like the particle
 is coming out of the gun). 
 
 ## Example 3
 ```yaml
 Mechanics:
-  - Particle(particle=DUST_COLOR_TRANSITION, color=#FF0000, fade=#00FF00, size=0.5, repeatAmount=10, repeatInterval=9) @Target
+  - Particle{particle=DUST_COLOR_TRANSITION, color=#FF0000, fade=#00FF00, size=0.5, repeatAmount=10, repeatInterval=9} @Target
 ```
 This example spawns 1 dust particle that changes color from red to green. The particle will be half of its
 original size. The particle will spawn 10 times in total (1 time every half second).

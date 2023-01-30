@@ -10,6 +10,6 @@ entity type. This can be used to check if an entity is a player.
 ## Example 1
 ```yaml
 Mechanics:
-  - Message(message=Welcome to the server) @World() ?EntityType(entity=PLAYER)
+  - Message{message=Welcome to the server} @World{} ?EntityType{entity=PLAYER}
 ```
 This example sends a message to all players in the current world.
