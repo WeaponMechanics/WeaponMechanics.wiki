@@ -67,8 +67,7 @@ Otherwise, all armor pieces are damaged, and this is most likely only in explosi
 #### `Mechanics`: \<Mechanics\>
 These mechanics are run for the shooter when doing any damage. See [the wiki for mechanics](Mechanics).
 
-`@Source{}`: The shooter of the weapon
-`@Target{}`: The victim who was damaged (always has an entity) 
+`@Source{}`=The shooter of the weapon, `@Target{}`=The victim who was damaged (always has an entity) 
 
 #### `Head`:
 
@@ -76,8 +75,7 @@ These mechanics are run for the shooter when doing any damage. See [the wiki for
   * The bonus damage hitting the head will cause.
 * `Mechanics`: \<Mechanics\>
   * These mechanics are run when damaging the head.
-  * `@Source{}`: The shooter of the weapon
-  * `@Target{}`: The victim who was damaged (always has an entity) 
+  * `@Source{}`=The shooter of the weapon, `@Target{}`=The victim who was damaged (always has an entity) 
   * See [the wiki for mechanics](Mechanics).
 
 #### `Body`:
@@ -86,8 +84,7 @@ These mechanics are run for the shooter when doing any damage. See [the wiki for
   * The bonus damage hitting the body will cause.
 * `Mechanics`: \<Mechanics\>
   * These mechanics are run for when damaging the body.
-  * `@Source{}`: The shooter of the weapon
-  * `@Target{}`: The victim who was damaged (always has an entity) 
+  * `@Source{}`=The shooter of the weapon, `@Target{}`=The victim who was damaged (always has an entity)  
   * See [the wiki for mechanics](Mechanics).
 
 #### `Arms`:
@@ -96,28 +93,25 @@ These mechanics are run for the shooter when doing any damage. See [the wiki for
   * The bonus damage hitting arms will cause.
 * `Mechanics`: \<Mechanics\>
   * These mechanics are run when damaging the arms.
-  * `@Source{}`: The shooter of the weapon
-  * `@Target{}`: The victim who was damaged (always has an entity) 
+  * `@Source{}`=The shooter of the weapon, `@Target{}`=The victim who was damaged (always has an entity) 
   * See [the wiki for mechanics](Mechanics).
 
 #### `Legs`:
 
 * `Bonus_Damage`: \<Double\>
   * The bonus damage hitting legs will cause.
-* `Shooter_Mechanics`: \<Mechanics\>
+* `Mechanics`: \<Mechanics\>
   * These mechanics are run when damaging legs.
-  * `@Source{}`: The shooter of the weapon
-  * `@Target{}`: The victim who was damaged (always has an entity) 
+  * `@Source{}`=The shooter of the weapon, `@Target{}`=The victim who was damaged (always has an entity) 
   * See [the wiki for mechanics](Mechanics).
 
 #### `Feet`:
 
 * `Bonus_Damage`: \<Double\>
   * The bonus damage hitting feet will cause.
-* `Shooter_Mechanics`: \<Mechanics\>
+* `Mechanics`: \<Mechanics\>
   * These mechanics are run when damaging feet.
-  * `@Source{}`: The shooter of the weapon
-  * `@Target{}`: The victim who was damaged (always has an entity) 
+  * `@Source{}`=The shooter of the weapon, `@Target{}`=The victim who was damaged (always has an entity) 
   * See [the wiki for mechanics](General#mechanics).
 
 #### `Backstab`:
@@ -128,8 +122,7 @@ victim being damaged. Backstab applies to projectiles, melee hits, and explosion
   * The bonus damage doing backstab will cause.
 * `Mechanics`: \<Mechanics\>
   * These mechanics are run for when doing backstab.
-  * `@Source{}`: The shooter of the weapon
-  * `@Target{}`: The victim who was damaged (always has an entity) 
+  * `@Source{}`=The shooter of the weapon, `@Target{}`=The victim who was damaged (always has an entity) 
   * See [the wiki for mechanics](General#mechanics).
 
 #### `Critical_Hit`:
@@ -142,16 +135,14 @@ victim being damaged. Backstab applies to projectiles, melee hits, and explosion
   * The bonus damage caused by the critical hit.
 * `Mechanics`: \<Mechanics\>
   * These mechanics are run when a critical hit occurs.
-  * `@Source{}`: The shooter of the weapon
-  * `@Target{}`: The victim who was damaged (always has an entity) 
+  * `@Source{}`=The shooter of the weapon, `@Target{}`=The victim who was damaged (always has an entity) 
   * See [the wiki for mechanics](Mechanics).
 
 #### `Kill`:
 
 * `Mechanics`: \<Mechanics\>
   * These mechanics are run when a shooter's weapon kills a victim.
-  * `@Source{}`: The shooter of the weapon
-  * `@Target{}`: The victim who was killed (always has an entity) 
+  * `@Source{}`=The shooter of the weapon, `@Target{}`=The victim who was killed (always an entity, use `offset=0 0 0` to target the kill location) 
   * See [the wiki for mechanics](Mechanics).
 
 #### `Dropoff`:
