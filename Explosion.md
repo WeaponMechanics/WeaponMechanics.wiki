@@ -30,7 +30,7 @@
           Spawn: <true/false>
           Entity: <true/false>
           Block: <true/false>
-      Mechanics: <MechanicsSerializer>
+      Mechanics: <Mechanics>
     Airstrike:
       Dropped_Projectile: <ProjectileSerializer>
       Minimum_Bombs: <Integer> 
@@ -48,7 +48,7 @@
           Spawn: <true/false>
           Entity: <true/false>
           Block: <true/false>
-      Mechanics: <MechanicsSerializer>
+      Mechanics: <Mechanics>
     Block_Damage:
       Spawn_Falling_Block_Chance: <Chance>
       Drop_Broken_Block_Chance: <Chance>
@@ -64,8 +64,8 @@
       Ticks_Between_Updates: <Integer>
     Flashbang:
       Effect_Distance: <Double>
-      Mechanics: <MechanicsSerializer>
-    Mechanics: <MechanicsSerializer>
+      Mechanics: <Mechanics>
+    Mechanics: <Mechanics>
 ```
 
 #### `Disable_Vanilla_Knockback`: 
@@ -77,18 +77,18 @@ An entity's exposure determines how much damage they take. Let say the maximum d
 If the entity has `58%` exposure, then the entity will take `10 * 0.58 = 5.8` damage. Some explosion exposures
 use more CPU resources than others.
 * `Default`:
-  * Replicates vanilla minecraft explosion behavior.
-  * This is the most resource intensive method.
+  * Replicates vanilla Minecraft explosion behavior.
+  * This is the most resource-intensive method.
   * Influenced by block obstructions and distance to the explosion.
 * `Distance`:
-  * An entity's distance to the origin of the explosion decides "how exposed" they are to the explosion.
+  * An entity's distance to the explosion's origin decides "how exposed" they are to the explosion.
 * `None`:
   * Most lightweight method.
   * Exposure is always `100%`.
   * You should only use this if your server is super laggy due to explosions (Even then, you should not use this!).
 
 #### `Explosion_Shape`:
-Determines the shape of the blocks that are blown up. Certain methods take less resources to calculate than others.
+Determines the shape of the blocks that are blown up.
 * `Sphere`: 
   * Spherical shaped explosion, takes the argument(s): `Radius`.
 * `Cube`: 
@@ -102,16 +102,16 @@ Determines the shape of the blocks that are blown up. Certain methods take less 
 The arguments taken by the shape of the explosion. Note, only arguments used from the explosion's shape will be used.
 For example, `Explosion_Shape: SPHERE` will only use `Radius`.
 * `Yield`:
-  * This is kind of like the radius of the explosion, but it will always be a bit smaller than the radius.
+  * This is like the explosion's radius, but it will always be smaller than the radius.
   * For reference, `tnt = 4`, `creeper = 3`, `charged creeper = 6`.
 * `Radius`:
   * The radius is how far from the center of the explosion blocks will be destroyed.
 * `Angle`:
-  * This one requires basic algebra to understand. Consider the following: `y = mx + b`, 
+  * This one requires algebra to understand. Consider the following: `y = mx^2 + b`, 
   point slope formula. `Angle` is the same as `m`, so `Angle` is the slope of the parabola.
   * For reference, `0.5` is a good value for smaller explosions.
 * `Depth`:
-  * This one requires basic algebra to understand. Consider the following: `y = mx + b`, 
+  * This one requires algebra to understand. Consider the following: `y = mx^2 + b`, 
   point slope formula. `Depth` is the same as `b`, so `Depth` is the y-offset of the parabola.
   * Note: This should be a negative value!
 * `Width`:
@@ -120,8 +120,8 @@ For example, `Explosion_Shape: SPHERE` will only use `Radius`.
   * How tall the explosion is.
 * `Rays`:
   * How many rays are shot out of each block face.
-  * The default value that minecraft uses is 16
-    * The vanilla minecraft value **NEVER** changes, regardless of `yield`. You can change it here for lag reasons, or to allow larger explosions to look better
+  * The default value that Minecraft uses is 16
+    * The vanilla Minecraft value **NEVER** changes, regardless of `yield`. You can change it here for lag reasons or to allow more giant explosions to look better
     * If `Yield` is above ~10, then you should increase this number (To make explosions look better)
     * If `Yield` is below ~5, then you should decrease this number (To help cause less lag)
   * Here is a [wiki](https://minecraft.gamepedia.com/Explosion) explaining how this works
@@ -146,11 +146,11 @@ second timer.
 
 #### `Cluster_Bomb`:
 Cluster bombs are a fun explosion option that, after the initial explosion, spawns more
-bombs that explode. This feature can be used to spread out explosions, and make them feel
+bombs that explode. This feature can spread out explosions and make them feel
 more randomized.
 
   * `Split_Projectile`:
-    * This is the projectile which is spawned from the initial explosion.
+    * This is the projectile that is spawned from the initial explosion.
     * If you delete this line, the projectile defaults to the weapon's projectile.
   * `Projectile_Speed`:
     * The speed to spawn the split projectiles with.
@@ -158,23 +158,27 @@ more randomized.
   * `Number_Of_Bombs`:
     * The number of projectiles to spawn for every explosion. 
   * `Number_Of_Splits`:
-    * The number of times an explosions should split off into more explosions.
+    * The number of times an explosion should split off into more explosions.
     * For most uses, this number can be 1.
-    * This can be looked at like recursion. 
+    * For programmers, this is [recursion]
   * `Detonation:`
     * Same as detonation [above](#detonation), but this is only used for bombs after the first split
+  * `Mechanics`:
+    * See the [Mechanics wiki](Mechanics).
+    * `@Source{}`=The shooter of the weapon, `@Target{}`=The split location (never has an entity)
 
 #### `Airstrike`:
-An air-strike is a dropping of explosives from the sky. This is generally used for flare guns. For
+An air strike is a dropping of explosives from the sky. This is generally used for flare guns. For
 some inspiration, an airstrike could be a nuclear missile, a bunker buster, a volley of missiles, a
 carpet bombing, or gas bombing (Mojang does not comply with the Geneva conventions).
 
   * `Dropped_Projectile`: 
-    * This is the projectile which is dropped from the air.
+    * This is the projectile that is dropped from the air.
     * If you delete this line, the projectile defaults to the weapon's projectile.
     * I strongly recommend using this feature.
-      * This is because you want a flare to look 1 way, and a missile/bomb to look another
-      * You may also want to change how the missile moves compared to the flare
+      * This is because you want a flare to look one way and a missile/bomb to look another.
+      * You may also want to change how the missile moves compared to the flare.
+      * You can [increase the gravity](Projectile#gravity-double) on this projectile to make it fall faster.
     * How to configure a [[Projectile]].
   * `Minimum_Bombs`:
     * The minimum number of bombs that will be dropped.
@@ -183,38 +187,41 @@ carpet bombing, or gas bombing (Mojang does not comply with the Geneva conventio
     * The maximum number of bombs that will be dropped.
     * Make sure `Maximum_Bombs >= Minimum_Bombs`.
   * `Height`:
-    * How high above the shot projectile to drop the bombs.
+    * How many blocks above the projectile to drop the bombs.
   * `Vertical_Randomness`:
     * The randomness, in blocks, to apply to the dropped bomb's starting y position.
     * This is to make the bombs staggered.
   * `Distance_Between_Bombs`:
-    * The minimum amount of horizontal distance between any 2 dropped bombs.
+    * The minimum amount of horizontal distance between any two dropped bombs.
     * Setting this to `0` may give a minor performance increase.
-    * Try to make sure there is enough space (Defined as `Maximum_Distance_From_Center`) to
-    fit the `Maximum_Bombs`. Otherwise, WeaponMechanics will get confused and will use some
-    more cpu power every time it tries to spawn this air-strike.
+    * Try to ensure enough space (Defined as `Maximum_Distance_From_Center`) to
+    fit the `Maximum_Bombs`. Otherwise, WeaponMechanics will get confused and use
+    more CPU power every time it tries to spawn this air strike.
   * `Maximum_Distance_From_Center`:
-    * How far away from the origin of the explosion that can spawn air-strikes.
+    * How far away from the explosion's origin should we spawn air strikes?
   * `Layers`:
-    * How many times to loop the airstrike (Effectively spawning multiple air-strikes).
+    * How many times to loop the airstrike (Effectively spawning multiple air strikes).
     * Defaults to `1`.
   * `Delay_Between_Layers`:
     * This is the delay, in ticks, between each layer defined in `Layers`.
   * `Detonation:`
     * Same as detonation [above](#detonation), but this is only used for the actual airstrike bombs
+  * `Mechanics`:
+    * See the [Mechanics wiki](Mechanics).
+    * `@Source{}`=The shooter of the weapon, `@Target{}`=The flare's location (never has an entity)
 
 #### `Block_Damage`:
 `Block_Damage` allows control over how damage applies to blocks. For example, if you only
 want blocks to crack instead of break, or if you want blocks like stone/concrete/bricks/etc to take
 more damage before breaking.
 
-If you don't want to cause any sort of block damage, simply don't add `Block_Damage` to your weapon.
-This will cause block calculations to be completely skipped.
+If you don't want to cause any sort of block damage, don't add `Block_Damage` to your weapon.
+This will cause block calculations to be skipped entirely.
 
 * `Spawn_Falling_Block_Chance`:
   * The chance of spawning a falling block of the block that is broken.
   * Setting this to `50%` means that half of the broken blocks will be "flung" up.
-  * Note that these falling blocks are completely fake, and will not affect your world in any way.
+  * Note that these falling blocks are completely fake and will not affect your world in any way.
 * `Drop_Broken_Block_Chance`:
   * The chance of spawning an item from breaking a block. 
   * This probably shouldn't be used with block regeneration (Since the block might regenerate AND drop).
@@ -232,7 +239,7 @@ This will cause block calculations to be completely skipped.
   * This can be overridden per block in the `Blocks` list.
 * `Default_Mask`:
   * Defines the [material](References#materials) used to replace the block.
-  * Default value is `AIR`, which just breaks the blocks.
+  * Default value is `AIR`, which breaks the blocks.
   * For paintball-style guns, you could set this to `RED_CONCRETE`.
   * This can be overridden per block in the `Blocks` list.
 * `Block_List`:
@@ -241,18 +248,18 @@ This will cause block calculations to be completely skipped.
   * Examples:
     * `- BEDROCK CANCEL` Stops bedrock from being broken
     * `- DIRT BREAK` Destroys dirt with one shot.
-    * `- OBSIDIAN CRACK 5` Shows the full crack animation after 5 shots but doesn't break.
-    * `- GRAY_STAINED_GLASS_PANE BREAK 1 DIRT` Destroys gray stained-glass panes and replaces it with dirt with 1 shot (`1.13` and higher).
+    * `- OBSIDIAN CRACK 5` Shows the full crack animation after five shots but doesn't break.
+    * `- GRAY_STAINED_GLASS_PANE BREAK 1 DIRT` Destroys gray stained-glass panes and replaces it with dirt with one shot (`1.13` and higher).
     * `- $glass BREAK 2` breaks all glass block types in 2 shots.
 
 #### `Regeneration`:
-This should be used together with `Block_Damage`. If you don't want blocks to regenerate, simply
+This should be used together with `Block_Damage`. If you don't want blocks to regenerate, 
 don't add this. [Look here](https://gist.github.com/CJCrafter/91bf4828ca8401977eeb7e56207fbf26) for examples.
 
 Note: Block regeneration isn't perfect. Redstone (especially redstone loops) can cause redstone to break
-before/during block regeneration. Hopper reliant systems (Like item sorters) will have minor issues as well.
-To my knowledge, everything else works fine and blocks regenerate as you would expect. If this worries you, you
-can protect your redstone using world guard flags.
+before/during block regeneration. Hopper-reliant systems (Like item sorters) will also have minor issues.
+To my knowledge, everything else works fine, and blocks regenerate as you would expect. If this worries you, you
+can protect your Redstone using world guard flags.
 
 * `Ticks_Before_Start`: 
   * The time, in ticks, before blocks will begin to regenerate.
@@ -262,23 +269,29 @@ can protect your redstone using world guard flags.
   * The time, in ticks, between block regenerations.
 
 #### `Flashbang`:
-A flashbang is a type of suppressive weapon, commonly used by SWAT teams. [Click here](https://www.youtube.com/watch?v=BAb_LpCbD7M)
+A flashbang is a suppressive weapon commonly used by SWAT teams. [Click here](https://www.youtube.com/watch?v=BAb_LpCbD7M)
 for a video demonstrating what a flashbang is. In video game design, it is common for a flashbang to cause your
 screen to turn white, but in reality, they only stun your ears (not your eyes).
 
 * `Effect_Distance`:
   * The distance, in blocks, that the flashbang will affect players
 * `Mechanics`:
-  * The mechanics affect all players hit by a flashbang. 
+  * These mechanics affect all players hit by the flashbang. 
   * You should probably play an ear-ringing sound.
-  * See the [wiki for Mechanics](General#mechanics)
+  * `@Source{}`=The shooter of the weapon, `@Target{}`=The victim who was flashed (always has an entity) 
+  * See the [wiki for Mechanics](Mechanics)
+
+#### `Mechanics`:
+These mechanics are played the moment the explosion occurs. See the [wiki for Mechanics](Mechanics).
+
+`@Source{}`=The shooter of the weapon, `@Target{}`=The origin of the explosion (never has an entity) 
 
 ## Examples:
 This explosion breaks a few specific blocks (see below) in a 5.5-block radius (using the vanilla explosion
 method). Blocks begin to regenerate after 2 minutes. 
 
 Bedrock, obsidian, and netherite cannot be damaged. Any material that has "glass"
-in the name is broken in 2 shots, except for any material with "glass_pane" in the name, which can
+in its name is broken in 2 shots, except for any material with "glass_pane" in the name, which can
 be broken in 1 shot. Any material with "wood" in the name can be broken in 6 shots, and dirt can be
 broken in 4 shots. All other materials cannot be broken, but they appear to take 12 shots of damage
 and show the crack animation. 10 seconds after a block is broken, it is regenerated.
