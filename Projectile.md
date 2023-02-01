@@ -136,8 +136,9 @@ This uses the [item serializer](General#item-serializer).
 
 #### `Gravity`: \<Double\>
 This defines vertical acceleration. Positive numbers make the projectile fall down over time, and negative numbers
-make the projectile float up over time. Vanilla Minecraft uses `0.05` here. Earth's gravity is about `0.049`, and the Moon's
-gravity is about `0.008`. Using `0` will make the projectile float in a straight line.
+make the projectile float up over time. The numbers are in `blocks/second^2`. Vanilla Minecraft uses `10` here. 
+Earth's gravity is about `9.8`, and the Moon's gravity is about `1.62`. Using `0` will make the projectile float 
+in a straight line.
 
 #### `Minimum`:
 * `Speed`: \<Double\>
