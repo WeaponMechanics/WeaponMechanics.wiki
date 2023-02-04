@@ -11,7 +11,7 @@ use the [Custom Biome Condition](CustomBiomeCondition).
 ## Example 1
 ```yaml
 Mechanics:
-  - Message{message=Welcome to the server} @World{} ?Biome{biome=PLAINS}
+  - "Message{message=Welcome to the server} @World{} ?Biome{biome=PLAINS}"
 ```
 This example sends a message to everyone in the current world who is also in a plains biome.
 Anyone in any other biome will not see the message. 
@@ -19,7 +19,7 @@ Anyone in any other biome will not see the message.
 ## Example 2
 ```yaml
 Mechanics:
-  - Message{message=CJCrafter is very cool and epic!} @Source{} ?Biome{biome=RIVER, inverted=true}
+  - "Message{message=CJCrafter is very cool and epic!} @Source{} ?Biome{biome=RIVER, inverted=true}"
 ```
 This example sends a message to the source of the mechanics, except when they are in the
 river biome. When the player is in the river biome, they will not see the message.

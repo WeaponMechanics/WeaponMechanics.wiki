@@ -8,10 +8,10 @@
     Shoot_Delay_After_Scope: <ticks>
     Zoom_Off:
       Trigger: <trigger serializer>
-      Mechanics: <MechanicsSerializer>
+      Mechanics: <Mechanics>
     Zoom_Stacking:
       Stacks: <list of zoom stacks>
-      Mechanics: <MechanicsSerializer>
+      Mechanics: <Mechanics>
 ```
 
 #### `Trigger`: \<Trigger\>
@@ -48,7 +48,7 @@ You can also use decimals like `2.6`, `4.8`, etc.
 
 #### `Mechanics`: \<Mechanics\>
 These mechanics are run when entity zooms in.
-See [the wiki for mechanics](General#mechanics)
+See [the wiki for mechanics](Mechanics)
 
 #### `Shoot_Delay_After_Scope`: \<Integer\>
 If this gun zooms in, this is the time in ticks (20 ticks = 1 second) after the entity is able to fire the gun.  
@@ -63,7 +63,7 @@ If this gun zooms in, this is the time in ticks (20 ticks = 1 second) after the 
   * See [the wiki for trigger](General#trigger).
 * `Mechanics`: \<Mechanics\>
   * These mechanics are run when entity zooms out.
-  * See [the wiki for mechanics](General#mechanics).
+  * See [the wiki for mechanics](Mechanics).
 
 #### `Zoom_Stacking`:
 Zoom stacking allows you to create multiple "levels" to zoom to. After the stacking reaches
@@ -75,7 +75,7 @@ prematurely.
   * After initial `Zoom_Amount` this list is used in given order
 * `Mechanics`: \<Mechanics\>
   * These mechanics are run when entity stacks zoom.
-  * See [the wiki for mechanics](General#mechanics).
+  * See [the wiki for mechanics](Mechanics).
 
 In this example there is 2 stacks, and `1.5` is the first zoom amount. Basically the order here is `1.5` -> `3.0` -> `7.0` -> zoom out
 ```yml

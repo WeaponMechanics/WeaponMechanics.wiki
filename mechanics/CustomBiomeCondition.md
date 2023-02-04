@@ -11,7 +11,7 @@ for a vanilla biome, you should use the [Biome Condition](BiomeCondition).
 ## Example 1
 ```yaml
 Mechanics:
-  - Message{message=Welcome to the server} @World{} ?CustomBiome{biome=biomemanager:test}
+  - "Message{message=Welcome to the server} @World{} ?CustomBiome{biome=biomemanager:test}"
 ```
 This example sends a message to everyone in the current world who is also in 
 the `biomemanager:test` biome. Anyone in any other biome will not see the message.
@@ -19,7 +19,7 @@ the `biomemanager:test` biome. Anyone in any other biome will not see the messag
 ## Example 2
 ```yaml
 Mechanics:
-  - Message{message=CJCrafter is very cool and epic!} @Source{} ?CustomBiome{biome=biomemanager:red_grass_hills, inverted=true}
+  - "Message{message=CJCrafter is very cool and epic!} @Source{} ?CustomBiome{biome=biomemanager:red_grass_hills, inverted=true}"
 ```
 This example sends a message to the source of the mechanics, except when they are in the
 `biomemanager:red_grass_hills` biome. When the player is in the red grass hills biome, 

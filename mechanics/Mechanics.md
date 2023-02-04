@@ -70,7 +70,7 @@ any mechanic that requires an entity (potions, for example).
 |----------------------------------------|----------------------------------------------------|:------------------:|----------------|
 | [ServerPlayers](ServerPlayersTargeter) | Targets every player connected to the server       | :heavy_check_mark: |                |
 | [Source](SourceTargeter)               | The entity/location where the mechanics originated | :heavy_check_mark: |                |
-| [Target](TargetTargeter)               | The entity/location where                          |     sometimes      |                |
+| [Target](TargetTargeter)               | The entity/location where                          |      depends       |                |
 | [World](WorldTargeter)                 | Every entity the current world, or target world    | :heavy_check_mark: |                |
 
 ## Conditions

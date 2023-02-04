@@ -51,7 +51,7 @@ projectile.
         Whitelist: <true/false>
         List:
           - <Material>
-          - <Material>-<speed multiplier>
+          - <Material> <speed multiplier>
           - <etc.>
       Entities:
         Allow_Any: <true/false>
@@ -59,7 +59,7 @@ projectile.
         Whitelist: <true/false>
         List:
           - <EntityType>
-          - <EntityType>-<speed multiplier>
+          - <EntityType> <speed multiplier>
           - <etc.>
       Rolling:
         Required_Motion_To_Start_Rolling: <speed>
@@ -69,7 +69,7 @@ projectile.
           Whitelist: <true/false>
           List:
             - <Material>
-            - <Material>-<speed multiplier>
+            - <Material> <speed multiplier>
             - <etc.>
     Through:
       Maximum_Through_Amount: <amount>
@@ -87,9 +87,9 @@ projectile.
         Whitelist: <true/false>
         List:
           - <EntityType>
-          - <EntityType>-<speed multiplier>
+          - <EntityType> <speed multiplier>
           - <etc.>
-    Mechanics: <MechanicsSerializer>
+    Mechanics: <Mechanics>
 ```
 
 #### Projectile: \<path to another Projectile key\>
@@ -301,4 +301,4 @@ Defaults to `1`. Setting value to `-1` means infinite.
 
 ## Mechanics:
 Casts mechanics to projectile's location. Useful when you want to make beeping for a grenade.  
-See [the wiki for mechanics](General#mechanics)
+See [the wiki for mechanics](Mechanics)

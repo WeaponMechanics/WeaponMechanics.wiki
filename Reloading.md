@@ -1,18 +1,18 @@
 ```yaml
   Reload:
-    Trigger: <trigger serializer>
+    Trigger: <TriggerSerializer>
     Magazine_Size: <amount>
     Ammo_Per_Reload: <amount>
     Unload_Ammo_On_Reload: <true/false>
     Reload_Duration: <ticks>
     Shoot_Delay_After_Reload: <ticks>
-    Start_Mechanics: <MechanicsSerializer>
-    Finish_Mechanics: <MechanicsSerializer>
+    Start_Mechanics: <Mechanics>
+    Finish_Mechanics: <Mechanics>
     Ammo:
-      Out_Of_Ammo: <MechanicsSerializer>
+      Out_Of_Ammo: <Mechanics>
       Ammo_Type_Switch:
         Trigger: <TriggerSerializer>
-        Mechanics: <MechanicsSerializer>
+        Mechanics: <Mechanics>
       Ammo_Types: <path to another Ammo Types key>
         Unique_Ammo_Type:
           Symbol: <symbol>
@@ -56,11 +56,11 @@ If this gun starts reload, this is the time in ticks (20 ticks = 1 second) after
 #### `Start_Mechanics`: \<Mechanics\>
 These mechanics are run when reloading starts.
 Delayed sound plays will be cancelled if reloading is cancelled.
-See [the wiki for mechanics](General#mechanics).
+See [the wiki for mechanics](Mechanics).
 
 #### `Finish_Mechanics`: \<Mechanics\>
 These mechanics are run when reloading is finished.
-See [the wiki for mechanics](General#mechanics).
+See [the wiki for mechanics](Mechanics).
 
 ## Ammo
 
@@ -75,7 +75,7 @@ Multiple ammo types may be used at time.
 
 #### `Out_Of_Ammo`: \<Mechanics\>
 These mechanics are run when there is an attempt to reload without ammo.  
-See [the wiki for mechanics](General#mechanics).
+See [the wiki for mechanics](Mechanics).
 
 #### `Ammo_Type_Switch`:
 The ammo type switch allows players to iterate through different ammo types.  
@@ -86,7 +86,7 @@ ammo type switch when the current ammo type runs out of ammo.
 * `Trigger`: \<Trigger\>
   * The trigger which changes ammo type to next one
 * `Mechanics`: \<Mechanics\>
-  * See [the wiki for mechanics](General#mechanics)
+  * See [the wiki for mechanics](Mechanics)
 
 #### `Ammo_Types`: \<AmmoTypes\>
 Defines the ammo types that can be used with this weapon.  

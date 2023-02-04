@@ -10,8 +10,8 @@ which plays a resource pack sound.
 | `pitch`              | Effects how quickly the sound is played. `0.5` is the lowest pitch, `2.0` is the highest pitch                                                                                           |      1.0      |
 | `noise`              | Adds randomness to the pitch so it is less repetitive, I recommend a value less then 0.2                                                                                                 |      0.0      |
 | `category`           | Defines which [sound settings category](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/SoundCategory.html) is used. This lets players turn down the sound effect in sound settings. |    PLAYERS    |
-| `listeners`          | This is a [Mechanics#Targeters] that defines who can hear the sound. Do not use the `@` symbol, remove it for this.                                                                      |    World()    |
-| `listenerConditions` | This is a [Mechanics#Conditions] that defines who can hear the sound. Used to make per-player sound effects. Do not use the `?` symbol, remove it for this.                              |  empty list   |
+| `listeners`          | This is a [Targeter](Mechanics#Targeters) that defines who can hear the sound. Do not use the `@` symbol, remove it for this. [What is this option?](https://youtu.be/pFsVM4fQNHo)       |    World()    |
+| `listenerConditions` | This is a [list of conditions](Mechanics#Conditions) that defines who can hear the sound. Used to make per-player sound effects. Do not use the `?` symbol, remove it for this.          |  empty list   |
 
 
 Volumes below 1.0 actually change the volume of the sound. Volumes above 1.0

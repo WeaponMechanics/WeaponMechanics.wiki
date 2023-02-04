@@ -14,13 +14,13 @@ The potion mechanic applies a potion effect to an entity
 ## Example 1
 ```yaml
 Mechanics:
-  - Potion{potion=POISON} @World{} ?EntityType{entity=PLAYER}
+  - "Potion{potion=POISON} @World{} ?EntityType{entity=PLAYER}"
 ```
 This example gives all players in the current world poison 1 for 5 seconds.
 
 ## Example 2
 ```yaml
 Mechanics:
-  - Potion{potion=STRENGTH, level=2, time=200} @Target{}
+  - "Potion{potion=STRENGTH, level=2, time=200} @Target{}"
 ```
 This examples gives the target entity strength 2 for 10 seconds. 

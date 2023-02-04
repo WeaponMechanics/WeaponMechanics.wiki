@@ -78,7 +78,7 @@ and their symbols can be changed in file `WeaponMechanics/config.yml` at the `Pl
   * Determines the first fire mode when weapon is received
   * Options: `SINGLE`, `BURST` and `AUTO`
 * `Mechanics`: \<Mechanics\>
-  * See [the wiki for mechanics](General#mechanics)
+  * See [the wiki for mechanics](Mechanics)
 
 #### `Delay_Between_Shots`: \<Integer\>
 If your gun is in standard or burst mode, this is the time in ticks (20 ticks = 1 second) between being able
@@ -99,28 +99,28 @@ way:
 `Perfect`: No fluctuations of any kind.  
 `Good`: Even distribution of fluctuations.
 
-| Fire Rate 	 | RPM  	 | Rating  |
-|-------------|--------|---------|
-| 1         	 | 60   	 | Perfect |
-| 2         	 | 120  	 | Perfect |
-| 3         	 | 180  	 |         |
-| 4         	 | 240  	 | Perfect |
-| 5         	 | 300  	 | Perfect |
-| 6         	 | 360  	 |         |
-| 7         	 | 420  	 |         |
-| 8         	 | 480  	 |         |
-| 9         	 | 540  	 |         |
-| 10        	 | 600  	 | Perfect |
-| 11        	 | 660  	 |         |
-| 12        	 | 720  	 |         |
-| 13        	 | 780  	 |         |
-| 14        	 | 840  	 |         |
-| 15        	 | 900  	 | Good    |
-| 16        	 | 960  	 | Good    |
-| 17        	 | 1020 	 |         |
-| 18        	 | 1080 	 | Good    |
-| 19        	 | 1140 	 | Good    |
-| 20        	 | 1200 	 | Good    |
+| Fire Rate     | RPM  	 | Rating  |
+|---------------|--------|:-------:|
+| 1             | 60   	 | Perfect |
+| 2           	 | 120  	 | Perfect |
+| 3         	   | 180  	 |         |
+| 4         	   | 240  	 | Perfect |
+| 5         	   | 300  	 | Perfect |
+| 6         	   | 360  	 |         |
+| 7         	   | 420  	 |         |
+| 8         	   | 480  	 |         |
+| 9         	   | 540  	 |         |
+| 10        	   | 600  	 | Perfect |
+| 11        	   | 660  	 |         |
+| 12        	   | 720  	 |         |
+| 13        	   | 780  	 |         |
+| 14        	   | 840  	 |         |
+| 15        	   | 900  	 |  Good   |
+| 16        	   | 960  	 |  Good   |
+| 17        	   | 1020 	 |         |
+| 18        	   | 1080 	 |  Good   |
+| 19        	   | 1140 	 |  Good   |
+| 20        	   | 1200 	 |  Good   |
 
 #### `Burst`:
 These options make your gun a burst gun. This is useful for firing a few bullets in rapid succession
@@ -303,7 +303,7 @@ guns that are being sprayed.
   * `Swimming`: \<Double\>
     * When the shooter is in water (Not 1.13+ player swimming, just if they are in water).
   * `In_Midair`: \<Double\>
-    * When the shooter is in mid-air (Not on the ground).
+    * When the shooter is in midair (Not on the ground).
   * `Gliding`: \<Double\>
     * When the player is gliding (Using elytra).
 * `Bounds`:
@@ -397,7 +397,7 @@ Notes:
 Same as [Modify_Spread_When](#modify_spread_when), but for recoil.
 
 #### Mechanics
-See [the wiki for mechanics](General#mechanics). This can be used to play shooting sounds.
+See [the wiki for mechanics](Mechanics). This can be used to play shooting sounds.
 
 ## Custom Durability
 Custom Durability can be used to make guns "wear down" over time. This way,
@@ -488,13 +488,13 @@ you define an item here, the weapon will *"turn into"* this broken weapon (and i
 will no longer be able to shoot/reload/scope/anything). This broken weapon can then
 be repaired.
 
-Uses the [ItemSerializer](General#Item-Serializer).
+Uses the [ItemSerializer](General#item-serializer).
 
 #### `Lose_Durability_Mechanics`: \<Mechanics\>
-The [Mechanics](General#Mechanics) to play when the weapon loses durability.
+The [Mechanics](Mechanics) to play when the weapon loses durability.
 
 #### `Break_Mechanics`: \<Mechanics\>
-The [Mechanics](General#Mechanics) to play when the weapon breaks.
+The [Mechanics](Mechanics) to play when the weapon breaks.
 Consider playing the `ENTITY_ITEM_BREAK` sound.
 
 #### `Repair_Items`
@@ -505,7 +505,7 @@ used for repairs.
 
 Alternatively, you can use [repair kits](https://gist.github.com/CJCrafter/354748cd5b97c043004fb7b0753eb118).
 
-* `Item`: The [Item](General#Item-Serializer) to use for repairing.
+* `Item`: The [Item](General#item-serializer) to use for repairing.
 * `Repair_Amount`: How much durability to repair.
 
 #### `Repair_Per_Exp`: \<Integer\>
@@ -515,11 +515,11 @@ experience (usually from killing mobs, the `/exp` command doesn't work in
 my testing).
 
 #### `Repair_Mechanics`: \<Mechanics\>
-The [Mechanics](General#Mechanics) to play when the weapon is repaired
+The [Mechanics](Mechanics) to play when the weapon is repaired
 from an item. Consider playing the `BLOCK_ANVIL_USE` sound.
 
 #### `Deny_Repair_Mechanics`: \<Mechanics\>
-The [Mechanics](General#Mechanics) to play when the player attempts
+The [Mechanics](Mechanics) to play when the player attempts
 to repair the weapon with an item BUT the item is already fully
 repaired. 
 

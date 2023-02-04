@@ -23,16 +23,16 @@
       Weapons:
       - <weapon title>
       - <etc.>
-      Mechanics_On_Deny: <MechanicsSerializer>
+      Mechanics_On_Deny: <Mechanics>
     Weapon_Converter_Check:
       Type: <true/false>
       Name: <true/false>
       Lore: <true/false>
       Enchants: <true/false>
-    Weapon_Get_Mechanics: <MechanicsSerializer>
-    Weapon_Equip_Mechanics: <MechanicsSerializer>
+    Weapon_Get_Mechanics: <Mechanics>
+    Weapon_Equip_Mechanics: <Mechanics>
     Weapon_Equip_Delay: <ticks>
-    Weapon_Holster_Mechanics: <MechanicsSerializer>
+    Weapon_Holster_Mechanics: <Mechanics>
     Cancel:
       Block_Interactions: <true/false>
       Item_Interactions: <true/false>
@@ -160,7 +160,7 @@ See default weapon ``.50 GS`` for dual-wielding example.
       Weapons:
       - <weapon title>
       - <etc.>
-      Mechanics_On_Deny: <MechanicsSerializer>
+      Mechanics_On_Deny: <Mechanics>
 ```
 
 * `Whitelist`: \<Boolean\>
@@ -174,7 +174,7 @@ See default weapon ``.50 GS`` for dual-wielding example.
 * `Mechanics_On_Deny`: \<Mechanics\>
   * These mechanics will be run when dual wielding is denied.
   * Useful for sending denial messages and denial sounds.
-  * See [the wiki for mechanics](General#mechanics).
+  * See [the wiki for mechanics](Mechanics).
 
 #### `Weapon_Converter_Check`:
 In order for a normal item to become a "weapon", the plugin needs to check if the item should become a weapon. This
@@ -193,8 +193,8 @@ especially useful if you want players to get weapons through "vanilla means", li
   * Material Examples: `stone`, `stick`, `emerald`.
 * `Name`: \<Boolean\>
   * Checks if the name of the item is the same.
-  * Note: If your weapon name has a color (e.g. `"&eAK-47"`), then the item must have that color.
-  * Note: These 2 options are **NOT** equal `"&e&eM4A1" ≠ "&eM4A1"`.
+  * Note: If your weapon name has a color (e.g. `"<yellow>AK-47"`), then the item must have that color.
+  * Note: These 2 options are **NOT** equal `"<yellow><yellow>M4A1" ≠ "<yellow>M4A1"`.
 * `Lore`: \<Boolean\>
   * Checks if the lore of the item is the same. 
   * Enable this if you want *COMPLETE CONTROL* over who gets weapons, since normal players cannot give lore to items.
@@ -205,11 +205,11 @@ especially useful if you want players to get weapons through "vanilla means", li
 #### `Weapon_Get_Mechanics`:
 These mechanics are used when a new weapon is given to a player. This is useful for when a player is given a new weapon
 in a game; a bell sound may play to let them know they got a new item.  
-See [the wiki for mechanics](General#mechanics).
+See [the wiki for mechanics](Mechanics).
 
 #### `Weapon_Equip_Mechanics`:
 These mechanics are used when the player equips this weapon. For example, you can use this to play sound for players on weapon equip.  
-See [the wiki for mechanics](General#mechanics).
+See [the wiki for mechanics](Mechanics).
 
 #### `Weapon_Equip_Delay`: \<Integer\>
 If this gun is being equipped, this is the time in ticks (20 ticks = 1 second) after the entity is able to fire the gun.  
@@ -219,7 +219,7 @@ If this gun is being equipped, this is the time in ticks (20 ticks = 1 second) a
 #### `Weapon_Holster_Mechanics`:
 These mechanics are used when the player holsters this weapon. For example, you can use this to play sound for players on weapon holster.  
 If the player is `holstering` and `equipping` at the same time, only `Weapon_Equip_Mechanics` are used.  
-See [the wiki for mechanics](General#mechanics).
+See [the wiki for mechanics](Mechanics).
 
 #### `Cancel`:
 While holding a weapon, you may want to cancel certain events, like dropping your weapon, breaking

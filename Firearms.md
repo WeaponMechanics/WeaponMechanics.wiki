@@ -4,10 +4,10 @@
     Firearm_Action_Frequency: <use every x amount of shots>
     Open:
       Time: <ticks>
-      Mechanics: <MechanicsSerializer>
+      Mechanics: <Mechanics>
     Close:
       Time: <ticks>
-      Mechanics: <MechanicsSerializer>
+      Mechanics: <Mechanics>
 ```
 
 #### `Type`: \<FirearmType\>
@@ -83,7 +83,7 @@ this case, firearm actions wouldn't be triggered.
   * The time, in ticks, it takes to open the weapon.
 * `Mechanics`: \<Mechanics\>
   * Delayed sound plays will be cancelled if firearm actions are cancelled
-  * See [the wiki for mechanics](General#mechanics)
+  * See [the wiki for mechanics](Mechanics)
 
 #### `Close`:
 
@@ -91,4 +91,4 @@ this case, firearm actions wouldn't be triggered.
   * The time, in ticks, it takes to close the weapon.
 * `Mechanics`: \<Mechanics\>
   * Delayed sound plays will be cancelled if firearm actions are cancelled
-  * See [the wiki for mechanics](General#mechanics)
+  * See [the wiki for mechanics](Mechanics)

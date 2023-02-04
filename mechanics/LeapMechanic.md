@@ -13,13 +13,13 @@ targets many locations.
 ## Example 1
 ```yaml
 Mechanics:
-  - Leap{speed=5} @Source{offset=~1 1 0}
+  - "Leap{speed=5} @Source{offset=~1 1 0}"
 ```
 This example will move the source entity upwards and forwards.
 
 ## Example 2
 ```yaml
 Mechanics:
-  - Leap{speed=10} @Target{}
+  - "Leap{speed=10} @Target{}"
 ```
 This examples will move the source entity towards the target at a high rate of speed.

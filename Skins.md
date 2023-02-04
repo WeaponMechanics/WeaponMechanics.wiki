@@ -68,16 +68,12 @@ the WeaponMechanics Resource Pack for examples on how to use Custom Model Data.
 
 #### Customizable Skins
 When you have [WeaponMechanicsCosmetics], then you can use changeable skins. Currently the only way to 
-change skins is using the `/skin` command. You can use all of the different skin options with your custom
+change skins is using the `/skin` command. You can use all the different skin options with your custom
 skin (`No_Ammo`, `Scope_<number>`, `Scope`, `Reload`, `Sprint`, `Default`). At the time of writing, we don't
 have any examples of the skins feature. 
 
 ```yaml
   Skin:
-    Default: [...]
-    Scope: [...]
-    [...]: [...]
-    skinname: # should be all lowercase
     Default:
       Type: <Material>
       Legacy_Data: <Integer>
@@ -88,7 +84,19 @@ have any examples of the skins feature.
       Legacy_Data: <Integer>
       Custom_Model_Data: <Integer>
       Durability: <Integer>
-    [...]: [...]
+    ETC: ...
+    skinname: # should be all lowercase
+      Default:
+        Type: <Material>
+        Legacy_Data: <Integer>
+        Custom_Model_Data: <Integer>
+        Durability: <Integer>
+      Scope:
+        Type: <Material>
+        Legacy_Data: <Integer>
+        Custom_Model_Data: <Integer>
+        Durability: <Integer>
+      ETC: ...
 ```
 
 You can then see the skin in game using `/skin skinname` while holding the gun. Then any time you pick up that
@@ -103,25 +111,32 @@ This feature doesn't work for players in creative mode.
 ```yaml
   Hand:
     Item: <ItemSerializer>
-    Default: [...]
-    Scope: [...]
-    [...]: [...]
+      Default:
+        Type: <Material>
+        Legacy_Data: <Integer>
+        Custom_Model_Data: <Integer>
+        Durability: <Integer>
+      Scope:
+        Type: <Material>
+        Legacy_Data: <Integer>
+        Custom_Model_Data: <Integer>
+        Durability: <Integer>
+      ETC: ...
     skinname: # should be all lowercase
-    Default:
-      Type: <Material>
-      Legacy_Data: <Integer>
-      Custom_Model_Data: <Integer>
-      Durability: <Integer>
-    Scope:
-      Type: <Material>
-      Legacy_Data: <Integer>
-      Custom_Model_Data: <Integer>
-      Durability: <Integer>
-    [...]: [...]
+      Default:
+        Type: <Material>
+        Legacy_Data: <Integer>
+        Custom_Model_Data: <Integer>
+        Durability: <Integer>
+      Scope:
+        Type: <Material>
+        Legacy_Data: <Integer>
+        Custom_Model_Data: <Integer>
+        Durability: <Integer>
+      ETC: ...
 ```
 
-Wiki is a WIP
-
+WIKI IS WIP
 
 [CustomModelData]: https://www.planetminecraft.com/forums/communities/texturing/new-1-14-custom-item-models-tuto-578834/
 [Durability]: https://www.spigotmc.org/wiki/custom-item-models-in-1-9-and-up/

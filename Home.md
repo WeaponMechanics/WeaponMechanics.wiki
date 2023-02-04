@@ -12,7 +12,7 @@
   * [[General]]
   
 ## Other
-  * [Permissions](Commands-and-Permissions)
+  * [[Mechanics]]
   * [Addons](Addons)
   * [Developer API](API)
   * [References](References)
@@ -41,7 +41,7 @@ Sometimes, an error can also be a YAML formatting issue. Make sure to use notepa
   * Correct indentation for each line
   * "All strings are surrounded by quotes"
     * This is especially important when using color codes.
-  * Incorrect spelling. Double check your spelling using the wiki.
+  * Incorrect spelling. Double-check your spelling using the wiki.
 
 If you are unsure if your YAML file is correctly formatted, try using a [YAML Validator](https://jsonformatter.org/yaml-validator). 
   

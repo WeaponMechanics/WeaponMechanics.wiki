@@ -15,13 +15,13 @@ the [Title Mechanic](TitleMechanic), and the [BossBar Mechanic](BossBarMechanic)
 ## Example 1
 ```yaml
 Mechanics:
-  - ActionBar{message=<red>I am a 40 foot tall platypus bear} @World{}
+  - "ActionBar{message=<red>I am a 40 foot tall platypus bear} @World{}"
 ```
 This example sends the red action bar message to everyone in the world. 
 
 ## Example 2
 ```yaml
 Mechanics:
-  - ActionBar{message=<rainbow>You headshot your target for double damage!} @Source{}
+  - "ActionBar{message=<rainbow>You headshot your target for double damage!} @Source{}"
 ```
 This example sends a rainbow message to the source of the mechanics.

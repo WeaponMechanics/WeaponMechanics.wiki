@@ -20,8 +20,8 @@ and a muffled sound while underwater.
 ## Example 1
 ```yaml
 Mechanics:
-  - Sound{sound=ENTITY_ENDERMAN_HURT, pitch=0.5, listenerConditions=[MaterialCategory{category=FLUID}]} @Target{}
-  - Sound{sound=ENTITY_ENDERMAN_HURT, pitch=2.0, listenerConditions=[MaterialCategory{category=FLUID, inverted=true}]} @Target{}
+  - "Sound{sound=ENTITY_ENDERMAN_HURT, pitch=0.5, listenerConditions=[MaterialCategory{category=FLUID}]} @Target{}"
+  - "Sound{sound=ENTITY_ENDERMAN_HURT, pitch=2.0, listenerConditions=[MaterialCategory{category=FLUID, inverted=true}]} @Target{}"
 ```
 This example plays the enderman hurt sound at the targeted location. Players who are underwater will
 hear a very low-pitched sound, but players above water will hear a high-pitched sound. 

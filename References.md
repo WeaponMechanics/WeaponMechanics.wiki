@@ -50,7 +50,7 @@ is a cool [Noteblock "note picker reference"](https://gaming.stackexchange.com/q
 **LATEST**: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html  
 
 ## Particles
-These lists are for all of the different types of particles. You can test these
+These lists are for all the different types of particles. You can test these
 particles using the `/minecraft:particle` command. Please note that the names in
 the command and the names on these lists don't always match up perfectly. When adding
 values into config, it is **crucial** that you use the particles that match with the

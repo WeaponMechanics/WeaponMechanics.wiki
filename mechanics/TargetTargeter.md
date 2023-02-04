@@ -10,6 +10,6 @@ far away from the explosion!)
 ## Example 1
 ```yaml
 Mechanics:
-  - Particle{particle=FLAME} @Target{}
+  - "Particle{particle=FLAME} @Target{}"
 ```
 This example spawns a flame particle at the targeted location. 

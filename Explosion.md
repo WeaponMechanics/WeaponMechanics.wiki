@@ -1,6 +1,6 @@
 ```yaml
   Explosion:
-    Disable_Vanilla_Knockback: <true/False>
+    Knockback_Multiplier: <Double>>
     Explosion_Exposure: <Default/Distance/None>
     Explosion_Shape: <Sphere/Cube/Parabola/Default>
     Explosion_Type_Data:
@@ -68,9 +68,9 @@
     Mechanics: <Mechanics>
 ```
 
-#### `Disable_Vanilla_Knockback`: 
-If this is `true`, entities will not be knocked back. Your knockback is calculated exactly like vanilla
-explosions, and you get thrown further away when your exposure is higher. 
+#### `Knockback_Multiplier`: 
+If this is `0.0`, entities will not be knocked back. Knockback is based on your `Explosion_Exposure` (more
+explosion exposure = more knockback). `1.0` is the default amount of knockback. `2.0` is double knockback.
 
 #### `Explosion_Exposure`:
 An entity's exposure determines how much damage they take. Let say the maximum damage an explosion can do is `10`.
@@ -286,7 +286,7 @@ These mechanics are played the moment the explosion occurs. See the [wiki for Me
 
 `@Source{}`=The shooter of the weapon, `@Target{}`=The origin of the explosion (never has an entity) 
 
-## Examples:
+## Example:
 This explosion breaks a few specific blocks (see below) in a 5.5-block radius (using the vanilla explosion
 method). Blocks begin to regenerate after 2 minutes. 
 

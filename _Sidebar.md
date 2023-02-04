@@ -13,10 +13,9 @@
 
 # Other
   * [[General]]
-  * [Commands & Permissions](Commands-and-Permissions)
+  * [[Mechanics]]
   * [[Addons]]
   * [[References]]
   * [[Placeholders]]
   * [Resource Pack](Resource-Pack)
-  * [Main config.yml](Config)
   * [Developer API](API)

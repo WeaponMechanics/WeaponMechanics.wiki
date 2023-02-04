@@ -5,7 +5,7 @@
     Melee_Range: <maximum melee range>
     Melee_Hit_Delay: <ticks>
     Melee_Miss:
-      Mechanics: <MechanicsSerializer>
+      Mechanics: <Mechanics>
       Melee_Miss_Delay: <ticks>
       Consume_On_Miss: <true/false>
 ```
@@ -31,7 +31,7 @@ This is the time in ticks (20 ticks = 1 second) between being able to hit with m
 
 #### `Melee_Miss`:
 * `Mechanics`: \<Mechanics\>
-  * See [the wiki for mechanics](General#mechanics)
+  * See [the wiki for mechanics](Mechanics)
 * `Melee_Miss_Delay`: \<Integer\>
   * This is the time in ticks (20 ticks = 1 second) between being able to hit with melee after missing hit.
   * **Developers:** This value is multiplied by 50 during serialization because it is stored as milliseconds.
