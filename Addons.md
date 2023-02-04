@@ -1,4 +1,3 @@
-## Contents
 * [WeaponMechanicsCosmetics](#WeaponMechanicsCosmetics)
 * [CrackShot](#CrackShot-and-CrackShotPlus)
 * [Worldguard](#WorldGuard)
@@ -9,7 +8,7 @@
 * [ArmorMechanics](#ArmorMechanics)
 
 ## WeaponMechanicsCosmetics
-[WeaponMechanicsCosmetics] is a premium addon to WeaponMechanics. It adds visual/audio effects that makes your arsenal feel
+[WeaponMechanicsCosmetics] is a premium addon to WeaponMechanics. It adds visual/audio effects that make your arsenal feel
 much more professional. 
 
 
