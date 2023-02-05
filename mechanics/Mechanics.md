@@ -52,11 +52,11 @@ Every Mechanic has these options available to them:
 
 
 ## Targeters
-Targeters define *WHO* or *WHERE* gets effects by the Mechanic. Some targeters only target 1 entity, 
-and some targeters effect many entities. Targeters are prefixed with the `@` symbol. You can only have
-1 targeter on each line (So instead of using multiple targeters, copy)
+Targeters define *WHO* or *WHERE* gets effects by the Mechanic. Some targeters only target one entity, 
+and some targeters affect many entities. Targeters are prefixed with the `@` symbol. You can only have
+One targeter on each line (So instead of using multiple targeters, copy)
 
-A targeter is not required, and defaults to `@Source{}`, so these 2 are equivalent.
+A targeter is not required (it defaults to `@Source{}`), so these two are equivalent.
 ```yaml
   - Sound{sound=ENTITY_GENERIC_EXPLOSION} @Source{}
   - Sound{sound=ENTITY_GENERIC_EXPLOSION} 
@@ -68,7 +68,7 @@ become a location targeter, even if it previously was an entity targeter. This m
 any mechanic that requires an entity (potions, for example).
 
 When a targeter targets an entity, it can also use the `eye=true/false` argument. This is used to
-track the location of the entity's eyes instead of their feet. 
+track the location of the entity's eyes instead of its feet. 
 
 | Targeter                               | Quick Description                                  |  Is Entity Target  | Requires Addon |
 |----------------------------------------|----------------------------------------------------|:------------------:|----------------|
@@ -78,14 +78,14 @@ track the location of the entity's eyes instead of their feet.
 | [World](WorldTargeter)                 | Every entity the current world, or target world    | :heavy_check_mark: |                |
 
 ## Conditions
-Conditions are used to filter out specific entities from Targeters. Conditions are not required. 
+Conditions are used to filter out specific entities from Targeters.
 By default, no conditions are used. Conditions are prefixed with the `?` symbol. You can use as 
 many conditions as you would like on one line.
 
 Conditions are checked for every entity targeted by the targeter. For example, if you use 
 `@World{} ?EntityType{entity=PLAYER}`, then only players in this world will be targeted. 
 This can be used to filter out certain entities/locations. Check out the [Sound](SoundMechanic)
-and [CustomSound](CustomSoundMechanic) for examples on how this can be used. 
+and [CustomSound](CustomSoundMechanic) for examples of how this can be used. 
 
 Every Condition can use the `inverted=<true/false>` argument. When `true`, the condition will be *inverted*, so
 the opposite must be true. For example, `?Biome{biome=PLAINS, inverted=true}` will make sure the mechanic can only
