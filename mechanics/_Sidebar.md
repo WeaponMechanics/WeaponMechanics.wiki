@@ -4,6 +4,7 @@
   * [BossBar](BossBarMechanic)
   * [Command](CommandMechanic)
   * [CustomSound](CustomSoundMechanic)
+  * [FakeItem](FakeItemMechanic)
   * [Firework](FireworkMechanic)
   * [Leap](LeapMechanic)
   * [Message](MessageMechanic)

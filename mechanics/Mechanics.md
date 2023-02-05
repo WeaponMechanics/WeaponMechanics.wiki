@@ -41,6 +41,7 @@ Every Mechanic has these options available to them:
 | [BossBar](BossBarMechanic)         | Creates a bossbar at the top of the player's screen         |    :heavy_check_mark:    |                                                                        |
 | [Command](CommandMechanic)         | Forces the player (or console) to execute a command         |    :heavy_check_mark:    |                                                                        |
 | [CustomSound](CustomSoundMechanic) | Plays a sound from a resource pack at the targeted location |           :x:            |                                                                        |
+| [FakeItem](FakeItemMechanic)       | Spawns a "fake" dropped item at the targeted location       |           :x:            | [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/) |
 | [Firework](FireworkMechanic)       | Spawns a "fake" firework at the targeted location           |           :x:            |                                                                        |
 | [Leap](LeapMechanic)               | Pushes the source entity towards the target                 |           :x:            |                                                                        |
 | [Message](MessageMechanic)         | Sends a colored message in chat                             |    :heavy_check_mark:    |                                                                        |
@@ -61,10 +62,13 @@ A targeter is not required, and defaults to `@Source{}`, so these 2 are equivale
   - Sound{sound=ENTITY_GENERIC_EXPLOSION} 
 ```
 
-Every Mechanic can use the `offset=<vector>` argument. Check out the [vector serializer](General#vector-serializer)
+Every Targeter can use the `offset=<vector>` argument. Check out the [vector serializer](General#vector-serializer)
 for more information on how to use vectors. Using the `offset` operation automatically makes that targeter
-become a location targeter, even if it previously was an entity targeter, so `offset` can not be used with
+become a location targeter, even if it previously was an entity targeter. This means that `offset` can not be used with
 any mechanic that requires an entity (potions, for example).
+
+When a targeter targets an entity, it can also use the `eye=true/false` argument. This is used to
+track the location of the entity's eyes instead of their feet. 
 
 | Targeter                               | Quick Description                                  |  Is Entity Target  | Requires Addon |
 |----------------------------------------|----------------------------------------------------|:------------------:|----------------|
