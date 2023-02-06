@@ -4,18 +4,19 @@ The light level condition checks the [block light level](https://minecraft.fando
 This can be used to check if mobs can spawn in the area. It can also be used
 as a simple "am I inside" check for [indoor sounds](CustomSoundMechanic#Example-3).
 
-| Argument | Description                     | Default Value |
-|----------|---------------------------------|:-------------:|
-| `min`    | The minimum light level         |       0       |
-| `max`    | The maximum maximum light level |      15       |
-| `mode`   | Either `BLOCK` or `SKY`         |     BLOCK     |
+| Argument | Description                      | Default Value |
+|----------|----------------------------------|:-------------:|
+| `min`    | The minimum light level          |       0       |
+| `max`    | The maximum maximum light level  |      15       |
+| `mode`   | Either `BLOCK`, `SKY`, or `BOTH` |     BOTH      |
 
 `BLOCK`, or [block light level](https://minecraft.fandom.com/wiki/Light#Block_light),
-is the light level of sources (torches, glowstone, lava, etc.) AND the skylight level.
-This means that there **can** be light underground.
+is the light level of sources (torches, glowstone, lava, etc.).
 
 `SKY`, or [skylight level](https://minecraft.fandom.com/wiki/Light#Sky_light) is the
-light level of the sky. This means that there **cannot** be light underground.
+light level of the sky.
+
+`BOTH` is the combined light level. 
 
 For reference, mobs do not at or above light level `8`.
 
