@@ -23,5 +23,6 @@
   * [Biome](BiomeCondition)
   * [CustomBiome](CustomBiomeCondition)
   * [EntityType](EntityTypeCondition)
+  * [LightLevel](LightLevelCondition)
   * [MaterialCategory](MaterialCategoryCondition)
   * [Range](RangeCondition)

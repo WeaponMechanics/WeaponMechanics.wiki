@@ -96,6 +96,7 @@ be executed in biomes OTHER THAN plains.
 | [Biome](BiomeCondition)                       | Makes sure the targeted location is in a certain biome          |                                                            |
 | [CustomBiome](CustomBiomeCondition)           | Makes sure the targeted location is in a certain custom biome   | [BiomeManager](https://www.spigotmc.org/resources/106419/) |
 | [EntityType](EntityTypeCondition)             | Makes sure the targeted entity is a certain type, like a PLAYER |                                                            |
+| [LightLevel](LightLevelCondition)             | Makes sure the targeted location has a certain light amount     |                                                            |
 | [MaterialCategory](MaterialCategoryCondition) | Makes sure the targeted location is in a certain block type     |                                                            |
 | [Range](RangeCondition)                       | Makes sure the targeted location is within a certain range      |                                                            |
 
