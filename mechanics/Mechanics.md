@@ -12,14 +12,14 @@ have noticed that the wiki is filled with lines like `Weapon_Get_Mechanics: <Mec
 ## Getting Started
 Each line in the list consists of 3 important components:
 
-| Component                   | Quick Description                        | Example                                 |      Required      |
-|-----------------------------|------------------------------------------|-----------------------------------------|:------------------:|
-| [Mechanic](#Mechanics)      | The action                               | `Sound{sound=ENTITY_GENERIC_EXPLOSION}` | :heavy_check_mark: |
-| [Targeter](#Targeters)      | Who the action is affecting              | `@Source{}`                             |        :x:         |
-| [Condition(s)](#Conditions) | Who *exactly* should the targeter affect | `?Biome{biome=PLAINS}`                  |        :x:         |
+| Component                   | Quick Description                        | Example                               |      Required      |
+|-----------------------------|------------------------------------------|---------------------------------------|:------------------:|
+| [Mechanic](#Mechanics)      | The action                               | `Sound{sound=ENTITY_GENERIC_EXPLODE}` | :heavy_check_mark: |
+| [Targeter](#Targeters)      | Who the action is affecting              | `@Source{}`                           |        :x:         |
+| [Condition(s)](#Conditions) | Who *exactly* should the targeter affect | `?Biome{biome=PLAINS}`                |        :x:         |
 
 I understand your confusion, but before you ask for help, please take a look at 
-[the wiki examples](#Examples) and the [default weapons](https://github.com/WeaponMechanics/MechanicsMain/tree/master/WeaponMechanics/src/main/resources/WeaponMechanics/weapons).
+[the wiki examples](#Examples).
 
 ## Mechanics
 Mechanics define the action. From sending a message to smiting your enemies. Each line needs to start
@@ -58,8 +58,8 @@ One targeter on each line (So instead of using multiple targeters, copy)
 
 A targeter is not required (it defaults to `@Source{}`), so these two are equivalent.
 ```yaml
-  - Sound{sound=ENTITY_GENERIC_EXPLOSION} @Source{}
-  - Sound{sound=ENTITY_GENERIC_EXPLOSION} 
+  - "Sound{sound=ENTITY_GENERIC_EXPLODE} @Source{}"
+  - "Sound{sound=ENTITY_GENERIC_EXPLODE}"
 ```
 
 Every Targeter can use the `offset=<vector>` argument. Check out the [vector serializer](General#vector-serializer)
@@ -91,20 +91,21 @@ Every Condition can use the `inverted=<true/false>` argument. When `true`, the c
 the opposite must be true. For example, `?Biome{biome=PLAINS, inverted=true}` will make sure the mechanic can only
 be executed in biomes OTHER THAN plains. 
 
-| Condition                                     | Quick Description                                               | Requires Addon                                             |
-|-----------------------------------------------|-----------------------------------------------------------------|------------------------------------------------------------|
-| [Biome](BiomeCondition)                       | Makes sure the targeted location is in a certain biome          |                                                            |
-| [CustomBiome](CustomBiomeCondition)           | Makes sure the targeted location is in a certain custom biome   | [BiomeManager](https://www.spigotmc.org/resources/106419/) |
-| [EntityType](EntityTypeCondition)             | Makes sure the targeted entity is a certain type, like a PLAYER |                                                            |
-| [LightLevel](LightLevelCondition)             | Makes sure the targeted location has a certain light amount     |                                                            |
-| [MaterialCategory](MaterialCategoryCondition) | Makes sure the targeted location is in a certain block type     |                                                            |
-| [Range](RangeCondition)                       | Makes sure the targeted location is within a certain range      |                                                            |
+| Condition                                         | Quick Description                                   | Requires Addon                                             |
+|---------------------------------------------------|-----------------------------------------------------|------------------------------------------------------------|
+| [Biome](BiomeCondition)                           | Ensures the location is in a certain biome          |                                                            |
+| [CustomBiome](CustomBiomeCondition)               | Ensures the location is in a certain custom biome   | [BiomeManager](https://www.spigotmc.org/resources/106419/) |
+| [EntityType](EntityTypeCondition)                 | Ensures the entity is a certain type, like a PLAYER |                                                            |
+| [LightLevel](LightLevelCondition)                 | Ensures the location has a certain light amount     |                                                            |
+| [MaterialCategory](MaterialCategoryCondition)     | Ensures the location is in a certain block type     |                                                            |
+| [Range](RangeCondition)                           | Ensures the location is within a certain range      |                                                            |
+| [Reloading](SimpleConditions#Reloading-Condition) | Ensures the entity is reloading                     |                                                            |
+| [Sneaking](SimpleConditions#Sneaking-Condition)   | Ensures the player is sneaking                      |                                                            |
 
 
 ## Examples
-Need more examples? Check out the pages on this wiki's sidebar. Each page has its own set of examples.
+Click on the links in the sidebar to see multiple custom examples for each mechanic, 
+targeter, and condition. Not enough? Try following these links:
 
-```yaml
-Mechanics:
-  - TODO
-```
+* [Default WeaponMechanics Weapons](https://github.com/WeaponMechanics/MechanicsMain/tree/master/WeaponMechanics/src/main/resources/WeaponMechanics/weapons)
+* [Default ArmorMechanics Armors](https://github.com/WeaponMechanics/ArmorMechanics/blob/master/src/main/resources/ArmorMechanics/Set.yml)
