@@ -25,5 +25,6 @@
   * [EntityType](EntityTypeCondition)
   * [LightLevel](LightLevelCondition)
   * [MaterialCategory](MaterialCategoryCondition)
+  * [MythicMobsEntity](MythicMobsEntityCondition)
   * [Range](RangeCondition)
   * [More...](SimpleConditions)
