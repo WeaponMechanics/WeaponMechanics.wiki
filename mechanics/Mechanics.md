@@ -1,4 +1,5 @@
 ## Quick Links
+* [Youtube Tutorial](https://www.youtube.com/watch?v=q8Oh2qsiCH0)
 * [Getting Started](#Getting-Started)
 * [Mechanics](#Mechanics)
 * [Targeters](#Targeters)
@@ -10,6 +11,8 @@ have noticed that the wiki is filled with lines like `Weapon_Get_Mechanics: <Mec
 **\<Mechanics\>** tag means the config key uses all the options on this wiki page.
 
 ## Getting Started
+Make sure to [watch our tutorial](https://www.youtube.com/watch?v=q8Oh2qsiCH0) for using Mechanics!
+
 Each line in the list consists of 3 important components:
 
 | Component                   | Quick Description                        | Example                               |      Required      |
