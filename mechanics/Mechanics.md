@@ -111,5 +111,6 @@ be executed in biomes OTHER THAN plains.
 Click on the links in the sidebar to see multiple custom examples for each mechanic, 
 targeter, and condition. Not enough? Try following these links:
 
+* [Youtube Tutorial (includes examples)](https://www.youtube.com/watch?v=q8Oh2qsiCH0)
 * [Default WeaponMechanics Weapons](https://github.com/WeaponMechanics/MechanicsMain/tree/master/WeaponMechanics/src/main/resources/WeaponMechanics/weapons)
 * [Default ArmorMechanics Armors](https://github.com/WeaponMechanics/ArmorMechanics/blob/master/src/main/resources/ArmorMechanics/Set.yml)
