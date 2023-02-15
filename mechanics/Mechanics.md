@@ -99,6 +99,8 @@ be executed in biomes OTHER THAN plains.
 | [LightLevel](LightLevelCondition)                 | Ensures the location has a certain light amount     |                                                            |
 | [MaterialCategory](MaterialCategoryCondition)     | Ensures the location is in a certain block type     |                                                            |
 | [MythicMobsEntity](MythicMobsEntityCondition)     | Ensures the entity is a mythic mob                  | [MythicMobs](https://www.spigotmc.org/resources/5702/)     |
+| [MythicMobsFaction](MythicMobsFactionCondition)   | Ensures the entity is a part of a specific faction  | [MythicMobs](https://www.spigotmc.org/resources/5702/)     |
+| [OnGround](OnGroundCondition)                     | Ensures the entity is on the ground                 |                                                            |
 | [Range](RangeCondition)                           | Ensures the location is within a certain range      |                                                            |
 | [Reloading](SimpleConditions#Reloading-Condition) | Ensures the entity is reloading                     |                                                            |
 | [Sneaking](SimpleConditions#Sneaking-Condition)   | Ensures the player is sneaking                      |                                                            |
