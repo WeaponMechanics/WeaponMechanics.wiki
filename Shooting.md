@@ -442,12 +442,12 @@ condition by repairing it).
         Type: IRON_SHOVEL
         Name: "<red>Broken AK-47"
       Break_Mechanics:
-        - Sound{sound=ENTITY_ITEM_BREAK}
+        - "Sound{sound=ENTITY_ITEM_BREAK}"
       Repair_Mechanics:
-        - Sound{sound=BLOCK_ANVIL_USE}
+        - "Sound{sound=BLOCK_ANVIL_USE}"
       Deny_Repair_Mechanics:
-        - Sound{sound=ENTITY_VILLAGER_NO}
-        - ActionBar{message=<red>Cannot repair item any more}
+        - "Sound{sound=ENTITY_VILLAGER_NO}"
+        - "ActionBar{message=<red>Cannot repair item any more}"
       Repair_Per_Exp: 1
       Repair_Items:
         Item_1:
