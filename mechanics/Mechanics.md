@@ -1,4 +1,5 @@
 ## Quick Links
+
 * [Youtube Tutorial](https://www.youtube.com/watch?v=q8Oh2qsiCH0)
 * [Getting Started](#Getting-Started)
 * [Mechanics](#Mechanics)
@@ -6,11 +7,12 @@
 * [Conditions](#Conditions)
 * [Examples](#Examples)
 
-This is Weapon<u>**Mechanics**</u> after all, so no wonder Mechanics gets its own wiki page! You may 
-have noticed that the wiki is filled with lines like `Weapon_Get_Mechanics: <Mechanics>`. The 
+This is Weapon<u>**Mechanics**</u> after all, so no wonder Mechanics gets its own wiki page! You may
+have noticed that the wiki is filled with lines like `Weapon_Get_Mechanics: <Mechanics>`. The
 **\<Mechanics\>** tag means the config key uses all the options on this wiki page.
 
 ## Getting Started
+
 Make sure to [watch our tutorial](https://www.youtube.com/watch?v=q8Oh2qsiCH0) for using Mechanics!
 
 Each line in the list consists of 3 important components:
@@ -21,12 +23,13 @@ Each line in the list consists of 3 important components:
 | [Targeter](#Targeters)      | Who the action is affecting              | `@Source{}`                           |        :x:         |
 | [Condition(s)](#Conditions) | Who *exactly* should the targeter affect | `?Biome{biome=PLAINS}`                |        :x:         |
 
-I understand your confusion, but before you ask for help, please take a look at 
+I understand your confusion, but before you ask for help, please take a look at
 [the wiki examples](#Examples).
 
 ## Mechanics
+
 Mechanics define the action. From sending a message to smiting your enemies. Each line needs to start
-with the mechanic (The mechanic always comes before the targeters and conditions). 
+with the mechanic (The mechanic always comes before the targeters and conditions).
 
 Every Mechanic has these options available to them:
 
@@ -35,6 +38,7 @@ Every Mechanic has these options available to them:
 | `repeatInterval`  | The number of ticks between repetitions        |       1       |
 | `repeatAmount`    | How many times to repeat the mechanic          |       1       |
 | `delayBeforePlay` | The number of ticks before the mechanic spawns |       0       |
+| `chance`          | The chance the mechanic happens                |     100%      |
 
 #### List of Mechanics
 
@@ -53,13 +57,14 @@ Every Mechanic has these options available to them:
 | [Sound](SoundMechanic)             | Plays a sound at the targeted location                      |           :x:            |                                                                        |
 | [Title](TitleMechanic)             | Sends a colored title and subtitle to the player            |    :heavy_check_mark:    |                                                                        |
 
-
 ## Targeters
-Targeters define *WHO* or *WHERE* gets effects by the Mechanic. Some targeters only target one entity, 
+
+Targeters define *WHO* or *WHERE* gets effects by the Mechanic. Some targeters only target one entity,
 and some targeters affect many entities. Targeters are prefixed with the `@` symbol. You can only have
 One targeter on each line (So instead of using multiple targeters, copy)
 
 A targeter is not required (it defaults to `@Source{}`), so these two are equivalent.
+
 ```yaml
   - "Sound{sound=ENTITY_GENERIC_EXPLODE} @Source{}"
   - "Sound{sound=ENTITY_GENERIC_EXPLODE}"
@@ -71,7 +76,7 @@ become a location targeter, even if it previously was an entity targeter. This m
 any mechanic that requires an entity (potions, for example).
 
 When a targeter targets an entity, it can also use the `eye=true/false` argument. This is used to
-track the location of the entity's eyes instead of its feet. 
+track the location of the entity's eyes instead of its feet.
 
 | Targeter                               | Quick Description                                  |  Is Entity Target  | Requires Addon |
 |----------------------------------------|----------------------------------------------------|:------------------:|----------------|
@@ -81,18 +86,19 @@ track the location of the entity's eyes instead of its feet.
 | [World](WorldTargeter)                 | Every entity the current world, or target world    | :heavy_check_mark: |                |
 
 ## Conditions
+
 Conditions are used to filter out specific entities from Targeters.
-By default, no conditions are used. Conditions are prefixed with the `?` symbol. You can use as 
+By default, no conditions are used. Conditions are prefixed with the `?` symbol. You can use as
 many conditions as you would like on one line.
 
-Conditions are checked for every entity targeted by the targeter. For example, if you use 
-`@World{} ?EntityType{entity=PLAYER}`, then only players in this world will be targeted. 
+Conditions are checked for every entity targeted by the targeter. For example, if you use
+`@World{} ?EntityType{entity=PLAYER}`, then only players in this world will be targeted.
 This can be used to filter out certain entities/locations. Check out the [Sound](SoundMechanic)
-and [CustomSound](CustomSoundMechanic) for examples of how this can be used. 
+and [CustomSound](CustomSoundMechanic) for examples of how this can be used.
 
 Every Condition can use the `inverted=<true/false>` argument. When `true`, the condition will be *inverted*, so
 the opposite must be true. For example, `?Biome{biome=PLAINS, inverted=true}` will make sure the mechanic can only
-be executed in biomes OTHER THAN plains. 
+be executed in biomes OTHER THAN plains.
 
 | Condition                                         | Quick Description                                   | Requires Addon                                             |
 |---------------------------------------------------|-----------------------------------------------------|------------------------------------------------------------|
@@ -108,9 +114,9 @@ be executed in biomes OTHER THAN plains.
 | [Reloading](SimpleConditions#Reloading-Condition) | Ensures the entity is reloading                     |                                                            |
 | [Sneaking](SimpleConditions#Sneaking-Condition)   | Ensures the player is sneaking                      |                                                            |
 
-
 ## Examples
-Click on the links in the sidebar to see multiple custom examples for each mechanic, 
+
+Click on the links in the sidebar to see multiple custom examples for each mechanic,
 targeter, and condition. Not enough? Try following these links:
 
 * [Youtube Tutorial (includes examples)](https://www.youtube.com/watch?v=q8Oh2qsiCH0)
