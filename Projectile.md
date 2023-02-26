@@ -181,7 +181,7 @@ Defaults to `600` which is equal to `30` seconds.
 Defines the maximum amount of distance this projectile can travel before being removed.  
 
 #### `Size`: \<Double\>
-Defines the size of projectile. This size is added to each direction. Meaning `0.5` is
+Defines the size of projectile that is used for hit detection. This size is added to each direction. Meaning `0.5` is
 same as 1x1x1 in size. Important note about using this is that, this only works
 for entities and NOT for blocks.  
 Defaults to `0.1`. As an example `arrow` and `snowball` have this set to `0.3` in vanilla.
