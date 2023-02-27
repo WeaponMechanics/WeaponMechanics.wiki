@@ -179,7 +179,8 @@ See default weapon ``.50 GS`` for dual-wielding example.
 #### `Weapon_Converter_Check`:
 In order for a normal item to become a "weapon", the plugin needs to check if the item should become a weapon. This
 is the list of checks the plugin goes through to determine if it should convert an item into a weapon. This is
-especially useful if you want players to get weapons through "vanilla means", like trading and crafting.
+especially useful if you want players to get weapons through "vanilla means", like trading. Recommendation is
+to use crafting recipe over this.
 ```yaml
     Weapon_Converter_Check:
       Type: <true/false>
