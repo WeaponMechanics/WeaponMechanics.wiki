@@ -24,3 +24,10 @@ Mechanics:
   - "Leap{speed=10} @Target{}"
 ```
 This examples will move the source entity towards the target at a high rate of speed.
+
+## Example 3
+```yaml
+Mechanics:
+  - "Leap{speed=4} @Source{offset=~0 0 -1}"
+```
+This examples will move the source entity backwards because the offset z is `-1`.
