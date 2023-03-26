@@ -1,11 +1,11 @@
 ## Quick Links
 
 * [Youtube Tutorial](https://www.youtube.com/watch?v=q8Oh2qsiCH0)
-* [Getting Started](#Getting-Started)
-* [Mechanics](#Mechanics)
-* [Targeters](#Targeters)
-* [Conditions](#Conditions)
-* [Examples](#Examples)
+* [Getting Started](#getting-started)
+* [Mechanics](#mechanics)
+* [Targeters](#targeters)
+* [Conditions](#conditions)
+* [Examples](#examples)
 
 This is Weapon<u>**Mechanics**</u> after all, so no wonder Mechanics gets its own wiki page! You may
 have noticed that the wiki is filled with lines like `Weapon_Get_Mechanics: <Mechanics>`. The
