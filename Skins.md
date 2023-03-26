@@ -111,17 +111,17 @@ This feature doesn't work for players in creative mode.
 ```yaml
   Hand:
     Item: <ItemSerializer>
-      Default:
-        Type: <Material>
-        Legacy_Data: <Integer>
-        Custom_Model_Data: <Integer>
-        Durability: <Integer>
-      Scope:
-        Type: <Material>
-        Legacy_Data: <Integer>
-        Custom_Model_Data: <Integer>
-        Durability: <Integer>
-      ETC: ...
+    Default:
+      Type: <Material>
+      Legacy_Data: <Integer>
+      Custom_Model_Data: <Integer>
+      Durability: <Integer>
+    Scope:
+      Type: <Material>
+      Legacy_Data: <Integer>
+      Custom_Model_Data: <Integer>
+      Durability: <Integer>
+    ETC: ...
     skinname: # should be all lowercase
       Default:
         Type: <Material>
