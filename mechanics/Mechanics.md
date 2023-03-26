@@ -111,8 +111,7 @@ be executed in biomes OTHER THAN plains.
 | [MythicMobsFaction](MythicMobsFactionCondition)   | Ensures the entity is a part of a specific faction  | [MythicMobs](https://www.spigotmc.org/resources/5702/)     |
 | [OnGround](OnGroundCondition)                     | Ensures the entity is on the ground                 |                                                            |
 | [Range](RangeCondition)                           | Ensures the location is within a certain range      |                                                            |
-| [Reloading](SimpleConditions#Reloading-Condition) | Ensures the entity is reloading                     |                                                            |
-| [Sneaking](SimpleConditions#Sneaking-Condition)   | Ensures the player is sneaking                      |                                                            |
+| [Simple conditions](SimpleConditions)             | Such as reloading, scoping, sneaking, sprinting, ...|                                                            |
 
 ## Examples
 
