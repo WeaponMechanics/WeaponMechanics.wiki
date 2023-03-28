@@ -26,7 +26,7 @@
               Enchants: <true/false>
           Experience_As_Ammo_Cost: <experience per one ammo>
           Money_As_Ammo_Cost: <money per one ammo>
-        2_Ammo_Type: <etc.>
+        2_Unique_Ammo_Type: <etc.>
 ```
 
 #### `Trigger`: \<Trigger\>
