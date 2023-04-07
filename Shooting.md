@@ -14,6 +14,7 @@
       Ticks_Between_Each_Shot: <ticks>
     Consume_Item_On_Shoot: <true/false>
     Destroy_When_Empty: <true/false>
+    Ammo_Per_Shot: <amount>
     Reset_Fall_Distance: <true/false>
     Spread:
       Spread_Image:
