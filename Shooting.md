@@ -144,6 +144,11 @@ The main purpose of this is to be used with things such as grenades.
 Similar to `Consume_Item_On_Shoot`, this consumes an item when it runs out of
 ammo. This can be used for "special 1 time use items". 
 
+#### `Ammo_Per_Shot`: \<Integer\>
+How much ammo is consumed from your magazine per shot?
+This does not affect the amount of projectiles that come out of your gun.
+Ideal for double barreled guns.
+
 #### `Reset_Fall_Distance`: \<true/false\>
 When set to `true`, this will reset Minecraft's fall distance counter. So if you
 shoot just before you hit the ground, you won't take fall damage. This should only
