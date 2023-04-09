@@ -65,28 +65,22 @@ the sound plays again 5 times (1 time every second).
 ## Example 5
 ```yaml
 Mechanics:
-  - Sound{sound=ITEM_FLINTANDSTEEL_USE, volume=1, pitch=1, delayBeforePlay=5}
-  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.3, delayBeforePlay=5}
-  - Sound{sound=ENTITY_SHEEP_SHEAR, volume=1, pitch=2, delayBeforePlay=6}
-  - Sound{sound=BLOCK_WOODEN_TRAPDOOR_OPEN, volume=1, pitch=1.6, delayBeforePlay=6}
-  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.35, delayBeforePlay=6}
-  - Sound{sound=BLOCK_WOODEN_TRAPDOOR_CLOSE, volume=1, pitch=1.4, delayBeforePlay=6}
-  - Sound{sound=BLOCK_WOODEN_TRAPDOOR_CLOSE, volume=1, pitch=1.4, delayBeforePlay=6}
-  - Sound{sound=BLOCK_WOODEN_TRAPDOOR_CLOSE, volume=1, pitch=1.5, delayBeforePlay=6}
-  - Sound{sound=BLOCK_WOODEN_TRAPDOOR_CLOSE, volume=1, pitch=1.7, delayBeforePlay=6}
-  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.25, delayBeforePlay=6}
-  - Sound{sound=BLOCK_IRON_DOOR_CLOSE, volume=1, pitch=2, delayBeforePlay=6}
-  - Sound{sound=ITEM_FLINTANDSTEEL_USE, volume=1, pitch=1.2, delayBeforePlay=9}
-  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.15, delayBeforePlay=9}
-  - Sound{sound=ITEM_ARMOR_EQUIP_IRON, volume=1, pitch=1.4, delayBeforePlay=10}
-  - Sound{sound=BLOCK_IRON_TRAPDOOR_OPEN, volume=1, pitch=1.45, delayBeforePlay=10}
-  - Sound{sound=BLOCK_WOODEN_TRAPDOOR_CLOSE, volume=1, pitch=1.55, delayBeforePlay=10}
-  - Sound{sound=BLOCK_WOODEN_TRAPDOOR_CLOSE, volume=1, pitch=1.45, delayBeforePlay=10}
-  - Sound{sound=BLOCK_WOODEN_TRAPDOOR_CLOSE, volume=1, pitch=1.5, delayBeforePlay=10}
-  - Sound{sound=BLOCK_WOODEN_TRAPDOOR_CLOSE, volume=1, pitch=1.5, delayBeforePlay=10}
-  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.45, delayBeforePlay=10}
-  - Sound{sound=BLOCK_IRON_DOOR_CLOSE, volume=1, pitch=2, delayBeforePlay=10}
-  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.15, delayBeforePlay=10}
-  - Sound{sound=ENTITY_SHEEP_SHEAR, volume=1, pitch=2, delayBeforePlay=10}
+  - Sound{sound=ITEM_FLINTANDSTEEL_USE, volume=1, pitch=2, delayBeforePlay=5, listeners=Source{}}
+  - Sound{sound=BLOCK_IRON_TRAPDOOR_OPEN, volume=1, pitch=1.8, delayBeforePlay=5, listeners=Source{}}
+  - Sound{sound=ITEM_ARMOR_EQUIP_IRON, volume=1, pitch=1.75, delayBeforePlay=5, listeners=Source{}}
+  - Sound{sound=ITEM_ARMOR_EQUIP_IRON, volume=1, pitch=1.25, delayBeforePlay=5, listeners=Source{}}
+  - Sound{sound=BLOCK_IRON_DOOR_OPEN, volume=1, pitch=2, delayBeforePlay=6, listeners=Source{}}
+  - Sound{sound=ITEM_ARMOR_EQUIP_IRON, volume=1, pitch=1.45, delayBeforePlay=6, listeners=Source{}}
+  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.5, delayBeforePlay=25, listeners=Source{}}
+  - Sound{sound=ITEM_ARMOR_EQUIP_IRON, volume=1, pitch=1.5, delayBeforePlay=25, listeners=Source{}}
+  - Sound{sound=ITEM_FLINTANDSTEEL_USE, volume=1, pitch=1, delayBeforePlay=26, listeners=Source{}}
+  - Sound{sound=BLOCK_IRON_DOOR_CLOSE, volume=1, pitch=1.8, delayBeforePlay=27, listeners=Source{}}
+  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.5, delayBeforePlay=27, listeners=Source{}}
+  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.8, delayBeforePlay=39, listeners=Source{}}
+  - Sound{sound=ITEM_ARMOR_EQUIP_IRON, volume=1, pitch=1.8, delayBeforePlay=39, listeners=Source{}}
+  - Sound{sound=BLOCK_IRON_DOOR_CLOSE, volume=1, pitch=2, delayBeforePlay=40, listeners=Source{}}
+  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.4, delayBeforePlay=40, listeners=Source{}}
+  - Sound{sound=BLOCK_IRON_TRAPDOOR_CLOSE, volume=1, pitch=1.35, delayBeforePlay=40, listeners=Source{}}
+  - Sound{sound=ITEM_FLINTANDSTEEL_USE, volume=1, pitch=1.5, delayBeforePlay=40, listeners=Source{}}
 ```
-This example plays *a few* sounds using the `delayBeforePlay` feature. This was done to create a reload sound.
+This example plays *a few* sounds using the `delayBeforePlay` feature. This was done to create a reload sound that can only be heard by the user him/herself.
