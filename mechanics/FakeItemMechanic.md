@@ -8,9 +8,7 @@ blood, and anything else you can think of. This requires
 | `type`             | The [material](References#materials) to use as the item.                                                                                                                             |   *Required   |
 | `customModelData`  | The custom model data changes the item's model.                                                                                                                          |               |
 | `time`             | The time in ticks before the item disappears.                                                                                                                                        |               |
-| `velocity`         | The velocity to spawn the dropped item with. It gives a direction to start moving.                                                                                                      |               |
-| `viewers`          | This is a [targeter](Mechanics#Targeters) that defines who can see the particle. Do not use the `@` symbol; remove it for this. [What is this option?](https://youtu.be/pFsVM4fQNHo) |    World()    |
-| `viewerConditions` | This is a [list of conditions](Mechanics#Conditions) that defines who can see the particle. Used to make per-player sound effects. Do not use the `?` symbol; remove it for this.    |  empty list   |
+| `velocity`         | The velocity to spawn the dropped item with. It gives a direction to start moving.                                                                                   
 
 Players cannot pick up the dropped item since it is a **fake** item. You do not need
 to worry about hoppers or anything else. 
