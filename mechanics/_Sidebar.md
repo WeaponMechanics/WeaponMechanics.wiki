@@ -13,6 +13,7 @@
   * [Push](PushMechanic)
   * [Sound](SoundMechanic)
   * [Title](TitleMechanic)
+  * [WardenDisturbance](WardenDisturbanceMechanic)
 
 # Targeters
   * [ServerPlayers](ServerPlayersTargeter)
