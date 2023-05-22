@@ -14,6 +14,7 @@
       Ticks_Between_Each_Shot: <ticks>
     Consume_Item_On_Shoot: <true/false>
     Destroy_When_Empty: <true/false>
+    Ammo_Per_Shot: <amount>
     Reset_Fall_Distance: <true/false>
     Spread:
       Spread_Image:
@@ -142,6 +143,11 @@ The main purpose of this is to be used with things such as grenades.
 #### `Destroy_When_Empty`: \<true/false\>
 Similar to `Consume_Item_On_Shoot`, this consumes an item when it runs out of
 ammo. This can be used for "special 1 time use items". 
+
+#### `Ammo_Per_Shot`: \<Integer\>
+How much ammo is consumed from your magazine per shot?
+This does not affect the amount of projectiles that come out of your gun.
+Ideal for double barreled guns.
 
 #### `Reset_Fall_Distance`: \<true/false\>
 When set to `true`, this will reset Minecraft's fall distance counter. So if you

@@ -1,6 +1,5 @@
-## Mythic Mobs Faction Condition
-The mythic mobs faction condition checks to see if the target entity is a part of a
-specific faction. This required [MythicMobs](https://www.spigotmc.org/resources/5702/) to be installed.
+## On Ground Condition
+The On Ground Condition checks if a player is currently touching a block beneath their feet.
 
 | Argument | Description                                                            | Default Value |
 |----------|------------------------------------------------------------------------|:-------------:|
