@@ -7,6 +7,8 @@ This does not increase the Warden's anger level, and does not make the warden ta
 |----------|----------------------------------------------------------------|:-------------:|
 | `range`  | How far away, in blocks, can the wardens hear this disturbance |     16.0      |
 
+Be careful not to **OVERUSE** this mechanic, the warden may [become confused](https://www.youtube.com/watch?v=ncCSkFhSL9k&ab_channel=ElementXbutShorter).
+
 ## Example 1
 ```yaml
 Mechanics:
