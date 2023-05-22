@@ -10,6 +10,7 @@
   * [Message](MessageMechanic)
   * [Particle](ParticleMechanic)
   * [Potion](PotionMechanic)
+  * [Push](PushMechanic)
   * [Sound](SoundMechanic)
   * [Title](TitleMechanic)
 

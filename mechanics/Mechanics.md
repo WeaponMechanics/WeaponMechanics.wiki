@@ -54,6 +54,7 @@ Every Mechanic has these options available to them:
 | [Message](MessageMechanic)         | Sends a colored message in chat                             |    :heavy_check_mark:    |                                                                        |
 | [Particle](ParticleMechanic)       | Spawns a particle at the targeted location                  |           :x:            | [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/) |
 | [Potion](PotionMechanic)           | Effects the targeted entity with a potion effect            |    :heavy_check_mark:    |                                                                        |
+| [Push](PushMechanic)               | Pushes the target entity away from the source               |    :heavy_check_mark:    |                                                                        |
 | [Sound](SoundMechanic)             | Plays a sound at the targeted location                      |           :x:            |                                                                        |
 | [Title](TitleMechanic)             | Sends a colored title and subtitle to the player            |    :heavy_check_mark:    |                                                                        |
 
