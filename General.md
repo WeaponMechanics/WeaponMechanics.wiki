@@ -18,18 +18,18 @@ Item:
   Custom_Model_Data: <custom model data number>
   Hide_Flags: <true/false>
   Enchantments:
-  - <Enchantment>-<Level>
+  - <Enchantment> <Level>
   Skull_Owning_Player: <UUID of player or name of player>
   Potion_Color: <ColorSerializer>
   Attributes:
-  - <Attribute>-<Amount>-<Slot>
+  - <Attribute> <Amount> <Slot>
   Leather_Color: <ColorSerializer>
   Firework:
     Power: <firework power>
     Effects:
-      - <Firework.Type>-<ColorSerializer>
-      - <Firework.Type>-<ColorSerializer>-<Trail>-<Flicker>
-      - <Firework.Type>-<ColorSerializer>-<Trail>-<Flicker>-<fade ColorSerializer>
+      - <Firework.Type> <ColorSerializer>
+      - <Firework.Type> <ColorSerializer> <Trail> <Flicker>
+      - <Firework.Type> <ColorSerializer> <Trail> <Flicker> <fade ColorSerializer>
       - <etc.>
   Deny_Use_In_Crafting: <true/false>
   Recipe:
