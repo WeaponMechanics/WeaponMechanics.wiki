@@ -18,6 +18,7 @@
 # Targeters
   * [ServerPlayers](ServerPlayersTargeter)
   * [Source](SourceTargeter)
+  * [Sphere](SphereTargeter)
   * [Target](TargetTargeter)
   * [World](WorldTargeter)
   
