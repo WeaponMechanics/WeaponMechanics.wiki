@@ -60,9 +60,6 @@ Item: DIAMOND_HOE
 This is the material of your item, e.g. `diamond_hoe`. This is not case-sensitive. **NEVER USE MAGIC NUMBERS**.
 This plugin does not support numerical item ids. Instead of using 294, you **must** use `golden_hoe`.
 
-If you are in legacy versions (minecraft versions 1.8.9 through 1.12.2) then you may have to use extra data.
-If you want to use red dye as your item, you should use: `Type: dye:1`.
-
 For material lists for each version, please look [here](References).
 
 #### `Name`: \<String\>
