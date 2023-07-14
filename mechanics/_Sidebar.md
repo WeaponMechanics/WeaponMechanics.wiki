@@ -6,6 +6,7 @@
   * [CustomSound](CustomSoundMechanic)
   * [FakeItem](FakeItemMechanic)
   * [Firework](FireworkMechanic)
+  * [Flinch](FlinchMechanic)
   * [Leap](LeapMechanic)
   * [Message](MessageMechanic)
   * [Particle](ParticleMechanic)

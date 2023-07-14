@@ -1,5 +1,6 @@
 ## Firework Mechanic
-The potion mechanic applies a potion effect to an entity.
+The firework mechanic spawns a firework rocket, and explodes it either instantly or a short time later.
+This can be used to celebrate events, such as getting kills.
 
 | Argument           | Description                                                                                                                                                                          | Default Value |
 |--------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------:|

@@ -50,6 +50,7 @@ Every Mechanic has these options available to them:
 | [CustomSound](CustomSoundMechanic)             | Plays a sound from a resource pack at the targeted location |           :x:            |                                                                        |
 | [FakeItem](FakeItemMechanic)                   | Spawns a "fake" dropped item at the targeted location       |           :x:            | [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/) |
 | [Firework](FireworkMechanic)                   | Spawns a "fake" firework at the targeted location           |           :x:            |                                                                        |
+| [Flinch](FlinchMechanic)                       | Causes the player's screen to shake                         |    :heavy_check_mark:    | [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/) |
 | [Leap](LeapMechanic)                           | Pushes the source entity towards the target                 |           :x:            |                                                                        |
 | [Message](MessageMechanic)                     | Sends a colored message in chat                             |    :heavy_check_mark:    |                                                                        |
 | [Particle](ParticleMechanic)                   | Spawns a particle at the targeted location                  |           :x:            | [WeaponMechanicsCosmetics](https://www.spigotmc.org/resources/104539/) |
