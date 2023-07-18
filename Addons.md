@@ -103,7 +103,7 @@ but still, supports using any already registered placeholders in messages and co
 
 
 ## Vivecraft
-[Vivecraft] is a mod for Minecraft which allows usage of VR. WeaponMechanics adds support for Vivecraft so weapons actually use hand location and direction when shooting.  
+[Vivecraft] is a mod for Minecraft which allows usage of VR. WeaponMechanics adds support for Vivecraft so weapons actually use hand location and direction when shooting. Check out the [youtube VR demo](https://youtu.be/1UTBIDCkwdU).
 
 When in VR:
 * shoot recoil doesn't work
@@ -121,5 +121,5 @@ When in VR:
 [MythicMobs]: https://www.spigotmc.org/resources/5702/
 [Vault]: https://www.spigotmc.org/resources/34315/
 [PlaceholderAPI]: https://www.spigotmc.org/resources/6245/
-[Vivecraft]: https://www.spigotmc.org/resources/33166/
+[Vivecraft]: https://www.spigotmc.org/resources/111303/
 [ArmorMechanics]: https://www.spigotmc.org/resources/103179/
