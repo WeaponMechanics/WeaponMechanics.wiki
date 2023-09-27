@@ -16,6 +16,7 @@
     Destroy_When_Empty: <true/false>
     Ammo_Per_Shot: <amount>
     Reset_Fall_Distance: <true/false>
+    Unscope_After_Shot: <true/false>
     Spread:
       Spread_Image:
         Name: <path>
@@ -143,6 +144,10 @@ The main purpose of this is to be used with things such as grenades.
 #### `Destroy_When_Empty`: \<true/false\>
 Similar to `Consume_Item_On_Shoot`, this consumes an item when it runs out of
 ammo. This can be used for "special 1 time use items". 
+
+#### `Unscope_After_Shot`: \<true/false\>
+When set to `true`, this will make the gun automatically unscope after firing a
+shot. Works great for bolt action sniper rifles!
 
 #### `Ammo_Per_Shot`: \<Integer\>
 How much ammo is consumed from your magazine per shot?
